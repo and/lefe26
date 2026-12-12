@@ -4,209 +4,167 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecture Festival 2026 — pick your talks</title>
-<meta name="description" content="36 talks, 3 halls, 19–20 December 2026, Bengaluru. Pick your talks, sort out clashes and add them to your calendar.">
+<meta name="description" content="36 talks, 3 halls, 19–20 December 2026, Bengaluru. Pick your talks and add them to your calendar.">
 <meta property="og:title" content="Lecture Festival 2026 — pick your talks">
 <meta property="og:description" content="36 talks, 3 halls, 19–20 December 2026, Bengaluru. Pick your talks and add them to your calendar.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#f9efdc">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Crect width='1' height='3' fill='%230aa5e6'/%3E%3Crect x='1' width='1' height='3' fill='%23ff5c8d'/%3E%3Crect x='2' width='1' height='3' fill='%231faa0f'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f8eedc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Crect width='1' height='3' fill='%2300a6e8'/%3E%3Crect x='1' width='1' height='3' fill='%23ff5a8a'/%3E%3Crect x='2' width='1' height='3' fill='%2321a80a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Fraunces:opsz,wght,SOFT@9..144,600..900,100&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f9efdc; --ink: #1d1a16; --muted: #5f574b; --line: #dccfb4; --card: #fffaf0;
-    --things: #0aa5e6; --things-tint: #cdeaf5; --things-ink: #06486a;
-    --people: #ff5c8d; --people-tint: #ffd6e0; --people-ink: #8a1238;
-    --planet: #1faa0f; --planet-tint: #d3ecbf; --planet-ink: #17500c;
-    --warn-bg: #ffe9a8; --warn-ink: #4d3600;
-    --serif: Georgia, 'Times New Roman', serif;
+    --paper: #f8eedc; --ink: #1b1813; --soft: #5b5346; --rule: #e2d4b8;
+    --things: #00a6e8; --things-tint: #a9dcf0;
+    --people: #ff5a8a; --people-tint: #ffc3d1;
+    --planet: #21a80a; --planet-tint: #b5e09a;
+    --serif: 'Fraunces', 'Cooper Black', Georgia, serif;
+    --sans: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; padding-bottom: 96px; }
-  button, input { font: inherit; color: inherit; }
-  button { cursor: pointer; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.25 var(--sans); padding-bottom: 110px; }
+  button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
   a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 14px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+  [hidden] { display: none !important; }
+  .Things { --c: var(--things); --tint: var(--things-tint); --deep: #00638f; }
+  .People { --c: var(--people); --tint: var(--people-tint); --deep: #b81648; }
+  .Planet { --c: var(--planet); --tint: var(--planet-tint); --deep: #176b08; }
+  .page { max-width: 1240px; margin: 0 auto; padding: 0 18px; }
 
-  .ribbon { display: grid; grid-template-columns: repeat(3, 1fr); height: 8px; }
-  .ribbon i:nth-child(1) { background: var(--things); }
-  .ribbon i:nth-child(2) { background: var(--people); }
-  .ribbon i:nth-child(3) { background: var(--planet); }
+  /* Masthead */
+  .mast { padding: 22px 0 6px; }
+  .mast p { margin: 0; font-size: 14px; color: var(--soft); }
+  .mast h1 { margin: 2px 0 0; font: 900 clamp(30px, 7vw, 52px)/1 var(--serif); letter-spacing: -0.02em; }
+  .mast h1 span:nth-child(1) { color: var(--things); } .mast h1 span:nth-child(2) { color: var(--people); } .mast h1 span:nth-child(3) { color: var(--planet); }
+  .days { position: sticky; top: 0; z-index: 4; background: var(--paper); display: flex; gap: 22px; padding: 12px 0 10px; }
+  .days button { font: 700 21px/1.2 var(--serif); color: var(--soft); padding: 4px 0; }
+  .days button small { font: 400 14px var(--sans); margin-left: 4px; }
+  .days button[aria-pressed="true"] { color: var(--ink); text-decoration: underline wavy 2px; text-underline-offset: 7px; }
+  .how { margin: 6px 0 18px; max-width: 62ch; font-size: 15px; color: var(--soft); }
 
-  header.top { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
-  header.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 10px; padding-bottom: 10px; }
-  h1 { margin: 0; font: 700 22px/1.1 var(--serif); letter-spacing: -0.01em; }
-  h1 .t { color: var(--things-ink); } h1 .p { color: var(--people-ink); } h1 .l { color: var(--planet-ink); }
-  h1 .s { color: #b9ab8d; font-weight: 400; padding: 0 2px; }
-  h1 small { display: block; margin-top: 4px; font: 500 13px/1.3 system-ui, sans-serif; color: var(--muted); letter-spacing: 0; }
-  .days { display: flex; gap: 6px; }
-  .days button { border: 2px solid var(--ink); background: transparent; border-radius: 999px; padding: 7px 16px; font-weight: 700; font-size: 15px; min-height: 40px; }
-  .days button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-  .days small { font-weight: 500; opacity: .85; }
+  /* Timetable — a single column by time on phones, the poster's three columns on wide screens */
+  .sched { max-width: 640px; }
+  .band { display: none; }
+  .entry { padding: 14px 0; }
+  .entry.newslot { border-top: 1px solid var(--rule); }
+  .or { font: italic 600 15px var(--serif); color: var(--soft); padding-left: 76px; margin: -4px 0; }
+  .talk { display: grid; grid-template-columns: 76px minmax(0, 1fr); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .talk:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
+  .when { display: flex; flex-direction: column; align-items: flex-start; }
+  .when b { font: 800 23px/1 var(--serif); letter-spacing: -0.02em; white-space: nowrap; }
+  .when i { font: 400 13px/1 var(--sans); margin-top: 7px; }
+  .tick { margin-top: 12px; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; font: 800 17px/1 var(--sans); }
+  .tick::before { content: '+'; }
+  .picked .tick { background: var(--ink); color: var(--paper); transform: rotate(-8deg); }
+  .picked .tick::before { content: '✓'; }
+  .what { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .hall { font: 800 15px/1 var(--serif); color: var(--deep); }
+  .title { font-weight: 800; font-size: 21px; line-height: 1.05; letter-spacing: -0.01em; }
+  .picked .title span { background: linear-gradient(transparent 12%, var(--tint) 12%, var(--tint) 92%, transparent 92%); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 4px; margin: 0 -4px; }
+  .sub { font-size: 15px; line-height: 1.15; }
+  .who { font-size: 14.5px; line-height: 1.15; margin-top: 2px; }
+  .who b { font-weight: 800; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .tags i { font: 600 13px/1 var(--sans); background: var(--tint); border-radius: 999px; padding: 5px 10px; }
+  .note { margin: 8px 0 0 76px; font: italic 600 14px/1.25 var(--serif); color: var(--soft); }
+  .note.clash { color: #a3260f; }
+  .link { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
 
-  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 0 4px; }
-  .controls input[type=search] { flex: 1 1 220px; min-width: 0; border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 9px 12px; min-height: 40px; }
-  .chip { border: 2px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 13px; font-weight: 700; font-size: 14px; min-height: 40px; color: var(--muted); }
-  .chip[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
-  .chip[data-track=Things][aria-pressed="true"] { background: var(--things-tint); border-color: var(--things); color: var(--things-ink); }
-  .chip[data-track=People][aria-pressed="true"] { background: var(--people-tint); border-color: var(--people); color: var(--people-ink); }
-  .chip[data-track=Planet][aria-pressed="true"] { background: var(--planet-tint); border-color: var(--planet); color: var(--planet-ink); }
-  .chip#only-picks[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-  .hint { margin: 6px 0 12px; font-size: 14px; color: var(--muted); }
-
-  /* Schedule: list by default, poster grid on wide screens when nothing is filtered */
-  .sched { display: flex; flex-direction: column; gap: 10px; max-width: 720px; margin: 0 auto; }
-  .th, .hr { display: none; }
-  .slot-h { margin: 14px 0 0; font: 700 20px/1.2 var(--serif); display: flex; align-items: baseline; gap: 10px; }
-  .slot-h:first-child { margin-top: 4px; }
-  .slot-h span { font: 600 13px/1.2 system-ui, sans-serif; color: var(--muted); }
-
-  .card { background: var(--card); border: 1px solid var(--line); border-left: 8px solid var(--c); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
-  .card.Things { --c: var(--things); --tint: var(--things-tint); --cink: var(--things-ink); }
-  .card.People { --c: var(--people); --tint: var(--people-tint); --cink: var(--people-ink); }
-  .card.Planet { --c: var(--planet); --tint: var(--planet-tint); --cink: var(--planet-ink); }
-  .card.picked { background: var(--tint); border-color: var(--c); box-shadow: 0 0 0 2px var(--c); }
-  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13px; font-weight: 700; color: var(--cink); }
-  .meta .trk { background: var(--tint); border-radius: 999px; padding: 2px 9px; }
-  .card.picked .meta .trk { background: var(--card); }
-  .meta a, .meta .venue { font-weight: 600; }
-  .card h3 { margin: 0; font-size: 18px; line-height: 1.2; font-weight: 800; }
-  .card .sub { margin: 0; font-size: 14.5px; color: #3d372e; }
-  .card .who { margin: 0; font-size: 14px; }
-  .card .who b { font-weight: 700; }
-  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
-  .tags span { background: var(--tint); color: var(--cink); border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 700; }
-  .card.picked .tags span { background: var(--card); }
-  .note { font-size: 13px; border-radius: 8px; padding: 7px 9px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
-  .note.clash { background: var(--warn-bg); color: var(--warn-ink); font-weight: 600; }
-  .note.soft { background: transparent; padding: 0; color: var(--muted); }
-  .note button { border: 1px solid currentColor; background: transparent; border-radius: 999px; padding: 4px 11px; font-size: 13px; font-weight: 700; min-height: 32px; }
-  .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; }
-  .btn { border: 2px solid var(--ink); background: transparent; border-radius: 10px; padding: 8px 14px; font-weight: 800; font-size: 14.5px; min-height: 42px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
-  .btn.primary { background: var(--ink); color: var(--bg); }
-  .btn.small { min-height: 36px; padding: 5px 11px; font-size: 13px; border-width: 1.5px; }
-  .btn.danger { border-color: #9b1c1c; color: #9b1c1c; }
-  .btn:disabled { opacity: .45; cursor: not-allowed; }
-  .pick { flex: 1 1 auto; }
-  .card.picked .pick { background: var(--ink); color: var(--bg); }
-  .empty { text-align: center; padding: 40px 10px; color: var(--muted); }
-
-  @media (min-width: 940px) {
-    .sched.full { display: grid; max-width: none; grid-template-columns: 62px repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(76px, auto); gap: 8px 10px; }
-    .sched.full .slot-h { display: none; }
-    .sched.full .th { display: block; grid-row: 1; color: #fff; border-radius: 12px; padding: 10px 14px; font: 700 24px/1.1 var(--serif); }
-    .sched.full .th small { display: block; font: 600 13px/1.3 system-ui, sans-serif; margin-top: 3px; }
-    .sched.full .th.Things { background: var(--things); } .sched.full .th.People { background: var(--people); } .sched.full .th.Planet { background: var(--planet); }
-    .sched.full .hr { display: block; grid-column: 1; font: 700 15px/1 var(--serif); text-align: right; padding-top: 2px; border-top: 1px solid var(--line); color: var(--muted); }
-    .sched.full .card h3 { font-size: 17px; }
+  @media (min-width: 960px) {
+    .sched { max-width: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(92px, auto); column-gap: 0; }
+    .band { display: block; grid-row: 1; background: var(--c); color: #fff; padding: 18px 26px 22px; margin-bottom: 16px; }
+    .band small { display: block; font: 600 14px var(--sans); }
+    .band b { display: flex; align-items: center; gap: 16px; font: 900 32px/1 var(--serif); }
+    .band b::after { content: ''; flex: 1; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'%3E%3Cpath d='M0 7c10-8 20-8 30 0s20 8 30 0 20-8 30 0 20 8 30 0' fill='none' stroke='%23f8eedc' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center; }
+    .entry { padding: 12px 26px; border: 0 !important; }
+    .or, .hall { display: none; }
+    .title { font-size: 20px; }
   }
 
-  /* Bottom bar */
-  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; background: var(--ink); color: var(--bg); padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); display: none; }
-  .has-picks .bar { display: block; }
-  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0; }
-  .bar b { font-size: 15px; }
-  .bar .warn { color: #ffd45c; }
-  .bar .btn { border-color: var(--bg); background: var(--bg); color: var(--ink); white-space: nowrap; }
+  /* Picks strip */
+  .strip { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 6; background: var(--ink); color: var(--paper); border-radius: 999px; padding: 14px 22px; font-weight: 600; font-size: 15.5px; white-space: nowrap; box-shadow: 0 6px 22px rgba(27,24,19,.35); display: none; }
+  .has-picks .strip { display: block; }
+  .strip b { font: 800 17px var(--serif); }
 
-  /* Plan dialog */
-  dialog { border: 0; padding: 0; background: var(--bg); color: var(--ink); width: min(560px, 100vw); max-width: 100vw; max-height: 100dvh; height: 100dvh; margin: 0 0 0 auto; box-shadow: -8px 0 30px rgba(0,0,0,.25); }
-  dialog::backdrop { background: rgba(29,26,22,.5); }
+  /* My plan — a sheet of paper */
+  dialog { border: 0; padding: 0; background: var(--paper); color: var(--ink); width: min(540px, 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; box-shadow: -10px 0 40px rgba(0,0,0,.3); }
+  dialog::backdrop { background: rgba(27,24,19,.55); }
   dialog[open] { display: flex; flex-direction: column; }
-  .dh { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
-  .dh h2 { margin: 0; font: 700 22px/1.1 var(--serif); }
-  .dh p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
-  .db { flex: 1; overflow-y: auto; padding: 14px 16px; }
-  .db h3 { margin: 16px 0 8px; font: 700 17px/1.2 var(--serif); }
-  .db h3:first-child { margin-top: 0; }
-  .item { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--c); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
-  .item.Things { --c: var(--things); --cink: var(--things-ink); } .item.People { --c: var(--people); --cink: var(--people-ink); } .item.Planet { --c: var(--planet); --cink: var(--planet-ink); }
-  .item .when { font-size: 13px; font-weight: 700; color: var(--cink); }
-  .item .ttl { font-weight: 800; margin: 2px 0; }
-  .item .spk { font-size: 13.5px; color: var(--muted); }
-  .item .note { margin-top: 6px; }
-  .item .acts { margin-top: 8px; padding: 0; }
-  .df { border-top: 1px solid var(--line); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--card); }
-  .df .btn.primary { width: 100%; }
-  .df p { margin: 6px 0 10px; font-size: 12.5px; color: var(--muted); }
-  .df .row { display: flex; flex-wrap: wrap; gap: 8px; }
-  .banner { background: var(--warn-bg); color: var(--warn-ink); padding: 10px 0; font-size: 14px; font-weight: 600; }
-  .banner .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .sheet { flex: 1; overflow-y: auto; padding: 22px 22px 10px; }
+  .sheet header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .sheet h2 { margin: 0; font: 900 34px/1 var(--serif); letter-spacing: -0.02em; }
+  .sheet h3 { margin: 22px 0 2px; font: 700 18px var(--serif); text-decoration: underline wavy 2px; text-underline-offset: 6px; }
+  .sheet .sum { margin: 6px 0 0; font-size: 14.5px; color: var(--soft); }
+  .row { display: grid; grid-template-columns: 76px minmax(0, 1fr); padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .row .title { font-size: 18px; display: block; }
+  .row .title span { background: linear-gradient(transparent 12%, var(--tint) 12%, var(--tint) 92%, transparent 92%); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 4px; margin: 0 -4px; }
+  .row .by { display: block; font-size: 14.5px; margin-top: 5px; }
+  .row .note { margin-left: 0; display: block; }
+  .row .links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-size: 14px; }
+  .row .links > * { padding: 5px 0; }
+  .blank { font: italic 600 17px/1.3 var(--serif); color: var(--soft); padding: 30px 0; }
+  .foot { padding: 14px 22px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); }
+  .big { display: block; width: 100%; background: var(--ink); color: var(--paper); border-radius: 999px; padding: 15px 20px; font-weight: 800; font-size: 17px; text-align: center; }
+  .big:disabled { opacity: .4; cursor: not-allowed; }
+  .foot p { margin: 8px 0 6px; font-size: 13px; color: var(--soft); text-align: center; }
+  .foot .links { display: flex; justify-content: center; gap: 22px; font-size: 14.5px; }
+  .foot .links > * { padding: 6px 0; }
 
-  #toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 99; background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; max-width: 92vw; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
-  #toast:empty { display: none; }
+  .shared { background: var(--ink); color: var(--paper); border-radius: 14px; padding: 12px 16px; margin: 4px 0 14px; font-size: 15px; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
+  #toast { position: fixed; left: 50%; bottom: calc(78px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 99; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); padding: 9px 16px; border-radius: 999px; font-size: 14.5px; font-weight: 600; max-width: 92vw; display: flex; gap: 14px; align-items: center; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
   #print { display: none; }
-  [hidden] { display: none !important; }
 
   @media print {
     body { background: #fff; padding: 0; }
-    header.top { position: static; }
-    .controls, .hint, .bar, dialog, #toast, .acts, .note, .days, .banner { display: none !important; }
-    .card { break-inside: avoid; box-shadow: none !important; }
-    .has-picks main, .has-picks header.top, .has-picks .ribbon { display: none; }
-    .has-picks #print { display: block; padding: 0 8px; font-size: 13px; }
-    #print h1 { font-size: 20px; margin: 0 0 8px; } #print h2 { font-size: 15px; margin: 14px 0 4px; }
-    #print li { margin-bottom: 6px; }
+    .days, .how, .strip, dialog, #toast, .shared, .tick, .note { display: none !important; }
+    .entry { break-inside: avoid; }
+    .has-picks .mast, .has-picks .sched { display: none; }
+    .has-picks #print { display: block; }
+    #print h1 { font: 900 26px var(--serif); margin: 0 0 4px; } #print h2 { font: 700 17px var(--serif); margin: 18px 0 6px; }
+    #print li { margin-bottom: 8px; }
   }
 </style>
 </head>
 <body>
-<div class="ribbon" aria-hidden="true"><i></i><i></i><i></i></div>
-
-<header class="top">
-  <div class="wrap">
-    <h1><span class="t">Things</span><span class="s">/</span><span class="p">People</span><span class="s">/</span><span class="l">Planet</span><small>Lecture Festival · 19–20 December 2026 · <a id="venue-link" target="_blank" rel="noopener"></a></small></h1>
-    <div class="days" role="group" aria-label="Day" id="days"></div>
+<div class="page">
+  <div class="mast">
+    <p>Lecture Festival · 19–20 December 2026 · <a id="venue-link" target="_blank" rel="noopener"></a></p>
+    <h1><span>Things</span> <span>People</span> <span>Planet</span></h1>
   </div>
-</header>
-
-<div class="banner" id="share-banner" hidden>
-  <div class="wrap">
+  <div class="days" role="group" aria-label="Day" id="days"></div>
+  <div class="shared" id="share-banner" hidden>
     <span id="share-banner-text"></span>
-    <button class="btn small" data-act="adopt-shared">Use shared picks</button>
-    <button class="btn small" data-act="dismiss-shared">Keep mine</button>
+    <button class="link" data-act="adopt-shared">Use those</button>
+    <button class="link" data-act="dismiss-shared">Keep mine</button>
   </div>
+  <p class="how">Tap a talk to pick it, then send your picks to your calendar. If two talks start together, the one you tap last wins. Every talk is an hour of lecture and an hour of discussion. Planet runs an hour ahead of the other two halls, so you can slip out of a discussion and catch a lecture next door.</p>
+  <main id="sched" class="sched"></main>
 </div>
 
-<main class="wrap">
-  <div class="controls">
-    <label class="sr" for="q">Search talks, speakers or topics</label>
-    <input type="search" id="q" placeholder="Search talk, speaker or topic" autocomplete="off">
-    <button class="chip" data-track="Things">Things</button>
-    <button class="chip" data-track="People">People</button>
-    <button class="chip" data-track="Planet">Planet</button>
-    <button class="chip" id="only-picks" aria-pressed="false">My picks</button>
-  </div>
-  <p class="hint">Pick the talks you want, then add them to your calendar. Each talk is one hour of lecture and one hour of discussion. Planet starts an hour before the other two halls, so you can leave a discussion to catch a lecture next door. Two talks at the same time is a real clash: pick one.</p>
-  <div id="sched" class="sched"></div>
-</main>
-
-<div class="bar">
-  <div class="wrap">
-    <b id="bar-text"></b>
-    <button class="btn" data-act="open-plan">My plan &amp; calendar</button>
-  </div>
-</div>
+<button class="strip" data-act="open-plan" id="strip"></button>
 
 <dialog id="plan" aria-labelledby="plan-title">
-  <div class="dh">
-    <div><h2 id="plan-title">My plan</h2><p id="plan-sub"></p></div>
-    <button class="btn small" data-act="close-plan">Close</button>
+  <div class="sheet">
+    <header><h2 id="plan-title">My plan</h2><button class="link" data-act="close-plan">Close</button></header>
+    <p class="sum" id="plan-sub"></p>
+    <div id="plan-body"></div>
   </div>
-  <div class="db" id="plan-body"></div>
-  <div class="df">
-    <button class="btn primary" id="ics-all" data-act="ics-all">Add all to calendar</button>
-    <p id="ics-help">Downloads one calendar file (.ics). Open it to add every pick to Apple Calendar, Google Calendar or Outlook.</p>
-    <div class="row">
-      <button class="btn small" data-act="share">Share my picks</button>
-      <button class="btn small" data-act="print">Print</button>
-      <button class="btn small danger" data-act="clear" id="clear-btn">Clear all</button>
+  <div class="foot">
+    <button class="big" id="ics-all" data-act="ics-all">Add all to my calendar</button>
+    <p>Downloads one calendar file. Open it to add every talk to Apple Calendar, Google Calendar or Outlook.</p>
+    <div class="links">
+      <button class="link" data-act="share">Share my picks</button>
+      <button class="link" data-act="print">Print</button>
+      <button class="link" data-act="clear">Clear all</button>
     </div>
   </div>
 </dialog>
 
-<div id="toast" role="status" aria-live="polite"></div>
+<div id="toast" role="status" aria-live="polite" hidden><span id="toast-text"></span><button class="link" data-act="undo" id="undo">Undo</button></div>
 <div id="print"></div>
 
 <script>
@@ -335,121 +293,82 @@ if (typeof document !== 'undefined') (function () {
   const KEY = 'tpp_festival_itinerary_v1';
   const $ = (id) => document.getElementById(id);
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const short = (t) => (t.length > 30 ? t.slice(0, 28).trimEnd() + '…' : t);
 
   function loadPicks() {
     try { return new Set((JSON.parse(localStorage.getItem(KEY)) || []).filter((id) => BY_ID.has(id))); } catch (e) { return new Set(); }
   }
   function savePicks() { try { localStorage.setItem(KEY, JSON.stringify([...state.picks])); } catch (e) { /* private mode */ } }
 
-  function firstDay() {
-    const d = new Date(Date.now() + CONFIG.utcOffsetMin * 60000).toISOString().slice(0, 10);
-    return CONFIG.days[2] === d ? 2 : 1;
-  }
-  const state = { day: firstDay(), tracks: new Set(TRACKS), q: '', only: false, picks: loadPicks(), shared: null };
-  const hasDates = () => Boolean(CONFIG.days[1] && CONFIG.days[2]);
-  const picked = () => SESSIONS.filter((s) => state.picks.has(s.id)).sort((a, b) => a.day - b.day || a.start - b.start || TRACKS.indexOf(a.track) - TRACKS.indexOf(b.track));
-  const nearOf = (s) => picked().filter((o) => overlaps(s, o));   // real clashes and discussion-hour overlaps
-  function clashCount() {
-    const p = picked(); let n = 0;
-    for (let i = 0; i < p.length; i++) for (let j = i + 1; j < p.length; j++) if (clashes(p[i], p[j])) n++;
-    return n;
-  }
+  const today = new Date(Date.now() + CONFIG.utcOffsetMin * 60000).toISOString().slice(0, 10);
+  const state = { day: CONFIG.days[2] === today ? 2 : 1, picks: loadPicks(), shared: null, before: null };
+  const inOrder = (a, b) => a.day - b.day || a.start - b.start || TRACKS.indexOf(a.track) - TRACKS.indexOf(b.track);
+  const picked = () => SESSIONS.filter((s) => state.picks.has(s.id)).sort(inOrder);
+  const clashCount = () => { const p = picked(); return p.reduce((n, a, i) => n + p.slice(i + 1).filter((b) => clashes(a, b)).length, 0); };
+  const talks = (n) => `${n} talk${n === 1 ? '' : 's'}`;
 
   let toastTimer;
-  function toast(msg) { $('toast').textContent = msg; clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('toast').textContent = ''; }, 2600); }
+  function toast(msg, undo) {
+    const el = $('toast');
+    ($('plan').open ? $('plan') : document.body).appendChild(el);   // an open dialog covers everything outside it
+    $('toast-text').textContent = msg;
+    $('undo').hidden = !undo;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, undo ? 6000 : 2800);
+  }
+  function change(fn) { state.before = new Set(state.picks); fn(); savePicks(); }
 
-  function notesFor(s) {
-    return nearOf(s).map((o) => clashes(s, o)
-      ? `<div class="note clash"><span>${esc(overlapText(s, o))}</span><button data-act="unpick" data-id="${o.id}">Drop that one</button></div>`
-      : `<div class="note soft">${esc(overlapText(s, o))}</div>`).join('');
+  // "10–12" over "AM–PM", the way the poster prints it
+  function whenHtml(s) {
+    const [a, am] = fmt(s.start).split(' '), [b, bm] = fmt(s.end).split(' ');
+    return `<span class="when"><b>${a}–${b}</b><i>${am === bm ? am : am + '–' + bm}</i>`;
+  }
+  function notesHtml(s) {
+    return picked().filter((o) => overlaps(s, o)).map((o) => `<p class="note${clashes(s, o) ? ' clash' : ''}">${esc(overlapText(s, o))}</p>`).join('');
+  }
+  function entryHtml(s, isNew) {
+    const on = state.picks.has(s.id);
+    return `<div class="entry ${s.track}${isNew ? ' newslot' : ''}${on ? ' picked' : ''}" style="grid-column:${TRACKS.indexOf(s.track) + 1};grid-row:${(s.start - 540) / 60 + 2} / span 2">
+      <label class="talk"><input class="sr" type="checkbox" data-pick="${s.id}"${on ? ' checked' : ''}>
+        ${whenHtml(s)}<span class="tick" aria-hidden="true"></span></span>
+        <span class="what">
+          <span class="hall">${s.track}</span>
+          <span class="title"><span>${esc(s.title)}</span></span>
+          <span class="sub">${esc(s.sub)}</span>
+          <span class="who"><b>${esc(s.speaker)}</b>, ${esc(s.aff)}</span>
+          <span class="tags">${s.tags.map((t) => `<i>${esc(t)}</i>`).join('')}</span>
+        </span>
+      </label>${on ? notesHtml(s) : ''}
+    </div>`;
   }
 
-  function cardHtml(s) {
-    const isPicked = state.picks.has(s.id);
-    const cl = nearOf(s).filter((o) => clashes(s, o));
-    let notes = '', swap = '';
-    if (isPicked) notes = notesFor(s);
-    else {
-      notes = nearOf(s).map((o) => `<div class="note soft">${esc(overlapText(s, o))}, which you picked</div>`).join('');
-      if (cl.length === 1) swap = `<button class="btn" data-act="swap" data-id="${s.id}" data-drop="${cl[0].id}">Pick this, drop “${esc(short(cl[0].title))}”</button>`;
-    }
-    const col = TRACKS.indexOf(s.track) + 2, row = (s.start - 540) / 60 + 2;
-    return `<article class="card ${s.track}${isPicked ? ' picked' : ''}" style="grid-column:${col};grid-row:${row} / span 2">
-      <div class="meta"><span>${range(s)}</span><span class="trk">${s.track} hall</span></div>
-      <h3>${esc(s.title)}</h3>
-      <p class="sub">${esc(s.sub)}</p>
-      <p class="who"><b>${esc(s.speaker)}</b>, ${esc(s.aff)}</p>
-      <div class="tags">${s.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
-      ${notes}
-      <div class="acts"><button class="btn pick" data-act="toggle" data-id="${s.id}" aria-pressed="${isPicked}" aria-label="${isPicked ? 'Remove from my plan' : 'Add to my plan'}: ${esc(s.title)}">${isPicked ? '✓ Picked' : cl.length ? '+ Pick this too' : '+ Pick this talk'}</button>${swap}</div>
-    </article>`;
-  }
+  function render() {
+    $('days').innerHTML = [1, 2].map((d) => `<button data-day="${d}" aria-pressed="${state.day === d}">Day ${d}<small>${dayLabel(d)}</small></button>`).join('');
 
-  function renderSchedule() {
-    const q = state.q.trim().toLowerCase();
-    const list = SESSIONS.filter((s) => s.day === state.day && state.tracks.has(s.track) && (!state.only || state.picks.has(s.id)) &&
-      (!q || `${s.title} ${s.sub} ${s.speaker} ${s.aff} ${s.track} ${s.tags.join(' ')}`.toLowerCase().includes(q)))
-      .sort((a, b) => a.start - b.start || TRACKS.indexOf(a.track) - TRACKS.indexOf(b.track));
-    const full = !q && !state.only && state.tracks.size === 3;
-    const el = $('sched');
-    el.className = 'sched' + (full ? ' full' : '');
-    if (!list.length) {
-      el.innerHTML = `<p class="empty">${state.only ? 'No picks on this day yet.' : 'No talks match.'} <button class="btn small" data-act="reset">Show all talks</button></p>`;
-      return;
-    }
-    let html = '';
-    if (full) {
-      html += TRACKS.map((t, i) => `<div class="th ${t}" style="grid-column:${i + 2}">${t}<small>${fmt(t === 'Planet' ? 540 : 600)} – ${fmt(t === 'Planet' ? 1260 : 1320)}</small></div>`).join('');
-      for (let h = 9; h <= 21; h++) html += `<div class="hr" style="grid-row:${h - 7}">${fmt(h * 60)}</div>`;
-    }
     let last = -1;
-    list.forEach((s) => {
-      if (s.start !== last) {
-        const n = list.filter((o) => o.start === s.start).length;
-        html += `<h2 class="slot-h">${fmt(s.start)}<span>${n > 1 ? n + ' talks at the same time' : s.track + ' only'}</span></h2>`;
+    $('sched').innerHTML = TRACKS.map((t, i) => `<div class="band ${t}" style="grid-column:${i + 1}"><small>Day ${state.day}</small><b>${t}</b></div>`).join('') +
+      SESSIONS.filter((s) => s.day === state.day).sort(inOrder).map((s) => {
+        const isNew = s.start !== last;
         last = s.start;
-      }
-      html += cardHtml(s);
-    });
-    el.innerHTML = html;
-  }
+        return (isNew ? '' : '<div class="or">or</div>') + entryHtml(s, isNew);
+      }).join('');
 
-  function renderPlan() {
     const p = picked(), n = clashCount();
-    $('plan-sub').textContent = `${p.length} talk${p.length === 1 ? '' : 's'} picked${n ? ` · ${n} clash${n === 1 ? '' : 'es'} to sort out` : p.length ? ' · no clashes' : ''}`;
-    $('plan-body').innerHTML = p.length ? [1, 2].map((d) => {
-      const items = p.filter((s) => s.day === d);
-      if (!items.length) return '';
-      return `<h3>Day ${d}${dayLabel(d) ? ' · ' + dayLabel(d) : ''}</h3>` + items.map((s) => `<div class="item ${s.track}">
-        <div class="when">${range(s)} · ${s.track} hall</div>
-        <div class="ttl">${esc(s.title)}</div>
-        <div class="spk">${esc(s.speaker)}</div>
-        ${notesFor(s)}
-        <div class="acts">
-          ${hasDates() ? `<a class="btn small" href="${esc(gcalUrl(s))}" target="_blank" rel="noopener">Google Calendar</a><button class="btn small" data-act="ics-one" data-id="${s.id}">Apple / Outlook</button>` : ''}
-          <button class="btn small" data-act="unpick" data-id="${s.id}">Remove</button>
-        </div></div>`).join('');
-    }).join('') : '<p class="empty">No talks picked yet. Close this and tap “Pick this talk” on any talk.</p>';
-    $('ics-all').disabled = !p.length || !hasDates();
-    if (!hasDates()) $('ics-help').textContent = 'Calendar export opens once the event dates are announced.';
-    $('print').innerHTML = `<h1>${esc(CONFIG.name)} — my plan</h1><p>${esc(CONFIG.venue.name)}</p>` + [1, 2].map((d) => {
-      const items = p.filter((s) => s.day === d);
-      return items.length ? `<h2>Day ${d}${dayLabel(d) ? ' · ' + dayLabel(d) : ''}</h2><ul>${items.map((s) => `<li><b>${range(s)}</b> · ${s.track} hall<br>${esc(s.title)} — ${esc(s.speaker)}</li>`).join('')}</ul>` : '';
-    }).join('');
-  }
-
-  function render(focusSel) {
-    $('days').innerHTML = [1, 2].map((d) => `<button data-day="${d}" aria-pressed="${state.day === d}">Day ${d}${dayLabel(d) ? ` <small>${dayLabel(d)}</small>` : ''}</button>`).join('');
-    document.querySelectorAll('.chip[data-track]').forEach((b) => b.setAttribute('aria-pressed', String(state.tracks.has(b.dataset.track))));
-    $('only-picks').setAttribute('aria-pressed', String(state.only));
-    $('only-picks').textContent = `My picks (${state.picks.size})`;
-    renderSchedule();
-    renderPlan();
-    const n = clashCount();
-    document.body.classList.toggle('has-picks', state.picks.size > 0);
-    $('bar-text').innerHTML = `${state.picks.size} picked${n ? ` · <span class="warn">${n} clash${n === 1 ? '' : 'es'}</span>` : ''}`;
-    if (focusSel) { const f = document.querySelector(focusSel); if (f) f.focus({ preventScroll: true }); }
+    const clashText = n ? `, ${n} at the same time` : '';
+    document.body.classList.toggle('has-picks', p.length > 0);
+    $('strip').innerHTML = `<b>${talks(p.length)}</b>${clashText} · Add to calendar`;
+    $('plan-sub').textContent = p.length ? `${talks(p.length)}${clashText}. ${CONFIG.venue.name}.` : '';
+    $('ics-all').disabled = !p.length;
+    const byDay = (fn) => [1, 2].map((d) => { const l = p.filter((s) => s.day === d); return l.length ? fn(d, l) : ''; }).join('');
+    $('plan-body').innerHTML = byDay((d, l) => `<h3>Day ${d}, ${dayLabel(d)}</h3>` + l.map((s) => `<div class="row ${s.track}">
+        ${whenHtml(s)}</span>
+        <div><span class="title"><span>${esc(s.title)}</span></span>
+          <span class="by">${esc(s.speaker)}, ${s.track} hall</span>
+          ${notesHtml(s)}
+          <div class="links"><a class="link" href="${esc(gcalUrl(s))}" target="_blank" rel="noopener">Google Calendar</a><button class="link" data-act="ics-one" data-id="${s.id}">Apple or Outlook</button><button class="link" data-act="unpick" data-id="${s.id}" aria-label="Remove ${esc(s.title)}">Remove</button></div>
+        </div></div>`).join('')) || '<p class="blank">Nothing here yet. Tap a talk to pick it.</p>';
+    $('print').innerHTML = `<h1>${esc(CONFIG.name)}: my plan</h1><p>${esc(CONFIG.venue.name)}</p>` +
+      byDay((d, l) => `<h2>Day ${d}, ${dayLabel(d)}</h2><ul>${l.map((s) => `<li><b>${range(s)}</b>, ${s.track} hall<br>${esc(s.title)}, ${esc(s.speaker)}</li>`).join('')}</ul>`);
   }
 
   function download(name, text) {
@@ -458,63 +377,58 @@ if (typeof document !== 'undefined') (function () {
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
-  function setPick(id, on) { if (on) state.picks.add(id); else state.picks.delete(id); savePicks(); }
 
-  let clearArmed = false;
+  document.addEventListener('change', (e) => {
+    const id = Number(e.target.dataset.pick), s = BY_ID.get(id);
+    if (!s) return;
+    if (e.target.checked) {
+      // Nobody can sit in two halls: a pick replaces any pick that starts at the same time.
+      const out = picked().filter((o) => clashes(s, o));
+      change(() => { out.forEach((o) => state.picks.delete(o.id)); state.picks.add(id); });
+      if (out.length) toast(`Swapped out “${out[0].title}”`, true);
+      else $('toast').hidden = true;
+    } else {
+      change(() => state.picks.delete(id));
+      $('toast').hidden = true;
+    }
+    render();
+    const again = document.querySelector(`[data-pick="${id}"]`);
+    if (again) again.focus({ preventScroll: true });
+  });
+
   document.addEventListener('click', (e) => {
     const dayBtn = e.target.closest('[data-day]');
-    if (dayBtn) { state.day = Number(dayBtn.dataset.day); render(`[data-day="${state.day}"]`); window.scrollTo(0, 0); return; }
-    const chip = e.target.closest('.chip[data-track]');
-    if (chip) {
-      const t = chip.dataset.track;
-      if (state.tracks.size === 3) state.tracks = new Set([t]);           // first tap: show only this track
-      else if (state.tracks.has(t)) { state.tracks.delete(t); if (!state.tracks.size) state.tracks = new Set(TRACKS); }
-      else state.tracks.add(t);
-      render(`.chip[data-track="${t}"]`); return;
+    if (dayBtn) {
+      state.day = Number(dayBtn.dataset.day); render(); window.scrollTo(0, 0);
+      const f = document.querySelector(`[data-day="${state.day}"]`);
+      if (f) f.focus({ preventScroll: true });
+      return;
     }
-    if (e.target.id === 'only-picks') { state.only = !state.only; render('#only-picks'); return; }
     if (e.target === $('plan')) { $('plan').close(); return; }
-
     const b = e.target.closest('[data-act]');
     if (!b) return;
-    const id = Number(b.dataset.id), s = BY_ID.get(id), inPlan = Boolean(b.closest('dialog'));
-    if (b.dataset.act !== 'clear' && clearArmed) { clearArmed = false; $('clear-btn').textContent = 'Clear all'; }
+    const s = BY_ID.get(Number(b.dataset.id));
     switch (b.dataset.act) {
-      case 'toggle': {
-        const on = !state.picks.has(id);
-        setPick(id, on);
-        toast(on ? `Picked “${s.title}”` : `Removed “${s.title}”`);
-        render(`.pick[data-id="${id}"]`); break;
-      }
-      case 'swap': {
-        const drop = BY_ID.get(Number(b.dataset.drop));
-        setPick(drop.id, false); setPick(id, true);
-        toast(`Switched to “${s.title}”`);
-        render(`.pick[data-id="${id}"]`); break;
-      }
-      case 'unpick': setPick(id, false); toast(`Removed “${s.title}”`); render(inPlan ? '[data-act="close-plan"]' : null); break;
-      case 'open-plan': $('plan').showModal(); break;
+      case 'open-plan': $('toast').hidden = true; $('plan').showModal(); break;
       case 'close-plan': $('plan').close(); break;
-      case 'ics-all': download('lecture-festival-my-plan.ics', buildICS(picked())); toast('Calendar file downloaded. Open it to add your talks.'); break;
-      case 'ics-one': download(`talk-${id}.ics`, buildICS([s])); break;
+      case 'unpick': change(() => state.picks.delete(s.id)); render(); toast(`Removed “${s.title}”`, true); break;
+      case 'clear': if (state.picks.size) { change(() => state.picks.clear()); render(); toast('Cleared your picks', true); } break;
+      case 'undo': if (state.before) { state.picks = state.before; state.before = null; savePicks(); render(); } $('toast').hidden = true; break;
+      case 'ics-all': download('lecture-festival-my-plan.ics', buildICS(picked())); toast('Downloaded. Open the file to add your talks.'); break;
+      case 'ics-one': download(`talk-${s.id}.ics`, buildICS([s])); break;
+      case 'print': $('plan').close(); window.print(); break;
       case 'share': {
         const url = location.origin + location.pathname + '#p=' + picked().map((x) => x.id).join('.');
-        if (navigator.share) navigator.share({ title: CONFIG.name + ' — my picks', url }).catch(() => {});
+        if (navigator.share) navigator.share({ title: CONFIG.name + ': my picks', url }).catch(() => {});
         else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast('Link copied'), () => toast(url));
         else toast(url);
         break;
       }
-      case 'print': $('plan').close(); window.print(); break;
-      case 'clear':
-        if (!clearArmed) { clearArmed = true; b.textContent = 'Tap again to clear'; break; }
-        clearArmed = false; b.textContent = 'Clear all';
-        state.picks.clear(); savePicks(); toast('Cleared all picks'); render('[data-act="close-plan"]'); break;
-      case 'reset': state.tracks = new Set(TRACKS); state.q = ''; $('q').value = ''; state.only = false; render(); break;
-      case 'adopt-shared': state.picks = new Set(state.shared); savePicks(); // falls through
+      case 'adopt-shared': change(() => { state.picks = new Set(state.shared); }); // falls through
       case 'dismiss-shared': state.shared = null; $('share-banner').hidden = true; render(); break;
     }
   });
-  $('q').addEventListener('input', (e) => { state.q = e.target.value; renderSchedule(); });
+  $('plan').addEventListener('close', () => { $('toast').hidden = true; document.body.appendChild($('toast')); });
 
   // Picks arriving through a shared link
   const shared = parseShared(location.hash);
@@ -524,7 +438,7 @@ if (typeof document !== 'undefined') (function () {
     if (!state.picks.size) { state.picks = new Set(shared); savePicks(); }
     else if (!same) {
       state.shared = shared;
-      $('share-banner-text').textContent = `This link carries ${shared.length} picked talk${shared.length === 1 ? '' : 's'}. You already have ${state.picks.size} of your own.`;
+      $('share-banner-text').textContent = `This link has someone’s ${talks(shared.length)}. You already picked ${state.picks.size}.`;
       $('share-banner').hidden = false;
     }
   }
