@@ -46,23 +46,27 @@
   .days button[aria-pressed="true"] { color: var(--ink); text-decoration: underline wavy 2px; text-underline-offset: 7px; }
   .how { margin: 6px 0 18px; max-width: 62ch; font-size: 15px; color: var(--soft); }
 
-  /* Timetable — a single column by time on phones, the poster's three columns on wide screens */
+  /* Timetable: one shared timeline on the left. One column of talks on phones, three on wide screens */
   .sched { max-width: 640px; }
   .band { display: none; }
-  .entry { padding: 14px 0; }
-  .entry.newslot { border-top: 1px solid var(--rule); }
-  .or { font: italic 600 15px var(--serif); color: var(--soft); padding-left: 76px; margin: -4px 0; }
-  .talk { display: grid; grid-template-columns: 76px minmax(0, 1fr); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .slot { display: grid; grid-template-columns: 62px minmax(0, 1fr); border-top: 1px solid var(--rule); padding: 14px 0; }
+  .hour { margin: 0; position: sticky; top: 66px; align-self: start; font: 400 13px/1 var(--sans); }
+  .hour b { display: block; font: 800 27px/1 var(--serif); letter-spacing: -0.02em; margin-bottom: 4px; }
+  .end { color: var(--soft); font: italic 600 15px/1.7 var(--serif); }
+  .entry + .or { margin: 12px 0; }
+  .or { font: italic 600 15px/1 var(--serif); color: var(--soft); padding-left: 42px; }
+  .talk { display: grid; grid-template-columns: 42px minmax(0, 1fr); cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .talk:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
   .when { display: flex; flex-direction: column; align-items: flex-start; }
   .when b { font: 800 23px/1 var(--serif); letter-spacing: -0.02em; white-space: nowrap; }
   .when i { font: 400 13px/1 var(--sans); margin-top: 7px; }
-  .tick { margin-top: 12px; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; font: 800 17px/1 var(--sans); }
+  .tick { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; font: 800 17px/1 var(--sans); }
   .tick::before { content: '+'; }
   .picked .tick { background: var(--ink); color: var(--paper); transform: rotate(-8deg); }
   .picked .tick::before { content: '✓'; }
   .what { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
   .hall { font: 800 15px/1 var(--serif); color: var(--deep); }
+  .hall small { font: 400 14px/1 var(--sans); color: var(--soft); margin-left: 5px; }
   .title { font-weight: 800; font-size: 21px; line-height: 1.05; letter-spacing: -0.01em; }
   .picked .title span { background: linear-gradient(transparent 12%, var(--tint) 12%, var(--tint) 92%, transparent 92%); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 4px; margin: 0 -4px; }
   .sub { font-size: 15px; line-height: 1.15; }
@@ -70,18 +74,22 @@
   .who b { font-weight: 800; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
   .tags i { font: 600 13px/1 var(--sans); background: var(--tint); border-radius: 999px; padding: 5px 10px; }
-  .note { margin: 8px 0 0 76px; font: italic 600 14px/1.25 var(--serif); color: var(--soft); }
+  .note { margin: 8px 0 0 42px; font: italic 600 14px/1.25 var(--serif); color: var(--soft); }
   .note.clash { color: #a3260f; }
   .link { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
 
   @media (min-width: 960px) {
-    .sched { max-width: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(92px, auto); column-gap: 0; }
+    .sched { max-width: none; display: grid; grid-template-columns: 78px repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(92px, auto); column-gap: 0; }
+    .slot, .slot-talks { display: contents; }
+    .hour { grid-column: 1; position: static; padding-top: 12px; border-top: 1px solid var(--rule); align-self: stretch; }
     .band { display: block; grid-row: 1; background: var(--c); color: #fff; padding: 18px 26px 22px; margin-bottom: 16px; }
     .band small { display: block; font: 600 14px var(--sans); }
     .band b { display: flex; align-items: center; gap: 16px; font: 900 32px/1 var(--serif); }
     .band b::after { content: ''; flex: 1; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'%3E%3Cpath d='M0 7c10-8 20-8 30 0s20 8 30 0 20-8 30 0 20 8 30 0' fill='none' stroke='%23f8eedc' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center; }
-    .entry { padding: 12px 26px; border: 0 !important; }
-    .or, .hall { display: none; }
+    .entry { padding: 12px 22px 20px 0; margin-left: 22px; border-top: 1px solid var(--rule); }
+    .or, .end { display: none; }
+    .hall { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .talk { position: relative; }
     .title { font-size: 20px; }
   }
 
@@ -326,13 +334,13 @@ if (typeof document !== 'undefined') (function () {
   function notesHtml(s) {
     return picked().filter((o) => overlaps(s, o)).map((o) => `<p class="note${clashes(s, o) ? ' clash' : ''}">${esc(overlapText(s, o))}</p>`).join('');
   }
-  function entryHtml(s, isNew) {
+  function entryHtml(s) {
     const on = state.picks.has(s.id);
-    return `<div class="entry ${s.track}${isNew ? ' newslot' : ''}${on ? ' picked' : ''}" style="grid-column:${TRACKS.indexOf(s.track) + 1};grid-row:${(s.start - 540) / 60 + 2} / span 2">
+    return `<div class="entry ${s.track}${on ? ' picked' : ''}" style="grid-column:${TRACKS.indexOf(s.track) + 2};grid-row:${(s.start - 540) / 60 + 2} / span 2">
       <label class="talk"><input class="sr" type="checkbox" data-pick="${s.id}"${on ? ' checked' : ''}>
-        ${whenHtml(s)}<span class="tick" aria-hidden="true"></span></span>
+        <span class="tick" aria-hidden="true"></span>
         <span class="what">
-          <span class="hall">${s.track}</span>
+          <span class="hall">${s.track} <small>until ${fmt(s.end)}</small></span>
           <span class="title"><span>${esc(s.title)}</span></span>
           <span class="sub">${esc(s.sub)}</span>
           <span class="who"><b>${esc(s.speaker)}</b>, ${esc(s.aff)}</span>
@@ -345,13 +353,12 @@ if (typeof document !== 'undefined') (function () {
   function render() {
     $('days').innerHTML = [1, 2].map((d) => `<button data-day="${d}" aria-pressed="${state.day === d}">Day ${d}<small>${dayLabel(d)}</small></button>`).join('');
 
-    let last = -1;
-    $('sched').innerHTML = TRACKS.map((t, i) => `<div class="band ${t}" style="grid-column:${i + 1}"><small>Day ${state.day}</small><b>${t}</b></div>`).join('') +
-      SESSIONS.filter((s) => s.day === state.day).sort(inOrder).map((s) => {
-        const isNew = s.start !== last;
-        last = s.start;
-        return (isNew ? '' : '<div class="or">or</div>') + entryHtml(s, isNew);
-      }).join('');
+    const today = SESSIONS.filter((s) => s.day === state.day).sort(inOrder);
+    const hour = (min) => { const [h, m] = fmt(min).split(' '); return `<h2 class="hour" style="grid-row:${(min - 540) / 60 + 2}"><b>${h}</b>${m}</h2>`; };
+    const last = Math.max(...today.map((s) => s.end));
+    $('sched').innerHTML = TRACKS.map((t, i) => `<div class="band ${t}" style="grid-column:${i + 2}"><small>Day ${state.day}</small><b>${t}</b></div>`).join('') +
+      [...new Set(today.map((s) => s.start))].map((start) => `<section class="slot">${hour(start)}<div class="slot-talks">${today.filter((s) => s.start === start).map(entryHtml).join('<div class="or">or</div>')}</div></section>`).join('') +
+      `<section class="slot">${hour(last)}<div class="end">Last talks end</div></section>`;
 
     const p = picked(), n = clashCount();
     const clashText = n ? `, ${n} at the same time` : '';
