@@ -1,1643 +1,536 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Things / People / Planet — Day 1 &amp; Day 2 Interactive Schedule</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            parchment: '#f8f2e4',
-            things: {
-              DEFAULT: '#0ea5e9',
-              tint: '#e0f2fe',
-              ink: '#0c4a6e',
-            },
-            people: {
-              DEFAULT: '#ec4899',
-              tint: '#fce7f3',
-              ink: '#831843',
-            },
-            planet: {
-              DEFAULT: '#16a34a',
-              tint: '#dcfce7',
-              ink: '#14532d',
-            },
-          },
-        },
-      },
-    };
-  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture Festival 2026 — pick your talks</title>
+<meta name="description" content="36 talks, 3 halls, 19–20 December 2026, Bengaluru. Pick your talks, sort out clashes and add them to your calendar.">
+<meta property="og:title" content="Lecture Festival 2026 — pick your talks">
+<meta property="og:description" content="36 talks, 3 halls, 19–20 December 2026, Bengaluru. Pick your talks and add them to your calendar.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f9efdc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Crect width='1' height='3' fill='%230aa5e6'/%3E%3Crect x='1' width='1' height='3' fill='%23ff5c8d'/%3E%3Crect x='2' width='1' height='3' fill='%231faa0f'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f9efdc; --ink: #1d1a16; --muted: #5f574b; --line: #dccfb4; --card: #fffaf0;
+    --things: #0aa5e6; --things-tint: #cdeaf5; --things-ink: #06486a;
+    --people: #ff5c8d; --people-tint: #ffd6e0; --people-ink: #8a1238;
+    --planet: #1faa0f; --planet-tint: #d3ecbf; --planet-ink: #17500c;
+    --warn-bg: #ffe9a8; --warn-ink: #4d3600;
+    --serif: Georgia, 'Times New Roman', serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; padding-bottom: 96px; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 14px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .ribbon { display: grid; grid-template-columns: repeat(3, 1fr); height: 8px; }
+  .ribbon i:nth-child(1) { background: var(--things); }
+  .ribbon i:nth-child(2) { background: var(--people); }
+  .ribbon i:nth-child(3) { background: var(--planet); }
+
+  header.top { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 10px; padding-bottom: 10px; }
+  h1 { margin: 0; font: 700 22px/1.1 var(--serif); letter-spacing: -0.01em; }
+  h1 .t { color: var(--things-ink); } h1 .p { color: var(--people-ink); } h1 .l { color: var(--planet-ink); }
+  h1 .s { color: #b9ab8d; font-weight: 400; padding: 0 2px; }
+  h1 small { display: block; margin-top: 4px; font: 500 13px/1.3 system-ui, sans-serif; color: var(--muted); letter-spacing: 0; }
+  .days { display: flex; gap: 6px; }
+  .days button { border: 2px solid var(--ink); background: transparent; border-radius: 999px; padding: 7px 16px; font-weight: 700; font-size: 15px; min-height: 40px; }
+  .days button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .days small { font-weight: 500; opacity: .85; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 0 4px; }
+  .controls input[type=search] { flex: 1 1 220px; min-width: 0; border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 9px 12px; min-height: 40px; }
+  .chip { border: 2px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 13px; font-weight: 700; font-size: 14px; min-height: 40px; color: var(--muted); }
+  .chip[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+  .chip[data-track=Things][aria-pressed="true"] { background: var(--things-tint); border-color: var(--things); color: var(--things-ink); }
+  .chip[data-track=People][aria-pressed="true"] { background: var(--people-tint); border-color: var(--people); color: var(--people-ink); }
+  .chip[data-track=Planet][aria-pressed="true"] { background: var(--planet-tint); border-color: var(--planet); color: var(--planet-ink); }
+  .chip#only-picks[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .hint { margin: 6px 0 12px; font-size: 14px; color: var(--muted); }
+
+  /* Schedule: list by default, poster grid on wide screens when nothing is filtered */
+  .sched { display: flex; flex-direction: column; gap: 10px; max-width: 720px; margin: 0 auto; }
+  .th, .hr { display: none; }
+  .slot-h { margin: 14px 0 0; font: 700 20px/1.2 var(--serif); display: flex; align-items: baseline; gap: 10px; }
+  .slot-h:first-child { margin-top: 4px; }
+  .slot-h span { font: 600 13px/1.2 system-ui, sans-serif; color: var(--muted); }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-left: 8px solid var(--c); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .card.Things { --c: var(--things); --tint: var(--things-tint); --cink: var(--things-ink); }
+  .card.People { --c: var(--people); --tint: var(--people-tint); --cink: var(--people-ink); }
+  .card.Planet { --c: var(--planet); --tint: var(--planet-tint); --cink: var(--planet-ink); }
+  .card.picked { background: var(--tint); border-color: var(--c); box-shadow: 0 0 0 2px var(--c); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13px; font-weight: 700; color: var(--cink); }
+  .meta .trk { background: var(--tint); border-radius: 999px; padding: 2px 9px; }
+  .card.picked .meta .trk { background: var(--card); }
+  .meta a, .meta .venue { font-weight: 600; }
+  .card h3 { margin: 0; font-size: 18px; line-height: 1.2; font-weight: 800; }
+  .card .sub { margin: 0; font-size: 14.5px; color: #3d372e; }
+  .card .who { margin: 0; font-size: 14px; }
+  .card .who b { font-weight: 700; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tags span { background: var(--tint); color: var(--cink); border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 700; }
+  .card.picked .tags span { background: var(--card); }
+  .note { font-size: 13px; border-radius: 8px; padding: 7px 9px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .note.clash { background: var(--warn-bg); color: var(--warn-ink); font-weight: 600; }
+  .note.soft { background: transparent; padding: 0; color: var(--muted); }
+  .note button { border: 1px solid currentColor; background: transparent; border-radius: 999px; padding: 4px 11px; font-size: 13px; font-weight: 700; min-height: 32px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; }
+  .btn { border: 2px solid var(--ink); background: transparent; border-radius: 10px; padding: 8px 14px; font-weight: 800; font-size: 14.5px; min-height: 42px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+  .btn.primary { background: var(--ink); color: var(--bg); }
+  .btn.small { min-height: 36px; padding: 5px 11px; font-size: 13px; border-width: 1.5px; }
+  .btn.danger { border-color: #9b1c1c; color: #9b1c1c; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .pick { flex: 1 1 auto; }
+  .card.picked .pick { background: var(--ink); color: var(--bg); }
+  .empty { text-align: center; padding: 40px 10px; color: var(--muted); }
+
+  @media (min-width: 940px) {
+    .sched.full { display: grid; max-width: none; grid-template-columns: 62px repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(76px, auto); gap: 8px 10px; }
+    .sched.full .slot-h { display: none; }
+    .sched.full .th { display: block; grid-row: 1; color: #fff; border-radius: 12px; padding: 10px 14px; font: 700 24px/1.1 var(--serif); }
+    .sched.full .th small { display: block; font: 600 13px/1.3 system-ui, sans-serif; margin-top: 3px; }
+    .sched.full .th.Things { background: var(--things); } .sched.full .th.People { background: var(--people); } .sched.full .th.Planet { background: var(--planet); }
+    .sched.full .hr { display: block; grid-column: 1; font: 700 15px/1 var(--serif); text-align: right; padding-top: 2px; border-top: 1px solid var(--line); color: var(--muted); }
+    .sched.full .card h3 { font-size: 17px; }
+  }
+
+  /* Bottom bar */
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; background: var(--ink); color: var(--bg); padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); display: none; }
+  .has-picks .bar { display: block; }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0; }
+  .bar b { font-size: 15px; }
+  .bar .warn { color: #ffd45c; }
+  .bar .btn { border-color: var(--bg); background: var(--bg); color: var(--ink); white-space: nowrap; }
+
+  /* Plan dialog */
+  dialog { border: 0; padding: 0; background: var(--bg); color: var(--ink); width: min(560px, 100vw); max-width: 100vw; max-height: 100dvh; height: 100dvh; margin: 0 0 0 auto; box-shadow: -8px 0 30px rgba(0,0,0,.25); }
+  dialog::backdrop { background: rgba(29,26,22,.5); }
+  dialog[open] { display: flex; flex-direction: column; }
+  .dh { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .dh h2 { margin: 0; font: 700 22px/1.1 var(--serif); }
+  .dh p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+  .db { flex: 1; overflow-y: auto; padding: 14px 16px; }
+  .db h3 { margin: 16px 0 8px; font: 700 17px/1.2 var(--serif); }
+  .db h3:first-child { margin-top: 0; }
+  .item { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--c); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+  .item.Things { --c: var(--things); --cink: var(--things-ink); } .item.People { --c: var(--people); --cink: var(--people-ink); } .item.Planet { --c: var(--planet); --cink: var(--planet-ink); }
+  .item .when { font-size: 13px; font-weight: 700; color: var(--cink); }
+  .item .ttl { font-weight: 800; margin: 2px 0; }
+  .item .spk { font-size: 13.5px; color: var(--muted); }
+  .item .note { margin-top: 6px; }
+  .item .acts { margin-top: 8px; padding: 0; }
+  .df { border-top: 1px solid var(--line); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--card); }
+  .df .btn.primary { width: 100%; }
+  .df p { margin: 6px 0 10px; font-size: 12.5px; color: var(--muted); }
+  .df .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .banner { background: var(--warn-bg); color: var(--warn-ink); padding: 10px 0; font-size: 14px; font-weight: 600; }
+  .banner .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+
+  #toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 99; background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; max-width: 92vw; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+  #toast:empty { display: none; }
+  #print { display: none; }
+  [hidden] { display: none !important; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    header.top { position: static; }
+    .controls, .hint, .bar, dialog, #toast, .acts, .note, .days, .banner { display: none !important; }
+    .card { break-inside: avoid; box-shadow: none !important; }
+    .has-picks main, .has-picks header.top, .has-picks .ribbon { display: none; }
+    .has-picks #print { display: block; padding: 0 8px; font-size: 13px; }
+    #print h1 { font-size: 20px; margin: 0 0 8px; } #print h2 { font-size: 15px; margin: 14px 0 4px; }
+    #print li { margin-bottom: 6px; }
+  }
+</style>
 </head>
-<body class="bg-[#f8f2e4] text-stone-900 font-sans antialiased min-h-screen selection:bg-amber-200 selection:text-stone-900">
-  <!-- Skip link for keyboard navigation -->
-  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-stone-900 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg">
-    Skip to schedule content
-  </a>
+<body>
+<div class="ribbon" aria-hidden="true"><i></i><i></i><i></i></div>
 
-  <!-- Top Track Ribbon inspired by the festival poster -->
-  <div class="grid grid-cols-3 h-2.5 w-full" aria-hidden="true">
-    <div class="bg-[#0ea5e9]"></div>
-    <div class="bg-[#ec4899]"></div>
-    <div class="bg-[#16a34a]"></div>
+<header class="top">
+  <div class="wrap">
+    <h1><span class="t">Things</span><span class="s">/</span><span class="p">People</span><span class="s">/</span><span class="l">Planet</span><small>Lecture Festival · 19–20 December 2026 · <a id="venue-link" target="_blank" rel="noopener"></a></small></h1>
+    <div class="days" role="group" aria-label="Day" id="days"></div>
   </div>
+</header>
 
-  <!-- Sticky Application Header -->
-  <header class="sticky top-0 z-30 border-b border-stone-300/80 bg-[#f8f2e4]/95 backdrop-blur-md">
-    <div class="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
-      <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <div>
-          <h1 class="text-xl font-extrabold tracking-tight text-stone-900 sm:text-2xl flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span class="text-[#0c4a6e]">Things</span>
-            <span class="text-stone-400 font-light" aria-hidden="true">/</span>
-            <span class="text-[#831843]">People</span>
-            <span class="text-stone-400 font-light" aria-hidden="true">/</span>
-            <span class="text-[#14532d]">Planet</span>
-            <span class="ml-1 rounded-full border border-stone-300 bg-white px-2.5 py-0.5 text-xs font-semibold text-stone-700">
-              Day 1 &amp; Day 2
-            </span>
-          </h1>
-          <p class="mt-0.5 text-xs sm:text-sm text-stone-700">
-            36 talks across 3 parallel tracks · 9:00 AM–10:00 PM (Planet runs odd-hour slots; Things &amp; People run even-hour slots)
-          </p>
-        </div>
+<div class="banner" id="share-banner" hidden>
+  <div class="wrap">
+    <span id="share-banner-text"></span>
+    <button class="btn small" data-act="adopt-shared">Use shared picks</button>
+    <button class="btn small" data-act="dismiss-shared">Keep mine</button>
+  </div>
+</div>
 
-        <!-- Primary View & Itinerary Controls -->
-        <div class="flex flex-wrap items-center gap-2">
-          <nav aria-label="Primary view" class="inline-flex rounded-xl border border-stone-300 bg-white p-1 shadow-sm">
-            <button type="button" id="tab-timeline" data-view="timeline" class="view-tab rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-stone-900">
-              Timeline
-            </button>
-            <button type="button" id="tab-list" data-view="list" class="view-tab rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-stone-900">
-              List
-            </button>
-            <button type="button" id="tab-directory" data-view="directory" class="view-tab rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-stone-900">
-              Speakers
-            </button>
-          </nav>
+<main class="wrap">
+  <div class="controls">
+    <label class="sr" for="q">Search talks, speakers or topics</label>
+    <input type="search" id="q" placeholder="Search talk, speaker or topic" autocomplete="off">
+    <button class="chip" data-track="Things">Things</button>
+    <button class="chip" data-track="People">People</button>
+    <button class="chip" data-track="Planet">Planet</button>
+    <button class="chip" id="only-picks" aria-pressed="false">My picks</button>
+  </div>
+  <p class="hint">Pick the talks you want, then add them to your calendar. Each talk is one hour of lecture and one hour of discussion. Planet starts an hour before the other two halls, so you can leave a discussion to catch a lecture next door. Two talks at the same time is a real clash: pick one.</p>
+  <div id="sched" class="sched"></div>
+</main>
 
-          <button type="button" id="open-itinerary-btn" class="inline-flex items-center gap-2 rounded-xl bg-stone-900 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-900 focus:ring-offset-2 focus:ring-offset-[#f8f2e4]">
-            <span>My Itinerary</span>
-            <span id="saved-count-badge" class="rounded-full bg-white px-2 py-0.5 text-xs font-bold text-stone-900">0</span>
-            <span id="header-conflict-dot" class="hidden rounded-full bg-amber-400 px-1.5 py-0.5 text-[11px] font-extrabold text-stone-950">!</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </header>
+<div class="bar">
+  <div class="wrap">
+    <b id="bar-text"></b>
+    <button class="btn" data-act="open-plan">My plan &amp; calendar</button>
+  </div>
+</div>
 
-  <!-- Live Conflict Alert Banner -->
-  <div id="conflict-banner" class="hidden border-b border-amber-400 bg-amber-100 text-amber-950" role="status" aria-live="polite">
-    <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-      <div class="flex items-start gap-2.5 text-xs sm:text-sm">
-        <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-500 text-xs font-extrabold text-stone-950" aria-hidden="true">!</span>
-        <p id="conflict-banner-text" class="font-medium"></p>
-      </div>
-      <button type="button" id="banner-open-itinerary" class="self-start sm:self-auto rounded-lg border border-amber-700/30 bg-white px-3 py-1.5 text-xs font-semibold text-amber-950 hover:bg-amber-50 focus:outline-none focus:ring-2 focus:ring-amber-800">
-        Inspect overlaps
-      </button>
+<dialog id="plan" aria-labelledby="plan-title">
+  <div class="dh">
+    <div><h2 id="plan-title">My plan</h2><p id="plan-sub"></p></div>
+    <button class="btn small" data-act="close-plan">Close</button>
+  </div>
+  <div class="db" id="plan-body"></div>
+  <div class="df">
+    <button class="btn primary" id="ics-all" data-act="ics-all">Add all to calendar</button>
+    <p id="ics-help">Downloads one calendar file (.ics). Open it to add every pick to Apple Calendar, Google Calendar or Outlook.</p>
+    <div class="row">
+      <button class="btn small" data-act="share">Share my picks</button>
+      <button class="btn small" data-act="print">Print</button>
+      <button class="btn small danger" data-act="clear" id="clear-btn">Clear all</button>
     </div>
   </div>
+</dialog>
 
-  <!-- Main Workspace -->
-  <main id="main-content" class="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8 space-y-5">
-    <!-- Filter & Search Control Panel -->
-    <section aria-label="Schedule filters and search" class="rounded-2xl border border-stone-300 bg-white p-4 shadow-sm space-y-4">
-      <div class="grid grid-cols-1 gap-3 lg:grid-cols-12 lg:items-center">
-        <!-- Day Switcher -->
-        <div class="lg:col-span-4 flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by day">
-          <button type="button" data-day="all" class="day-btn rounded-xl border px-3 py-2 text-xs sm:text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-stone-900">
-            Both Days (36)
-          </button>
-          <button type="button" data-day="1" class="day-btn rounded-xl border px-3 py-2 text-xs sm:text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-stone-900">
-            Day 1 (18)
-          </button>
-          <button type="button" data-day="2" class="day-btn rounded-xl border px-3 py-2 text-xs sm:text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-stone-900">
-            Day 2 (18)
-          </button>
-        </div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="print"></div>
 
-        <!-- Instant Keyword Search -->
-        <div class="lg:col-span-5 relative">
-          <label for="search-input" class="sr-only">Search title, subtitle, speaker, affiliation, or tag</label>
-          <input
-            id="search-input"
-            type="search"
-            placeholder="Search talk, speaker, institution, or tag..."
-            class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-500 focus:border-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-stone-900/20"
-          />
-        </div>
+<script>
+'use strict';
+/* ---------- Event settings: edit these ---------- */
+const CONFIG = {
+  name: 'Lecture Festival 2026',
+  utcOffsetMin: 330,                    // India Standard Time
+  timeZone: 'Asia/Kolkata',
+  days: { 1: '2026-12-19', 2: '2026-12-20' },
+  venue: { name: 'Jayamahal Palace Grounds, Bengaluru', map: 'https://www.google.com/maps/search/?api=1&query=Jayamahal+Palace+Grounds+Bengaluru' },
+};
 
-        <!-- Sort Dropdown & Clear Filters -->
-        <div class="lg:col-span-3 flex items-center justify-between lg:justify-end gap-2">
-          <div id="sort-control-wrap" class="flex items-center gap-1.5">
-            <label for="sort-select" class="text-xs font-semibold text-stone-700 whitespace-nowrap">Sort:</label>
-            <select id="sort-select" class="rounded-xl border border-stone-300 bg-stone-50 px-2.5 py-2 text-xs sm:text-sm font-medium text-stone-900 focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/20">
-              <option value="time">Start Time</option>
-              <option value="track">Track</option>
-              <option value="title">Title (A–Z)</option>
-              <option value="speaker">Speaker (A–Z)</option>
-            </select>
-          </div>
-          <button type="button" id="clear-filters-btn" class="rounded-xl border border-stone-300 bg-stone-100 px-3 py-2 text-xs font-semibold text-stone-800 hover:bg-stone-200 focus:outline-none focus:ring-2 focus:ring-stone-900 disabled:opacity-40">
-            Clear
-          </button>
-        </div>
-      </div>
+// [id, day, track, start hour (24h), title, subtitle, speaker, affiliation, tags]. Every talk is 2 hours.
+const RAW = [
+  [1,1,"Things",10,"Who's Running Your Body Clock?","The science of sleep, circadian rhythms & body time","Shaon Chakrabarti","Associate Professor, NCBS-TIFR",["Biomechanics","Mind-boggling"]],
+  [2,1,"Things",12,"What the Helix is Genome?","And why does it matter?","Ashwini Mohan","Researcher, University of Vienna",["Biology","Genomics","Wildlife"]],
+  [3,1,"Things",14,"How to Think in AI? (Without losing your mind)","A feminist-standup act on AI, protein folding & tech culture","Aruna Rajan","CPO-CTO, Numarg; Former Head of Applied AI, Google",["AI","Feminism","Biology","Funny"]],
+  [4,1,"Things",16,"Extra-dimensional Explorations","World beyond dimensions in string theory","K. Sridhar","Particle physicist and novelist; Professor of Physics, APU",["Physics","Mind-boggling"]],
+  [5,1,"Things",18,"Einstein's Messengers","The fascinating story of gravitational waves","P. Ajith","Professor of Astrophysics, ICTS",["Physics","Mind-boggling"]],
+  [6,1,"Things",20,"Neuroscience of Perception","Why we can't yet make AIs perceive like us","SP Arun","Professor, Center for Neuroscience, IISc",["Neuroscience","Mind-boggling"]],
+  [7,1,"People",10,"The Brief History of Electric Guitar","Chronicling 100 years of innovation","Bruce Lee Mani","Singer-Guitarist-Songwriter, Thermal & a Quarter",["History","Music","Fun"]],
+  [8,1,"People",12,"Hindi Cheeni Bhai Why","How India can balance its relationship with China","Manoj Kewalramani","Chairperson, Geostrategy Programme, Takshashila",["Geopolitics","Funny","IR"]],
+  [9,1,"People",14,"Gender and Patriarchy Explained","So...who decided what a man or woman should be?","Gita Chadha","Feminist Sociologist; Professor, Azim Premji University",["Feminism","Revelatory","Fun"]],
+  [10,1,"People",16,"Whole Numbers and Half Truths","What data can and cannot tell us about modern India","Rukmini S.","Founder, Data for India",["Data","Mind-boggling","Revelatory"]],
+  [11,1,"People",18,"Pretty Old Cars of Bangalore","Tracing Bangalore's history through its automobiles","TR Raghunandan","Former IAS officer, vintage car collector & restorer",["Oral History","Funny","Bangalore"]],
+  [12,1,"People",20,"Machh, Mishti & the Myth of a Casteless Bengal","A teardown of Bengal's Bhadralok","Tamoghna Halder","Faculty (Economics), Azim Premji University",["Sociology","Economics","Funny"]],
+  [13,1,"Planet",9,"The Hidden Lives of Plants","How plants stay rooted yet are mysteriously dynamic","Meghna Krishnadas","Ecologist & Scientist, NCBS-TIFR",["Ecology","Mind-boggling","Witty"]],
+  [14,1,"Planet",11,"Sh*t That Saves Us","How Bengaluru's wastewater predicts pandemics before we do","Farah Ishtiaq","Principal Scientist, TIGS",["Epidemiology","Revelatory","Fun"]],
+  [15,1,"Planet",13,"Much Ado About 'Moth'ing","Why moths crash the light party and why evolution lets them?","Pritha Dey","Moth Biologist, NCBS",["Wildlife","Mind-boggling","Funny"]],
+  [16,1,"Planet",15,"Why Are Animals Colourful?","Understanding sex and danger in the wild","Maria Thaker","Professor, Center for Ecological Sciences, IISc",["Wildlife","Funny","Mind-boggling"]],
+  [17,1,"Planet",17,"What's in a Name?","Great trivias. Terrible jokes. A trivia comedy show.","Nipun Jain & Mohit Mamoria","Founders, Arey Pata Hai & Picnic Post",["General Knowledge","Comedy"]],
+  [18,1,"Planet",19,"Game of Dholes","Saving India's wild dogs amidst power, pack politics & predators","Arjun Srivathsa","Campus Fellow, NCBS; Expert on Large Carnivores",["Wildlife","Funny","Mind-boggling"]],
+  [19,2,"Things",10,"The Brain's GPS","What can AI learn from the brain?","Sarthak Chandra","Computational Neuroscientist, ICTS-TIFR",["Neuroscience","AI","Mind-boggling"]],
+  [20,2,"Things",12,"What the Hell Just Happened in AI?","The great shift of 2026, and what 2027 looks like","Paras Chopra","Founder, Lossfunk",["AI","Mind-boggling"]],
+  [21,2,"Things",14,"Six Ways Dark Matter Can Kill You","How the invisible substance filling the universe may hold a deadly secret","Nirmal Raj","Particle Theorist & Assistant Professor of Physics at IISc",["Physics","Deep-dive","Funny"]],
+  [22,2,"Things",16,"Tile Me More!","Discover the beautiful mathematics of chessboards, legos and tiles","Aravind Ayyer","Professor, IISc",["Math","Technical","Mind-boggling"]],
+  [23,2,"Things",18,"Off-roading on an Alien World","Martian tales from a former NASA engineer","Nimisha Mittal","Former Spacecraft Systems Engineer, NASA JPL",["Space","Mind-boggling","Inspiring"]],
+  [24,2,"Things",20,"How to Botte a Star on Earth","How magnetic fields could make confining fusion energy possible on Earth","Dr. Amitava Bhattacharjee","Professor of Astrophysical Sciences, Princeton University; Awardee, James Clerk Maxwell Prize",["Physics","Mind-boggling"]],
+  [25,2,"People",10,"Draw Your Conclusions","The art & science of visual thinking","Kaustubh Khare","Semiotician & educator",["Art & Design","Workshop","Fun"]],
+  [26,2,"People",12,"Beyond the Psychiatrist's Couch","Privilege, stigma & access to mental health in communities","Mukta Gundi","Faculty, School of Development, Azim Premji University",["Mental Health","Revelatory"]],
+  [27,2,"People",14,"When Protests Change Politics","What CJP, Left & Congress protests mean for Indian politics","Zoya Hassan","Professor Emerita, JNU",["Political Science","Revelatory"]],
+  [28,2,"People",16,"Why is the Indian Government the Way It Is?","Myths, trade-offs & the hidden logic of India's governance","Pranay Kotasthane","Deputy Director, Takshashila Inst.",["Policy","Mind-boggling"]],
+  [29,2,"People",18,"Game Theory of War","Why nations fight when everyone loses","Anand Shrivastava","Associate Professor (Economics), Azim Premji University",["Economics","Fun","Mind-boggling"]],
+  [30,2,"People",20,"Kuch Kuch Data Hai","Come, fall in love with Bollywood with data visuals","Surbhi Bhatia","Data Journalist and Data Visualisation Designer",["Data","Mind-boggling","Funny"]],
+  [31,2,"Planet",9,"Monkey Business","What villages and forests reveal about macaques, gibbons and apes","Ishika Ramakrishna","Primatologist, Center for Wildlife Studies",["Wildlife","Mind-boggling","Fun"]],
+  [32,2,"Planet",11,"Let's Get the Heat Up This December","Climate change and India's growing heat crisis","Apekshita Varshney","Founder, Heatwatch",["Climate","Activism","Inspiring"]],
+  [33,2,"Planet",13,"Origin of Life","How dead chemicals mingle, self-organise & possible invent life?.","Shashi Thutupalli","Associate Professor, NCBS-TIFR",["Evolution","Chemistry","History"]],
+  [34,2,"Planet",15,"Fly Me To The Moon","From Apollo to Chandrayan to Chang'e: the history & future of lunar exploration","Jatan Mehta","Space Writer",["History","Space","Fun"]],
+  [35,2,"Planet",17,"From Ragi Mudde to Maggi: The Political Ecology of Food","How do nature, culture and power shape what we eat?","Amita Baviskar","Professor Environmental Studies and Sociology & Anthropology, Ashoka University",["Environment","Anthropology"]],
+  [36,2,"Planet",19,"Ten Million Fireflies","What the night reveals when we learn to look","Sriram Murali","Fireflies and Light Pollution Expert, NatGeo Explorer",["Ecology","Urban Policy","Revelatory"]]
+];
 
-      <!-- Track Filter Pills + Active Match Summary -->
-      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-stone-200 pt-3">
-        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by track">
-          <span class="text-xs font-semibold uppercase tracking-wide text-stone-600">Tracks:</span>
-          <button type="button" data-track="Things" class="track-btn inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition focus:outline-none focus:ring-2 focus:ring-[#0c4a6e]">
-            <span class="h-2.5 w-2.5 rounded-full bg-[#0ea5e9]" aria-hidden="true"></span>
-            Things (10 AM–10 PM)
-          </button>
-          <button type="button" data-track="People" class="track-btn inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition focus:outline-none focus:ring-2 focus:ring-[#831843]">
-            <span class="h-2.5 w-2.5 rounded-full bg-[#ec4899]" aria-hidden="true"></span>
-            People (10 AM–10 PM)
-          </button>
-          <button type="button" data-track="Planet" class="track-btn inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition focus:outline-none focus:ring-2 focus:ring-[#14532d]">
-            <span class="h-2.5 w-2.5 rounded-full bg-[#16a34a]" aria-hidden="true"></span>
-            Planet (9 AM–9 PM)
-          </button>
-        </div>
-        <p id="results-summary" class="text-xs font-semibold text-stone-700" aria-live="polite"></p>
-      </div>
+const TRACKS = ['Things', 'People', 'Planet'];
+const SESSIONS = RAW.map((r) => ({ id: r[0], day: r[1], track: r[2], start: r[3] * 60, end: r[3] * 60 + 120, title: r[4], sub: r[5], speaker: r[6], aff: r[7], tags: r[8] }));
+const BY_ID = new Map(SESSIONS.map((s) => [s.id, s]));
 
-      <!-- Topic / Vibe Tag Chips -->
-      <div class="border-t border-stone-200 pt-3">
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <span class="text-xs font-semibold uppercase tracking-wide text-stone-600">Topic &amp; Vibe Tags</span>
-          <button type="button" id="toggle-tags-btn" class="text-xs font-semibold text-stone-700 underline hover:text-stone-950 focus:outline-none focus:ring-2 focus:ring-stone-900 rounded">
-            Collapse tags
-          </button>
-        </div>
-        <div id="tag-chips-container" class="flex flex-wrap gap-1.5" role="group" aria-label="Filter by topic or vibe tag"></div>
-      </div>
-    </section>
+function fmt(min) {
+  const h = Math.floor(min / 60), m = min % 60;
+  return `${h % 12 === 0 ? 12 : h % 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h >= 12 && h < 24 ? 'PM' : 'AM'}`;
+}
+const range = (s) => `${fmt(s.start)} – ${fmt(s.end)}`;
+const overlaps = (a, b) => a.id !== b.id && a.day === b.day && a.start < b.end && b.start < a.end;
+// Each talk is 1 hour of lecture, then 1 hour of discussion. Two talks at the same time is a real clash.
+// A talk that starts one hour later only overlaps the discussion hour of the earlier talk.
+const clashes = (a, b) => overlaps(a, b) && a.start === b.start;
+function overlapText(a, b) {
+  if (a.start === b.start) return `Same time as “${b.title}” (${b.track})`;
+  return a.start > b.start
+    ? `Starts in the discussion hour of “${b.title}” (${b.track})`
+    : `“${b.title}” (${b.track}) starts in this talk’s discussion hour`;
+}
+function dayLabel(day) {
+  const iso = CONFIG.days[day];
+  if (!iso) return '';
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+}
 
-    <!-- Active View Container (Timeline / List / Speaker Directory) -->
-    <section id="view-container" aria-live="polite"></section>
-  </main>
+/* ---------- Calendar ---------- */
+function utcStamp(day, min) {
+  const [y, m, d] = CONFIG.days[day].split('-').map(Number);
+  const t = new Date(Date.UTC(y, m - 1, d, 0, min - CONFIG.utcOffsetMin));
+  return t.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+}
+const placeOf = (s) => `${s.track} hall, ${CONFIG.venue.name}`;
+function describe(s) {
+  return [s.sub, `${s.speaker}, ${s.aff}`, `Lecture ${fmt(s.start)}–${fmt(s.start + 60)}, discussion ${fmt(s.start + 60)}–${fmt(s.end)}`, `Hall: ${s.track}`, `Map: ${CONFIG.venue.map}`].join('\n');
+}
+function icsEscape(t) { return String(t).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1'); }
+function icsFold(line) {
+  const out = [];
+  let cur = '', bytes = 0;
+  for (const ch of line) {
+    const n = new TextEncoder().encode(ch).length;
+    if (bytes + n > 73) { out.push(cur); cur = ' '; bytes = 1; }
+    cur += ch; bytes += n;
+  }
+  out.push(cur);
+  return out.join('\r\n');
+}
+function buildICS(list) {
+  const now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lecture Festival//Schedule//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', `X-WR-CALNAME:${icsEscape(CONFIG.name)}`];
+  list.forEach((s) => {
+    lines.push('BEGIN:VEVENT', `UID:talk-${s.id}@lecture-festival-2026`, `DTSTAMP:${now}`,
+      `DTSTART:${utcStamp(s.day, s.start)}`, `DTEND:${utcStamp(s.day, s.end)}`,
+      `SUMMARY:${icsEscape(`${s.title} (${s.track})`)}`, `DESCRIPTION:${icsEscape(describe(s))}`);
+    lines.push(`LOCATION:${icsEscape(placeOf(s))}`, 'END:VEVENT');
+  });
+  lines.push('END:VCALENDAR');
+  return lines.map(icsFold).join('\r\n') + '\r\n';
+}
+function gcalUrl(s) {
+  const p = new URLSearchParams({ action: 'TEMPLATE', text: `${s.title} (${s.track})`, dates: `${utcStamp(s.day, s.start)}/${utcStamp(s.day, s.end)}`, details: describe(s), location: placeOf(s), ctz: CONFIG.timeZone });
+  return 'https://calendar.google.com/calendar/render?' + p.toString();
+}
+function parseShared(hash) {
+  const m = /^#p=([\d.]+)$/.exec(hash || '');
+  return m ? m[1].split('.').map(Number).filter((id) => BY_ID.has(id)) : [];
+}
+if (typeof module !== 'undefined') module.exports = { CONFIG, SESSIONS, fmt, overlaps, clashes, overlapText, buildICS, gcalUrl, utcStamp, parseShared, icsFold };
 
-  <!-- Slide-Over Itinerary Drawer -->
-  <div id="itinerary-backdrop" class="fixed inset-0 z-40 hidden bg-stone-950/50 backdrop-blur-[1px]" aria-hidden="true"></div>
-  <aside id="itinerary-drawer" role="dialog" aria-modal="true" aria-labelledby="itinerary-drawer-title" class="fixed inset-y-0 right-0 z-50 hidden w-full max-w-lg flex-col border-l border-stone-300 bg-[#f8f2e4] shadow-2xl">
-    <div class="flex items-center justify-between border-b border-stone-300 bg-white px-5 py-4">
-      <div>
-        <h2 id="itinerary-drawer-title" class="text-lg font-extrabold text-stone-900">My Itinerary</h2>
-        <p id="itinerary-subtitle" class="text-xs text-stone-600">Saved locally in your browser with automatic overlap checks</p>
-      </div>
-      <button type="button" id="close-itinerary-btn" class="rounded-xl border border-stone-300 bg-stone-100 px-3 py-2 text-xs font-semibold text-stone-900 hover:bg-stone-200 focus:outline-none focus:ring-2 focus:ring-stone-900">
-        Close
-      </button>
-    </div>
+/* ---------- UI ---------- */
+if (typeof document !== 'undefined') (function () {
+  const KEY = 'tpp_festival_itinerary_v1';
+  const $ = (id) => document.getElementById(id);
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const short = (t) => (t.length > 30 ? t.slice(0, 28).trimEnd() + '…' : t);
 
-    <div id="itinerary-body" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+  function loadPicks() {
+    try { return new Set((JSON.parse(localStorage.getItem(KEY)) || []).filter((id) => BY_ID.has(id))); } catch (e) { return new Set(); }
+  }
+  function savePicks() { try { localStorage.setItem(KEY, JSON.stringify([...state.picks])); } catch (e) { /* private mode */ } }
 
-    <div class="border-t border-stone-300 bg-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex flex-wrap items-center gap-2">
-        <button type="button" id="copy-itinerary-btn" class="rounded-xl bg-stone-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-900">
-          Copy text summary
-        </button>
-        <button type="button" id="print-itinerary-btn" class="rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-semibold text-stone-900 hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900">
-          Print
-        </button>
-      </div>
-      <button type="button" id="clear-itinerary-btn" class="rounded-xl border border-rose-300 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-900 hover:bg-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-700">
-        Clear saved
-      </button>
-    </div>
-  </aside>
+  function firstDay() {
+    const d = new Date(Date.now() + CONFIG.utcOffsetMin * 60000).toISOString().slice(0, 10);
+    return CONFIG.days[2] === d ? 2 : 1;
+  }
+  const state = { day: firstDay(), tracks: new Set(TRACKS), q: '', only: false, picks: loadPicks(), shared: null };
+  const hasDates = () => Boolean(CONFIG.days[1] && CONFIG.days[2]);
+  const picked = () => SESSIONS.filter((s) => state.picks.has(s.id)).sort((a, b) => a.day - b.day || a.start - b.start || TRACKS.indexOf(a.track) - TRACKS.indexOf(b.track));
+  const nearOf = (s) => picked().filter((o) => overlaps(s, o));   // real clashes and discussion-hour overlaps
+  function clashCount() {
+    const p = picked(); let n = 0;
+    for (let i = 0; i < p.length; i++) for (let j = i + 1; j < p.length; j++) if (clashes(p[i], p[j])) n++;
+    return n;
+  }
 
-  <!-- Non-blocking Toast Notification (never uses alert/confirm) -->
-  <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-4 left-1/2 z-50 hidden -translate-x-1/2 rounded-xl bg-stone-900 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-lg"></div>
+  let toastTimer;
+  function toast(msg) { $('toast').textContent = msg; clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('toast').textContent = ''; }, 2600); }
 
-  <script>
-    (function () {
-      'use strict';
+  function notesFor(s) {
+    return nearOf(s).map((o) => clashes(s, o)
+      ? `<div class="note clash"><span>${esc(overlapText(s, o))}</span><button data-act="unpick" data-id="${o.id}">Drop that one</button></div>`
+      : `<div class="note soft">${esc(overlapText(s, o))}</div>`).join('');
+  }
 
-      /**
-       * Exact 36-session dataset across Day 1 and Day 2 (Things, People, Planet).
-       * Preserves original titles (including "How to Botte a Star on Earth"),
-       * subtitles, speakers, affiliations, times, and tags verbatim.
-       */
-      const SESSIONS = [
-        // DAY 1 — THINGS
-        {
-          id: 1,
-          day: 1,
-          track: 'Things',
-          start: '10:00',
-          end: '12:00',
-          startMin: 600,
-          endMin: 720,
-          timeLabel: '10–12 AM-PM',
-          title: "Who's Running Your Body Clock?",
-          subtitle: 'The science of sleep, circadian rhythms & body time',
-          speaker: 'Shaon Chakrabarti',
-          affiliation: 'Associate Professor, NCBS-TIFR',
-          tags: ['Biomechanics', 'Mind-boggling'],
-        },
-        {
-          id: 2,
-          day: 1,
-          track: 'Things',
-          start: '12:00',
-          end: '14:00',
-          startMin: 720,
-          endMin: 840,
-          timeLabel: '12–2 PM',
-          title: 'What the Helix is Genome?',
-          subtitle: 'And why does it matter?',
-          speaker: 'Ashwini Mohan',
-          affiliation: 'Researcher, University of Vienna',
-          tags: ['Biology', 'Genomics', 'Wildlife'],
-        },
-        {
-          id: 3,
-          day: 1,
-          track: 'Things',
-          start: '14:00',
-          end: '16:00',
-          startMin: 840,
-          endMin: 960,
-          timeLabel: '2–4 PM',
-          title: 'How to Think in AI? (Without losing your mind)',
-          subtitle: 'A feminist-standup act on AI, protein folding & tech culture',
-          speaker: 'Aruna Rajan',
-          affiliation: 'CPO-CTO, Numarg; Former Head of Applied AI, Google',
-          tags: ['AI', 'Feminism', 'Biology', 'Funny'],
-        },
-        {
-          id: 4,
-          day: 1,
-          track: 'Things',
-          start: '16:00',
-          end: '18:00',
-          startMin: 960,
-          endMin: 1080,
-          timeLabel: '4–6 PM',
-          title: 'Extra-dimensional Explorations',
-          subtitle: 'World beyond dimensions in string theory',
-          speaker: 'K. Sridhar',
-          affiliation: 'Particle physicist and novelist; Professor of Physics, APU',
-          tags: ['Physics', 'Mind-boggling'],
-        },
-        {
-          id: 5,
-          day: 1,
-          track: 'Things',
-          start: '18:00',
-          end: '20:00',
-          startMin: 1080,
-          endMin: 1200,
-          timeLabel: '6–8 PM',
-          title: "Einstein's Messengers",
-          subtitle: 'The fascinating story of gravitational waves',
-          speaker: 'P. Ajith',
-          affiliation: 'Professor of Astrophysics, ICTS',
-          tags: ['Physics', 'Mind-boggling'],
-        },
-        {
-          id: 6,
-          day: 1,
-          track: 'Things',
-          start: '20:00',
-          end: '22:00',
-          startMin: 1200,
-          endMin: 1320,
-          timeLabel: '8–10 PM',
-          title: 'Neuroscience of Perception',
-          subtitle: "Why we can't yet make AIs perceive like us",
-          speaker: 'SP Arun',
-          affiliation: 'Professor, Center for Neuroscience, IISc',
-          tags: ['Neuroscience', 'Mind-boggling'],
-        },
+  function cardHtml(s) {
+    const isPicked = state.picks.has(s.id);
+    const cl = nearOf(s).filter((o) => clashes(s, o));
+    let notes = '', swap = '';
+    if (isPicked) notes = notesFor(s);
+    else {
+      notes = nearOf(s).map((o) => `<div class="note soft">${esc(overlapText(s, o))}, which you picked</div>`).join('');
+      if (cl.length === 1) swap = `<button class="btn" data-act="swap" data-id="${s.id}" data-drop="${cl[0].id}">Pick this, drop “${esc(short(cl[0].title))}”</button>`;
+    }
+    const col = TRACKS.indexOf(s.track) + 2, row = (s.start - 540) / 60 + 2;
+    return `<article class="card ${s.track}${isPicked ? ' picked' : ''}" style="grid-column:${col};grid-row:${row} / span 2">
+      <div class="meta"><span>${range(s)}</span><span class="trk">${s.track} hall</span></div>
+      <h3>${esc(s.title)}</h3>
+      <p class="sub">${esc(s.sub)}</p>
+      <p class="who"><b>${esc(s.speaker)}</b>, ${esc(s.aff)}</p>
+      <div class="tags">${s.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
+      ${notes}
+      <div class="acts"><button class="btn pick" data-act="toggle" data-id="${s.id}" aria-pressed="${isPicked}" aria-label="${isPicked ? 'Remove from my plan' : 'Add to my plan'}: ${esc(s.title)}">${isPicked ? '✓ Picked' : cl.length ? '+ Pick this too' : '+ Pick this talk'}</button>${swap}</div>
+    </article>`;
+  }
 
-        // DAY 1 — PEOPLE
-        {
-          id: 7,
-          day: 1,
-          track: 'People',
-          start: '10:00',
-          end: '12:00',
-          startMin: 600,
-          endMin: 720,
-          timeLabel: '10–12 AM-PM',
-          title: 'The Brief History of Electric Guitar',
-          subtitle: 'Chronicling 100 years of innovation',
-          speaker: 'Bruce Lee Mani',
-          affiliation: 'Singer-Guitarist-Songwriter, Thermal & a Quarter',
-          tags: ['History', 'Music', 'Fun'],
-        },
-        {
-          id: 8,
-          day: 1,
-          track: 'People',
-          start: '12:00',
-          end: '14:00',
-          startMin: 720,
-          endMin: 840,
-          timeLabel: '12–2 PM',
-          title: 'Hindi Cheeni Bhai Why',
-          subtitle: 'How India can balance its relationship with China',
-          speaker: 'Manoj Kewalramani',
-          affiliation: 'Chairperson, Geostrategy Programme, Takshashila',
-          tags: ['Geopolitics', 'Funny', 'IR'],
-        },
-        {
-          id: 9,
-          day: 1,
-          track: 'People',
-          start: '14:00',
-          end: '16:00',
-          startMin: 840,
-          endMin: 960,
-          timeLabel: '2–4 PM',
-          title: 'Gender and Patriarchy Explained',
-          subtitle: 'So...who decided what a man or woman should be?',
-          speaker: 'Gita Chadha',
-          affiliation: 'Feminist Sociologist; Professor, Azim Premji University',
-          tags: ['Feminism', 'Revelatory', 'Fun'],
-        },
-        {
-          id: 10,
-          day: 1,
-          track: 'People',
-          start: '16:00',
-          end: '18:00',
-          startMin: 960,
-          endMin: 1080,
-          timeLabel: '4–6 PM',
-          title: 'Whole Numbers and Half Truths',
-          subtitle: 'What data can and cannot tell us about modern India',
-          speaker: 'Rukmini S.',
-          affiliation: 'Founder, Data for India',
-          tags: ['Data', 'Mind-boggling', 'Revelatory'],
-        },
-        {
-          id: 11,
-          day: 1,
-          track: 'People',
-          start: '18:00',
-          end: '20:00',
-          startMin: 1080,
-          endMin: 1200,
-          timeLabel: '6–8 PM',
-          title: 'Pretty Old Cars of Bangalore',
-          subtitle: "Tracing Bangalore's history through its automobiles",
-          speaker: 'TR Raghunandan',
-          affiliation: 'Former IAS officer, vintage car collector & restorer',
-          tags: ['Oral History', 'Funny', 'Bangalore'],
-        },
-        {
-          id: 12,
-          day: 1,
-          track: 'People',
-          start: '20:00',
-          end: '22:00',
-          startMin: 1200,
-          endMin: 1320,
-          timeLabel: '8–10 PM',
-          title: 'Machh, Mishti & the Myth of a Casteless Bengal',
-          subtitle: "A teardown of Bengal's Bhadralok",
-          speaker: 'Tamoghna Halder',
-          affiliation: 'Faculty (Economics), Azim Premji University',
-          tags: ['Sociology', 'Economics', 'Funny'],
-        },
-
-        // DAY 1 — PLANET
-        {
-          id: 13,
-          day: 1,
-          track: 'Planet',
-          start: '09:00',
-          end: '11:00',
-          startMin: 540,
-          endMin: 660,
-          timeLabel: '9–11 AM',
-          title: 'The Hidden Lives of Plants',
-          subtitle: 'How plants stay rooted yet are mysteriously dynamic',
-          speaker: 'Meghna Krishnadas',
-          affiliation: 'Ecologist & Scientist, NCBS-TIFR',
-          tags: ['Ecology', 'Mind-boggling', 'Witty'],
-        },
-        {
-          id: 14,
-          day: 1,
-          track: 'Planet',
-          start: '11:00',
-          end: '13:00',
-          startMin: 660,
-          endMin: 780,
-          timeLabel: '11–1 PM',
-          title: 'Sh*t That Saves Us',
-          subtitle: "How Bengaluru's wastewater predicts pandemics before we do",
-          speaker: 'Farah Ishtiaq',
-          affiliation: 'Principal Scientist, TIGS',
-          tags: ['Epidemiology', 'Revelatory', 'Fun'],
-        },
-        {
-          id: 15,
-          day: 1,
-          track: 'Planet',
-          start: '13:00',
-          end: '15:00',
-          startMin: 780,
-          endMin: 900,
-          timeLabel: '1–3 PM',
-          title: "Much Ado About 'Moth'ing",
-          subtitle: 'Why moths crash the light party and why evolution lets them?',
-          speaker: 'Pritha Dey',
-          affiliation: 'Moth Biologist, NCBS',
-          tags: ['Wildlife', 'Mind-boggling', 'Funny'],
-        },
-        {
-          id: 16,
-          day: 1,
-          track: 'Planet',
-          start: '15:00',
-          end: '17:00',
-          startMin: 900,
-          endMin: 1020,
-          timeLabel: '3–5 PM',
-          title: 'Why Are Animals Colourful?',
-          subtitle: 'Understanding sex and danger in the wild',
-          speaker: 'Maria Thaker',
-          affiliation: 'Professor, Center for Ecological Sciences, IISc',
-          tags: ['Wildlife', 'Funny', 'Mind-boggling'],
-        },
-        {
-          id: 17,
-          day: 1,
-          track: 'Planet',
-          start: '17:00',
-          end: '19:00',
-          startMin: 1020,
-          endMin: 1140,
-          timeLabel: '5–7 PM',
-          title: "What's in a Name?",
-          subtitle: 'Great trivias. Terrible jokes. A trivia comedy show.',
-          speaker: 'Nipun Jain & Mohit Mamoria',
-          affiliation: 'Founders, Arey Pata Hai & Picnic Post',
-          tags: ['General Knowledge', 'Comedy'],
-        },
-        {
-          id: 18,
-          day: 1,
-          track: 'Planet',
-          start: '19:00',
-          end: '21:00',
-          startMin: 1140,
-          endMin: 1260,
-          timeLabel: '7–9 PM',
-          title: 'Game of Dholes',
-          subtitle: "Saving India's wild dogs amidst power, pack politics & predators",
-          speaker: 'Arjun Srivathsa',
-          affiliation: 'Campus Fellow, NCBS; Expert on Large Carnivores',
-          tags: ['Wildlife', 'Funny', 'Mind-boggling'],
-        },
-
-        // DAY 2 — THINGS
-        {
-          id: 19,
-          day: 2,
-          track: 'Things',
-          start: '10:00',
-          end: '12:00',
-          startMin: 600,
-          endMin: 720,
-          timeLabel: '10–12 AM-PM',
-          title: "The Brain's GPS",
-          subtitle: 'What can AI learn from the brain?',
-          speaker: 'Sarthak Chandra',
-          affiliation: 'Computational Neuroscientist, ICTS-TIFR',
-          tags: ['Neuroscience', 'AI', 'Mind-boggling'],
-        },
-        {
-          id: 20,
-          day: 2,
-          track: 'Things',
-          start: '12:00',
-          end: '14:00',
-          startMin: 720,
-          endMin: 840,
-          timeLabel: '12–2 PM',
-          title: 'What the Hell Just Happened in AI?',
-          subtitle: 'The great shift of 2026, and what 2027 looks like',
-          speaker: 'Paras Chopra',
-          affiliation: 'Founder, Lossfunk',
-          tags: ['AI', 'Mind-boggling'],
-        },
-        {
-          id: 21,
-          day: 2,
-          track: 'Things',
-          start: '14:00',
-          end: '16:00',
-          startMin: 840,
-          endMin: 960,
-          timeLabel: '2–4 PM',
-          title: 'Six Ways Dark Matter Can Kill You',
-          subtitle: 'How the invisible substance filling the universe may hold a deadly secret',
-          speaker: 'Nirmal Raj',
-          affiliation: 'Particle Theorist & Assistant Professor of Physics at IISc',
-          tags: ['Physics', 'Deep-dive', 'Funny'],
-        },
-        {
-          id: 22,
-          day: 2,
-          track: 'Things',
-          start: '16:00',
-          end: '18:00',
-          startMin: 960,
-          endMin: 1080,
-          timeLabel: '4–6 PM',
-          title: 'Tile Me More!',
-          subtitle: 'Discover the beautiful mathematics of chessboards, legos and tiles',
-          speaker: 'Aravind Ayyer',
-          affiliation: 'Professor, IISc',
-          tags: ['Math', 'Technical', 'Mind-boggling'],
-        },
-        {
-          id: 23,
-          day: 2,
-          track: 'Things',
-          start: '18:00',
-          end: '20:00',
-          startMin: 1080,
-          endMin: 1200,
-          timeLabel: '6–8 PM',
-          title: 'Off-roading on an Alien World',
-          subtitle: 'Martian tales from a former NASA engineer',
-          speaker: 'Nimisha Mittal',
-          affiliation: 'Former Spacecraft Systems Engineer, NASA JPL',
-          tags: ['Space', 'Mind-boggling', 'Inspiring'],
-        },
-        {
-          id: 24,
-          day: 2,
-          track: 'Things',
-          start: '20:00',
-          end: '22:00',
-          startMin: 1200,
-          endMin: 1320,
-          timeLabel: '8–10 PM',
-          title: 'How to Botte a Star on Earth',
-          subtitle: 'How magnetic fields could make confining fusion energy possible on Earth',
-          speaker: 'Dr. Amitava Bhattacharjee',
-          affiliation: 'Professor of Astrophysical Sciences, Princeton University; Awardee, James Clerk Maxwell Prize',
-          tags: ['Physics', 'Mind-boggling'],
-        },
-
-        // DAY 2 — PEOPLE
-        {
-          id: 25,
-          day: 2,
-          track: 'People',
-          start: '10:00',
-          end: '12:00',
-          startMin: 600,
-          endMin: 720,
-          timeLabel: '10–12 AM-PM',
-          title: 'Draw Your Conclusions',
-          subtitle: 'The art & science of visual thinking',
-          speaker: 'Kaustubh Khare',
-          affiliation: 'Semiotician & educator',
-          tags: ['Art & Design', 'Workshop', 'Fun'],
-        },
-        {
-          id: 26,
-          day: 2,
-          track: 'People',
-          start: '12:00',
-          end: '14:00',
-          startMin: 720,
-          endMin: 840,
-          timeLabel: '12–2 PM',
-          title: "Beyond the Psychiatrist's Couch",
-          subtitle: 'Privilege, stigma & access to mental health in communities',
-          speaker: 'Mukta Gundi',
-          affiliation: 'Faculty, School of Development, Azim Premji University',
-          tags: ['Mental Health', 'Revelatory'],
-        },
-        {
-          id: 27,
-          day: 2,
-          track: 'People',
-          start: '14:00',
-          end: '16:00',
-          startMin: 840,
-          endMin: 960,
-          timeLabel: '2–4 PM',
-          title: 'When Protests Change Politics',
-          subtitle: 'What CJP, Left & Congress protests mean for Indian politics',
-          speaker: 'Zoya Hassan',
-          affiliation: 'Professor Emerita, JNU',
-          tags: ['Political Science', 'Revelatory'],
-        },
-        {
-          id: 28,
-          day: 2,
-          track: 'People',
-          start: '16:00',
-          end: '18:00',
-          startMin: 960,
-          endMin: 1080,
-          timeLabel: '4–6 PM',
-          title: 'Why is the Indian Government the Way It Is?',
-          subtitle: "Myths, trade-offs & the hidden logic of India's governance",
-          speaker: 'Pranay Kotasthane',
-          affiliation: 'Deputy Director, Takshashila Inst.',
-          tags: ['Policy', 'Mind-boggling'],
-        },
-        {
-          id: 29,
-          day: 2,
-          track: 'People',
-          start: '18:00',
-          end: '20:00',
-          startMin: 1080,
-          endMin: 1200,
-          timeLabel: '6–8 PM',
-          title: 'Game Theory of War',
-          subtitle: 'Why nations fight when everyone loses',
-          speaker: 'Anand Shrivastava',
-          affiliation: 'Associate Professor (Economics), Azim Premji University',
-          tags: ['Economics', 'Fun', 'Mind-boggling'],
-        },
-        {
-          id: 30,
-          day: 2,
-          track: 'People',
-          start: '20:00',
-          end: '22:00',
-          startMin: 1200,
-          endMin: 1320,
-          timeLabel: '8–10 PM',
-          title: 'Kuch Kuch Data Hai',
-          subtitle: 'Come, fall in love with Bollywood with data visuals',
-          speaker: 'Surbhi Bhatia',
-          affiliation: 'Data Journalist and Data Visualisation Designer',
-          tags: ['Data', 'Mind-boggling', 'Funny'],
-        },
-
-        // DAY 2 — PLANET
-        {
-          id: 31,
-          day: 2,
-          track: 'Planet',
-          start: '09:00',
-          end: '11:00',
-          startMin: 540,
-          endMin: 660,
-          timeLabel: '9–11 AM',
-          title: 'Monkey Business',
-          subtitle: 'What villages and forests reveal about macaques, gibbons and apes',
-          speaker: 'Ishika Ramakrishna',
-          affiliation: 'Primatologist, Center for Wildlife Studies',
-          tags: ['Wildlife', 'Mind-boggling', 'Fun'],
-        },
-        {
-          id: 32,
-          day: 2,
-          track: 'Planet',
-          start: '11:00',
-          end: '13:00',
-          startMin: 660,
-          endMin: 780,
-          timeLabel: '11–1 PM',
-          title: "Let's Get the Heat Up This December",
-          subtitle: "Climate change and India's growing heat crisis",
-          speaker: 'Apekshita Varshney',
-          affiliation: 'Founder, Heatwatch',
-          tags: ['Climate', 'Activism', 'Inspiring'],
-        },
-        {
-          id: 33,
-          day: 2,
-          track: 'Planet',
-          start: '13:00',
-          end: '15:00',
-          startMin: 780,
-          endMin: 900,
-          timeLabel: '1–3 PM',
-          title: 'Origin of Life',
-          subtitle: 'How dead chemicals mingle, self-organise & possible invent life?.',
-          speaker: 'Shashi Thutupalli',
-          affiliation: 'Associate Professor, NCBS-TIFR',
-          tags: ['Evolution', 'Chemistry', 'History'],
-        },
-        {
-          id: 34,
-          day: 2,
-          track: 'Planet',
-          start: '15:00',
-          end: '17:00',
-          startMin: 900,
-          endMin: 1020,
-          timeLabel: '3–5 PM',
-          title: 'Fly Me To The Moon',
-          subtitle: "From Apollo to Chandrayan to Chang'e: the history & future of lunar exploration",
-          speaker: 'Jatan Mehta',
-          affiliation: 'Space Writer',
-          tags: ['History', 'Space', 'Fun'],
-        },
-        {
-          id: 35,
-          day: 2,
-          track: 'Planet',
-          start: '17:00',
-          end: '19:00',
-          startMin: 1020,
-          endMin: 1140,
-          timeLabel: '5–7 PM',
-          title: 'From Ragi Mudde to Maggi: The Political Ecology of Food',
-          subtitle: 'How do nature, culture and power shape what we eat?',
-          speaker: 'Amita Baviskar',
-          affiliation: 'Professor Environmental Studies and Sociology & Anthropology, Ashoka University',
-          tags: ['Environment', 'Anthropology'],
-        },
-        {
-          id: 36,
-          day: 2,
-          track: 'Planet',
-          start: '19:00',
-          end: '21:00',
-          startMin: 1140,
-          endMin: 1260,
-          timeLabel: '7–9 PM',
-          title: 'Ten Million Fireflies',
-          subtitle: 'What the night reveals when we learn to look',
-          speaker: 'Sriram Murali',
-          affiliation: 'Fireflies and Light Pollution Expert, NatGeo Explorer',
-          tags: ['Ecology', 'Urban Policy', 'Revelatory'],
-        },
-      ];
-
-      const TRACK_ORDER = ['Things', 'People', 'Planet'];
-
-      const TRACK_STYLES = {
-        Things: {
-          accent: '#0ea5e9',
-          tint: '#e0f2fe',
-          ink: '#0c4a6e',
-          headerBg: 'bg-[#0ea5e9]',
-          cardBg: 'bg-[#e0f2fe]',
-          cardBorder: 'border-[#0ea5e9]/60',
-          inkText: 'text-[#0c4a6e]',
-          chipBg: 'bg-white/85 text-[#0c4a6e] border-[#0ea5e9]/40',
-          btnActive: 'bg-[#e0f2fe] border-[#0ea5e9] text-[#0c4a6e]',
-        },
-        People: {
-          accent: '#ec4899',
-          tint: '#fce7f3',
-          ink: '#831843',
-          headerBg: 'bg-[#ec4899]',
-          cardBg: 'bg-[#fce7f3]',
-          cardBorder: 'border-[#ec4899]/60',
-          inkText: 'text-[#831843]',
-          chipBg: 'bg-white/85 text-[#831843] border-[#ec4899]/40',
-          btnActive: 'bg-[#fce7f3] border-[#ec4899] text-[#831843]',
-        },
-        Planet: {
-          accent: '#16a34a',
-          tint: '#dcfce7',
-          ink: '#14532d',
-          headerBg: 'bg-[#16a34a]',
-          cardBg: 'bg-[#dcfce7]',
-          cardBorder: 'border-[#16a34a]/60',
-          inkText: 'text-[#14532d]',
-          chipBg: 'bg-white/85 text-[#14532d] border-[#16a34a]/40',
-          btnActive: 'bg-[#dcfce7] border-[#16a34a] text-[#14532d]',
-        },
-      };
-
-      const STORAGE_KEY = 'tpp_festival_itinerary_v1';
-      const TIMELINE_START_MIN = 9 * 60;  // 9:00 AM
-      const TIMELINE_END_MIN = 22 * 60;   // 10:00 PM
-      const HOUR_HEIGHT_PX = 104;         // Proportional scale: 104px per hour
-
-      // Collect all unique tags sorted by frequency descending, then alphabetically
-      const ALL_TAGS = (() => {
-        const counts = new Map();
-        SESSIONS.forEach((s) => {
-          s.tags.forEach((t) => counts.set(t, (counts.get(t) || 0) + 1));
-        });
-        return Array.from(counts.entries())
-          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-          .map(([tag, count]) => ({ tag, count }));
-      })();
-
-      // Application state
-      const state = {
-        view: 'timeline', // 'timeline' | 'list' | 'directory'
-        day: 'all',       // 'all' | '1' | '2'
-        tracks: new Set(TRACK_ORDER),
-        tags: new Set(),
-        search: '',
-        sort: 'time',     // 'time' | 'track' | 'title' | 'speaker'
-        tagsExpanded: true,
-        savedIds: loadSavedIds(),
-      };
-
-      function loadSavedIds() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return new Set();
-          const parsed = JSON.parse(raw);
-          if (!Array.isArray(parsed)) return new Set();
-          const validIds = new Set(SESSIONS.map((s) => s.id));
-          return new Set(parsed.filter((id) => validIds.has(id)));
-        } catch (_err) {
-          return new Set();
-        }
+  function renderSchedule() {
+    const q = state.q.trim().toLowerCase();
+    const list = SESSIONS.filter((s) => s.day === state.day && state.tracks.has(s.track) && (!state.only || state.picks.has(s.id)) &&
+      (!q || `${s.title} ${s.sub} ${s.speaker} ${s.aff} ${s.track} ${s.tags.join(' ')}`.toLowerCase().includes(q)))
+      .sort((a, b) => a.start - b.start || TRACKS.indexOf(a.track) - TRACKS.indexOf(b.track));
+    const full = !q && !state.only && state.tracks.size === 3;
+    const el = $('sched');
+    el.className = 'sched' + (full ? ' full' : '');
+    if (!list.length) {
+      el.innerHTML = `<p class="empty">${state.only ? 'No picks on this day yet.' : 'No talks match.'} <button class="btn small" data-act="reset">Show all talks</button></p>`;
+      return;
+    }
+    let html = '';
+    if (full) {
+      html += TRACKS.map((t, i) => `<div class="th ${t}" style="grid-column:${i + 2}">${t}<small>${fmt(t === 'Planet' ? 540 : 600)} – ${fmt(t === 'Planet' ? 1260 : 1320)}</small></div>`).join('');
+      for (let h = 9; h <= 21; h++) html += `<div class="hr" style="grid-row:${h - 7}">${fmt(h * 60)}</div>`;
+    }
+    let last = -1;
+    list.forEach((s) => {
+      if (s.start !== last) {
+        const n = list.filter((o) => o.start === s.start).length;
+        html += `<h2 class="slot-h">${fmt(s.start)}<span>${n > 1 ? n + ' talks at the same time' : s.track + ' only'}</span></h2>`;
+        last = s.start;
       }
+      html += cardHtml(s);
+    });
+    el.innerHTML = html;
+  }
 
-      function persistSavedIds() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(state.savedIds)));
-        } catch (_err) {
-          // Ignore storage quota errors in restricted frames
-        }
+  function renderPlan() {
+    const p = picked(), n = clashCount();
+    $('plan-sub').textContent = `${p.length} talk${p.length === 1 ? '' : 's'} picked${n ? ` · ${n} clash${n === 1 ? '' : 'es'} to sort out` : p.length ? ' · no clashes' : ''}`;
+    $('plan-body').innerHTML = p.length ? [1, 2].map((d) => {
+      const items = p.filter((s) => s.day === d);
+      if (!items.length) return '';
+      return `<h3>Day ${d}${dayLabel(d) ? ' · ' + dayLabel(d) : ''}</h3>` + items.map((s) => `<div class="item ${s.track}">
+        <div class="when">${range(s)} · ${s.track} hall</div>
+        <div class="ttl">${esc(s.title)}</div>
+        <div class="spk">${esc(s.speaker)}</div>
+        ${notesFor(s)}
+        <div class="acts">
+          ${hasDates() ? `<a class="btn small" href="${esc(gcalUrl(s))}" target="_blank" rel="noopener">Google Calendar</a><button class="btn small" data-act="ics-one" data-id="${s.id}">Apple / Outlook</button>` : ''}
+          <button class="btn small" data-act="unpick" data-id="${s.id}">Remove</button>
+        </div></div>`).join('');
+    }).join('') : '<p class="empty">No talks picked yet. Close this and tap “Pick this talk” on any talk.</p>';
+    $('ics-all').disabled = !p.length || !hasDates();
+    if (!hasDates()) $('ics-help').textContent = 'Calendar export opens once the event dates are announced.';
+    $('print').innerHTML = `<h1>${esc(CONFIG.name)} — my plan</h1><p>${esc(CONFIG.venue.name)}</p>` + [1, 2].map((d) => {
+      const items = p.filter((s) => s.day === d);
+      return items.length ? `<h2>Day ${d}${dayLabel(d) ? ' · ' + dayLabel(d) : ''}</h2><ul>${items.map((s) => `<li><b>${range(s)}</b> · ${s.track} hall<br>${esc(s.title)} — ${esc(s.speaker)}</li>`).join('')}</ul>` : '';
+    }).join('');
+  }
+
+  function render(focusSel) {
+    $('days').innerHTML = [1, 2].map((d) => `<button data-day="${d}" aria-pressed="${state.day === d}">Day ${d}${dayLabel(d) ? ` <small>${dayLabel(d)}</small>` : ''}</button>`).join('');
+    document.querySelectorAll('.chip[data-track]').forEach((b) => b.setAttribute('aria-pressed', String(state.tracks.has(b.dataset.track))));
+    $('only-picks').setAttribute('aria-pressed', String(state.only));
+    $('only-picks').textContent = `My picks (${state.picks.size})`;
+    renderSchedule();
+    renderPlan();
+    const n = clashCount();
+    document.body.classList.toggle('has-picks', state.picks.size > 0);
+    $('bar-text').innerHTML = `${state.picks.size} picked${n ? ` · <span class="warn">${n} clash${n === 1 ? '' : 'es'}</span>` : ''}`;
+    if (focusSel) { const f = document.querySelector(focusSel); if (f) f.focus({ preventScroll: true }); }
+  }
+
+  function download(name, text) {
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/calendar;charset=utf-8' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: name });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+  function setPick(id, on) { if (on) state.picks.add(id); else state.picks.delete(id); savePicks(); }
+
+  let clearArmed = false;
+  document.addEventListener('click', (e) => {
+    const dayBtn = e.target.closest('[data-day]');
+    if (dayBtn) { state.day = Number(dayBtn.dataset.day); render(`[data-day="${state.day}"]`); window.scrollTo(0, 0); return; }
+    const chip = e.target.closest('.chip[data-track]');
+    if (chip) {
+      const t = chip.dataset.track;
+      if (state.tracks.size === 3) state.tracks = new Set([t]);           // first tap: show only this track
+      else if (state.tracks.has(t)) { state.tracks.delete(t); if (!state.tracks.size) state.tracks = new Set(TRACKS); }
+      else state.tracks.add(t);
+      render(`.chip[data-track="${t}"]`); return;
+    }
+    if (e.target.id === 'only-picks') { state.only = !state.only; render('#only-picks'); return; }
+    if (e.target === $('plan')) { $('plan').close(); return; }
+
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    const id = Number(b.dataset.id), s = BY_ID.get(id), inPlan = Boolean(b.closest('dialog'));
+    if (b.dataset.act !== 'clear' && clearArmed) { clearArmed = false; $('clear-btn').textContent = 'Clear all'; }
+    switch (b.dataset.act) {
+      case 'toggle': {
+        const on = !state.picks.has(id);
+        setPick(id, on);
+        toast(on ? `Picked “${s.title}”` : `Removed “${s.title}”`);
+        render(`.pick[data-id="${id}"]`); break;
       }
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+      case 'swap': {
+        const drop = BY_ID.get(Number(b.dataset.drop));
+        setPick(drop.id, false); setPick(id, true);
+        toast(`Switched to “${s.title}”`);
+        render(`.pick[data-id="${id}"]`); break;
       }
-
-      function formatMinutes(min) {
-        const hours24 = Math.floor(min / 60);
-        const mins = min % 60;
-        const suffix = hours24 >= 12 ? 'PM' : 'AM';
-        const hours12 = hours24 % 12 === 0 ? 12 : hours24 % 12;
-        return `${hours12}:${mins === 0 ? '00' : String(mins).padStart(2, '0')} ${suffix}`;
+      case 'unpick': setPick(id, false); toast(`Removed “${s.title}”`); render(inPlan ? '[data-act="close-plan"]' : null); break;
+      case 'open-plan': $('plan').showModal(); break;
+      case 'close-plan': $('plan').close(); break;
+      case 'ics-all': download('lecture-festival-my-plan.ics', buildICS(picked())); toast('Calendar file downloaded. Open it to add your talks.'); break;
+      case 'ics-one': download(`talk-${id}.ics`, buildICS([s])); break;
+      case 'share': {
+        const url = location.origin + location.pathname + '#p=' + picked().map((x) => x.id).join('.');
+        if (navigator.share) navigator.share({ title: CONFIG.name + ' — my picks', url }).catch(() => {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast('Link copied'), () => toast(url));
+        else toast(url);
+        break;
       }
-
-      function formatDuration(mins) {
-        if (mins % 60 === 0) {
-          const hrs = mins / 60;
-          return `${hrs} hr`;
-        }
-        return `${mins} min`;
-      }
-
-      /**
-       * Computes real interval overlaps (startA < endB && startB < endA on the same day)
-       * across all currently saved sessions. Catches both exact 2-hour clashes and
-       * staggered 1-hour clashes between Planet and Things/People.
-       */
-      function computeConflicts() {
-        const saved = SESSIONS
-          .filter((s) => state.savedIds.has(s.id))
-          .sort((a, b) => a.day - b.day || a.startMin - b.startMin || TRACK_ORDER.indexOf(a.track) - TRACK_ORDER.indexOf(b.track));
-
-        const pairs = [];
-        const bySessionId = new Map();
-
-        for (let i = 0; i < saved.length; i += 1) {
-          for (let j = i + 1; j < saved.length; j += 1) {
-            const a = saved[i];
-            const b = saved[j];
-            if (a.day === b.day && a.startMin < b.endMin && b.startMin < a.endMin) {
-              const overlapStart = Math.max(a.startMin, b.startMin);
-              const overlapEnd = Math.min(a.endMin, b.endMin);
-              const overlapMins = overlapEnd - overlapStart;
-              const windowText = `${formatMinutes(overlapStart)}–${formatMinutes(overlapEnd)} (${formatDuration(overlapMins)})`;
-              pairs.push({ a, b, overlapStart, overlapEnd, overlapMins, windowText });
-
-              if (!bySessionId.has(a.id)) bySessionId.set(a.id, []);
-              if (!bySessionId.has(b.id)) bySessionId.set(b.id, []);
-              bySessionId.get(a.id).push({ other: b, windowText });
-              bySessionId.get(b.id).push({ other: a, windowText });
-            }
-          }
-        }
-
-        return { saved, pairs, bySessionId };
-      }
-
-      function getFilteredSessions() {
-        const q = state.search.trim().toLowerCase();
-        const filtered = SESSIONS.filter((s) => {
-          if (state.day !== 'all' && String(s.day) !== state.day) return false;
-          if (!state.tracks.has(s.track)) return false;
-          if (state.tags.size > 0 && !Array.from(state.tags).every((tag) => s.tags.includes(tag))) {
-            return false;
-          }
-          if (q) {
-            const haystack = `${s.title} ${s.subtitle} ${s.speaker} ${s.affiliation} ${s.track} ${s.tags.join(' ')}`.toLowerCase();
-            if (!haystack.includes(q)) return false;
-          }
-          return true;
-        });
-
-        filtered.sort((a, b) => {
-          if (state.sort === 'track') {
-            return (
-              a.day - b.day ||
-              TRACK_ORDER.indexOf(a.track) - TRACK_ORDER.indexOf(b.track) ||
-              a.startMin - b.startMin
-            );
-          }
-          if (state.sort === 'title') {
-            return a.title.localeCompare(b.title);
-          }
-          if (state.sort === 'speaker') {
-            return a.speaker.localeCompare(b.speaker);
-          }
-          // Default: Start Time
-          return (
-            a.day - b.day ||
-            a.startMin - b.startMin ||
-            TRACK_ORDER.indexOf(a.track) - TRACK_ORDER.indexOf(b.track)
-          );
-        });
-
-        return filtered;
-      }
-
-      let toastTimer = null;
-      function showToast(message) {
-        const el = document.getElementById('toast');
-        el.textContent = message;
-        el.classList.remove('hidden');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          el.classList.add('hidden');
-        }, 2600);
-      }
-
-      function toggleSaved(sessionId) {
-        const session = SESSIONS.find((s) => s.id === sessionId);
-        if (!session) return;
-        if (state.savedIds.has(sessionId)) {
-          state.savedIds.delete(sessionId);
-          showToast(`Removed "${session.title}" from itinerary`);
-        } else {
-          state.savedIds.add(sessionId);
-          showToast(`Added "${session.title}" to itinerary`);
-        }
-        persistSavedIds();
-        renderAll();
-      }
-
-      function renderControls(filteredCount, conflictInfo) {
-        // View tabs
-        document.querySelectorAll('.view-tab').forEach((btn) => {
-          const active = btn.dataset.view === state.view;
-          btn.setAttribute('aria-pressed', String(active));
-          btn.className = active
-            ? 'view-tab rounded-lg bg-stone-900 px-3 py-2 text-xs sm:text-sm font-semibold text-white transition focus:outline-none focus:ring-2 focus:ring-stone-900'
-            : 'view-tab rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold text-stone-700 hover:bg-stone-100 transition focus:outline-none focus:ring-2 focus:ring-stone-900';
-        });
-
-        // Day buttons
-        document.querySelectorAll('.day-btn').forEach((btn) => {
-          const active = btn.dataset.day === state.day;
-          btn.setAttribute('aria-pressed', String(active));
-          btn.className = active
-            ? 'day-btn rounded-xl border border-stone-900 bg-stone-900 px-3 py-2 text-xs sm:text-sm font-semibold text-white transition focus:outline-none focus:ring-2 focus:ring-stone-900'
-            : 'day-btn rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-xs sm:text-sm font-semibold text-stone-800 hover:bg-stone-100 transition focus:outline-none focus:ring-2 focus:ring-stone-900';
-        });
-
-        // Track buttons
-        document.querySelectorAll('.track-btn').forEach((btn) => {
-          const track = btn.dataset.track;
-          const active = state.tracks.has(track);
-          const style = TRACK_STYLES[track];
-          btn.setAttribute('aria-pressed', String(active));
-          btn.className = active
-            ? `track-btn inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1.5 text-xs font-bold transition focus:outline-none focus:ring-2 focus:ring-stone-900 ${style.btnActive}`
-            : 'track-btn inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-500 opacity-70 hover:opacity-100 transition focus:outline-none focus:ring-2 focus:ring-stone-900';
-        });
-
-        // Tag chips
-        const tagContainer = document.getElementById('tag-chips-container');
-        tagContainer.classList.toggle('hidden', !state.tagsExpanded);
-        document.getElementById('toggle-tags-btn').textContent = state.tagsExpanded ? 'Collapse tags' : `Show tags (${ALL_TAGS.length})`;
-
-        tagContainer.innerHTML = ALL_TAGS.map(({ tag, count }) => {
-          const active = state.tags.has(tag);
-          const cls = active
-            ? 'rounded-full border border-stone-900 bg-stone-900 px-2.5 py-1 text-xs font-semibold text-white transition focus:outline-none focus:ring-2 focus:ring-stone-900'
-            : 'rounded-full border border-stone-300 bg-stone-50 px-2.5 py-1 text-xs font-medium text-stone-800 hover:border-stone-500 hover:bg-stone-100 transition focus:outline-none focus:ring-2 focus:ring-stone-900';
-          return `<button type="button" data-tag="${escapeHtml(tag)}" aria-pressed="${active}" class="tag-chip ${cls}">${escapeHtml(tag)} <span class="opacity-70">(${count})</span></button>`;
-        }).join('');
-
-        // Sort control visibility (active in List & Speakers Directory)
-        document.getElementById('sort-control-wrap').classList.toggle('opacity-50', state.view === 'timeline');
-        document.getElementById('sort-select').disabled = state.view === 'timeline';
-
-        // Clear filters state
-        const hasFilters =
-          state.day !== 'all' ||
-          state.tracks.size !== TRACK_ORDER.length ||
-          state.tags.size > 0 ||
-          state.search.trim().length > 0;
-        document.getElementById('clear-filters-btn').disabled = !hasFilters;
-
-        // Summary text
-        const activeTagText = state.tags.size > 0 ? ` · ${state.tags.size} tag${state.tags.size > 1 ? 's' : ''}` : '';
-        document.getElementById('results-summary').textContent = `Showing ${filteredCount} of ${SESSIONS.length} sessions${activeTagText}`;
-
-        // Itinerary header badges & conflict banner
-        document.getElementById('saved-count-badge').textContent = String(conflictInfo.saved.length);
-        const dot = document.getElementById('header-conflict-dot');
-        const banner = document.getElementById('conflict-banner');
-        const bannerText = document.getElementById('conflict-banner-text');
-
-        if (conflictInfo.pairs.length > 0) {
-          dot.classList.remove('hidden');
-          banner.classList.remove('hidden');
-          const first = conflictInfo.pairs[0];
-          const extra = conflictInfo.pairs.length > 1 ? ` (+${conflictInfo.pairs.length - 1} more overlap${conflictInfo.pairs.length > 2 ? 's' : ''})` : '';
-          bannerText.textContent = `Schedule conflict on Day ${first.a.day}: "${first.a.title}" (${first.a.track}) and "${first.b.title}" (${first.b.track}) — Overlaps ${first.windowText}${extra}.`;
-        } else {
-          dot.classList.add('hidden');
-          banner.classList.add('hidden');
-        }
-      }
-
-      function renderSaveButton(session, compact) {
-        const isSaved = state.savedIds.has(session.id);
-        const base = compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-xs';
-        const cls = isSaved
-          ? `save-btn shrink-0 rounded-lg bg-stone-900 font-bold text-white hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-900 ${base}`
-          : `save-btn shrink-0 rounded-lg border border-stone-900/25 bg-white font-bold text-stone-900 hover:bg-stone-900 hover:text-white focus:outline-none focus:ring-2 focus:ring-stone-900 ${base}`;
-        return `<button type="button" data-save-id="${session.id}" aria-pressed="${isSaved}" aria-label="${isSaved ? 'Remove from plan:' : 'Add to plan:'} ${escapeHtml(session.title)}" class="${cls}">${isSaved ? 'Saved ✓' : '+ Add to Plan'}</button>`;
-      }
-
-      /**
-       * Renders the proportional 9:00 AM–10:00 PM parallel-track timeline so that
-       * Planet's odd-hour blocks (9–11, 11–1, 1–3, 3–5, 5–7, 7–9) visibly stagger
-       * by exactly 1 hour against Things and People (10–12, 12–2, 2–4, 4–6, 6–8, 8–10).
-       */
-      function renderTimelineView(filtered, conflictInfo) {
-        const daysToShow = state.day === 'all' ? [1, 2] : [Number(state.day)];
-        const visibleTracks = TRACK_ORDER.filter((t) => state.tracks.has(t));
-
-        if (filtered.length === 0) {
-          return renderEmptyState();
-        }
-
-        const totalHours = (TIMELINE_END_MIN - TIMELINE_START_MIN) / 60; // 13 hours (9 AM to 10 PM)
-        const canvasHeight = totalHours * HOUR_HEIGHT_PX;
-        const hours = [];
-        for (let m = TIMELINE_START_MIN; m <= TIMELINE_END_MIN; m += 60) {
-          hours.push(m);
-        }
-
-        return daysToShow
-          .map((dayNum) => {
-            const daySessions = filtered.filter((s) => s.day === dayNum);
-            const gridColsClass =
-              visibleTracks.length === 1
-                ? 'grid-cols-1'
-                : visibleTracks.length === 2
-                ? 'grid-cols-2'
-                : 'grid-cols-3';
-
-            const timeAxisHtml = hours
-              .map((min) => {
-                const topPx = ((min - TIMELINE_START_MIN) / 60) * HOUR_HEIGHT_PX;
-                const isLast = min === TIMELINE_END_MIN;
-                return `
-                  <div class="absolute left-0 right-0 flex justify-end pr-2.5 text-[11px] font-bold text-stone-600" style="top: ${isLast ? topPx - 14 : topPx - 7}px;">
-                    ${formatMinutes(min)}
-                  </div>
-                `;
-              })
-              .join('');
-
-            const columnsHtml = visibleTracks
-              .map((track) => {
-                const style = TRACK_STYLES[track];
-                const trackSessions = daySessions.filter((s) => s.track === track);
-
-                const hourLines = hours
-                  .map((min) => {
-                    const topPx = ((min - TIMELINE_START_MIN) / 60) * HOUR_HEIGHT_PX;
-                    return `<div class="pointer-events-none absolute left-0 right-0 border-t border-stone-200/90" style="top: ${topPx}px;"></div>`;
-                  })
-                  .join('');
-
-                const blocksHtml = trackSessions
-                  .map((s) => {
-                    const topPx = ((s.startMin - TIMELINE_START_MIN) / 60) * HOUR_HEIGHT_PX + 3;
-                    const heightPx = ((s.endMin - s.startMin) / 60) * HOUR_HEIGHT_PX - 6;
-                    const conflicts = conflictInfo.bySessionId.get(s.id) || [];
-                    const hasConflict = conflicts.length > 0;
-                    const isSaved = state.savedIds.has(s.id);
-                    const ringCls = hasConflict
-                      ? 'ring-2 ring-amber-500 border-amber-600'
-                      : isSaved
-                      ? 'ring-2 ring-stone-900'
-                      : '';
-
-                    return `
-                      <article
-                        class="absolute left-1.5 right-1.5 flex flex-col justify-between overflow-hidden rounded-xl border-l-4 border ${style.cardBorder} ${style.cardBg} p-2.5 shadow-sm transition hover:z-10 hover:shadow-md ${ringCls}"
-                        style="top: ${topPx}px; height: ${heightPx}px; border-left-color: ${style.accent};"
-                      >
-                        <div class="min-h-0 space-y-1">
-                          <div class="flex items-start justify-between gap-2">
-                            <span class="text-[11px] font-extrabold tracking-tight ${style.inkText}">
-                              ${escapeHtml(formatMinutes(s.startMin))}–${escapeHtml(formatMinutes(s.endMin))}
-                              <span class="font-semibold opacity-75">(${escapeHtml(s.timeLabel)})</span>
-                            </span>
-                            ${renderSaveButton(s, true)}
-                          </div>
-                          <h3 class="text-xs sm:text-[13px] font-extrabold leading-snug text-stone-900 line-clamp-2" title="${escapeHtml(s.title)}">
-                            ${escapeHtml(s.title)}
-                          </h3>
-                          <p class="text-[11px] leading-snug text-stone-700 line-clamp-1" title="${escapeHtml(s.subtitle)}">
-                            ${escapeHtml(s.subtitle)}
-                          </p>
-                          <p class="text-[11px] font-semibold text-stone-900 line-clamp-1" title="${escapeHtml(s.speaker)}, ${escapeHtml(s.affiliation)}">
-                            ${escapeHtml(s.speaker)} <span class="font-normal text-stone-700">· ${escapeHtml(s.affiliation)}</span>
-                          </p>
-                        </div>
-
-                        <div class="mt-1 flex items-center justify-between gap-1.5 pt-1">
-                          <div class="flex flex-wrap gap-1 overflow-hidden max-h-5">
-                            ${s.tags
-                              .map(
-                                (t) =>
-                                  `<span class="rounded-full border px-1.5 py-0.5 text-[10px] font-semibold leading-none ${style.chipBg}">${escapeHtml(t)}</span>`
-                              )
-                              .join('')}
-                          </div>
-                          ${
-                            hasConflict
-                              ? `<span class="shrink-0 rounded-md bg-amber-400 px-1.5 py-0.5 text-[10px] font-extrabold text-stone-950" title="Overlaps ${escapeHtml(conflicts[0].windowText)} with ${escapeHtml(conflicts[0].other.title)}">Overlap</span>`
-                              : ''
-                          }
-                        </div>
-                      </article>
-                    `;
-                  })
-                  .join('');
-
-                return `
-                  <div class="relative border-l border-stone-200" style="height: ${canvasHeight}px;">
-                    ${hourLines}
-                    ${blocksHtml}
-                  </div>
-                `;
-              })
-              .join('');
-
-            const headersHtml = visibleTracks
-              .map((track) => {
-                const style = TRACK_STYLES[track];
-                const slotNote = track === 'Planet' ? 'Odd hours · 9 AM–9 PM' : 'Even hours · 10 AM–10 PM';
-                return `
-                  <div class="${style.headerBg} px-3.5 py-2.5 text-white border-l border-white/25">
-                    <div class="text-[11px] font-semibold uppercase tracking-wider opacity-90">Day ${dayNum}</div>
-                    <div class="flex items-baseline justify-between gap-2">
-                      <h2 class="text-base font-extrabold tracking-tight">${track}</h2>
-                      <span class="text-[11px] font-medium opacity-95">${slotNote}</span>
-                    </div>
-                  </div>
-                `;
-              })
-              .join('');
-
-            return `
-              <div class="mb-6 rounded-2xl border border-stone-300 bg-white shadow-sm overflow-hidden">
-                <div class="overflow-x-auto">
-                  <div class="min-w-[780px]">
-                    <div class="grid" style="grid-template-columns: 78px minmax(0, 1fr);">
-                      <div class="flex flex-col justify-end bg-stone-100 px-2.5 py-2.5 text-right text-[11px] font-bold uppercase tracking-wide text-stone-600 border-b border-stone-200">
-                        Time
-                      </div>
-                      <div class="grid ${gridColsClass}">
-                        ${headersHtml}
-                      </div>
-                    </div>
-                    <div class="grid" style="grid-template-columns: 78px minmax(0, 1fr);">
-                      <div class="relative bg-stone-50/70" style="height: ${canvasHeight}px;">
-                        ${timeAxisHtml}
-                      </div>
-                      <div class="grid ${gridColsClass}">
-                        ${columnsHtml}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            `;
-          })
-          .join('');
-      }
-
-      function renderListView(filtered, conflictInfo) {
-        if (filtered.length === 0) {
-          return renderEmptyState();
-        }
-
-        const cards = filtered
-          .map((s) => {
-            const style = TRACK_STYLES[s.track];
-            const conflicts = conflictInfo.bySessionId.get(s.id) || [];
-            const hasConflict = conflicts.length > 0;
-            const isSaved = state.savedIds.has(s.id);
-
-            return `
-              <article class="flex flex-col justify-between rounded-2xl border border-l-4 ${style.cardBorder} bg-white p-4 shadow-sm transition hover:shadow-md ${hasConflict ? 'ring-2 ring-amber-500' : isSaved ? 'ring-2 ring-stone-900' : ''}" style="border-left-color: ${style.accent};">
-                <div class="space-y-2">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                      <span class="rounded-full px-2.5 py-0.5 text-xs font-extrabold ${style.cardBg} ${style.inkText}">
-                        Day ${s.day} · ${s.track}
-                      </span>
-                      <span class="text-xs font-bold text-stone-700">
-                        ${escapeHtml(formatMinutes(s.startMin))}–${escapeHtml(formatMinutes(s.endMin))} (${escapeHtml(s.timeLabel)})
-                      </span>
-                    </div>
-                    ${renderSaveButton(s, false)}
-                  </div>
-
-                  <h3 class="text-base font-extrabold text-stone-900 leading-snug">${escapeHtml(s.title)}</h3>
-                  <p class="text-sm text-stone-700">${escapeHtml(s.subtitle)}</p>
-                  <p class="text-xs sm:text-sm text-stone-900">
-                    <span class="font-bold">${escapeHtml(s.speaker)}</span>
-                    <span class="text-stone-600"> — ${escapeHtml(s.affiliation)}</span>
-                  </p>
-                </div>
-
-                <div class="mt-3 space-y-2 pt-3 border-t border-stone-200/80">
-                  <div class="flex flex-wrap gap-1.5">
-                    ${s.tags
-                      .map(
-                        (t) =>
-                          `<span class="rounded-full border px-2.5 py-0.5 text-xs font-semibold ${style.chipBg}">${escapeHtml(t)}</span>`
-                      )
-                      .join('')}
-                  </div>
-                  ${
-                    hasConflict
-                      ? `<div class="rounded-xl border border-amber-400 bg-amber-100 px-3 py-1.5 text-xs font-semibold text-amber-950">
-                          ${conflicts
-                            .map((c) => `Overlaps ${escapeHtml(c.windowText)} with "${escapeHtml(c.other.title)}" (${c.other.track})`)
-                            .join(' · ')}
-                        </div>`
-                      : ''
-                  }
-                </div>
-              </article>
-            `;
-          })
-          .join('');
-
-        return `<div class="grid grid-cols-1 gap-4 md:grid-cols-2">${cards}</div>`;
-      }
-
-      /**
-       * Searchable Speaker & Affiliation Directory tab indexing every speaker,
-       * institution/role, day, time, track, and talk title with quick-add.
-       */
-      function renderDirectoryView(filtered) {
-        if (filtered.length === 0) {
-          return renderEmptyState();
-        }
-
-        const rows = filtered
-          .map((s) => {
-            const style = TRACK_STYLES[s.track];
-            return `
-              <tr class="border-b border-stone-200 hover:bg-stone-50/90 transition">
-                <td class="px-4 py-3 align-top">
-                  <div class="text-sm font-extrabold text-stone-900">${escapeHtml(s.speaker)}</div>
-                  <div class="text-xs text-stone-600 mt-0.5">${escapeHtml(s.affiliation)}</div>
-                </td>
-                <td class="px-4 py-3 align-top">
-                  <div class="text-sm font-bold text-stone-900">${escapeHtml(s.title)}</div>
-                  <div class="text-xs text-stone-600 mt-0.5">${escapeHtml(s.subtitle)}</div>
-                </td>
-                <td class="px-4 py-3 align-top whitespace-nowrap">
-                  <span class="inline-flex rounded-full px-2.5 py-0.5 text-xs font-extrabold ${style.cardBg} ${style.inkText}">
-                    Day ${s.day} · ${s.track}
-                  </span>
-                </td>
-                <td class="px-4 py-3 align-top whitespace-nowrap text-xs font-semibold text-stone-800">
-                  ${escapeHtml(formatMinutes(s.startMin))}–${escapeHtml(formatMinutes(s.endMin))}
-                  <div class="text-[11px] font-normal text-stone-500">${escapeHtml(s.timeLabel)}</div>
-                </td>
-                <td class="px-4 py-3 align-top text-right whitespace-nowrap">
-                  ${renderSaveButton(s, true)}
-                </td>
-              </tr>
-            `;
-          })
-          .join('');
-
-        return `
-          <div class="overflow-hidden rounded-2xl border border-stone-300 bg-white shadow-sm">
-            <div class="overflow-x-auto">
-              <table class="min-w-full text-left border-collapse">
-                <thead class="bg-stone-100 border-b border-stone-300 text-[11px] font-extrabold uppercase tracking-wider text-stone-700">
-                  <tr>
-                    <th scope="col" class="px-4 py-3">Speaker &amp; Affiliation</th>
-                    <th scope="col" class="px-4 py-3">Talk</th>
-                    <th scope="col" class="px-4 py-3">Day &amp; Track</th>
-                    <th scope="col" class="px-4 py-3">Time</th>
-                    <th scope="col" class="px-4 py-3 text-right">Plan</th>
-                  </tr>
-                </thead>
-                <tbody>${rows}</tbody>
-              </table>
-            </div>
-          </div>
-        `;
-      }
-
-      function renderEmptyState() {
-        return `
-          <div class="rounded-2xl border border-stone-300 bg-white p-8 text-center shadow-sm">
-            <h2 class="text-base font-extrabold text-stone-900">No matching sessions</h2>
-            <p class="mt-1 text-sm text-stone-600">Try removing a topic tag, enabling more tracks, or clearing your search text.</p>
-            <button type="button" id="empty-clear-btn" class="mt-4 rounded-xl bg-stone-900 px-4 py-2 text-xs font-semibold text-white hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-900">
-              Reset all filters
-            </button>
-          </div>
-        `;
-      }
-
-      function renderItineraryDrawer(conflictInfo) {
-        const body = document.getElementById('itinerary-body');
-        const subtitle = document.getElementById('itinerary-subtitle');
-        subtitle.textContent = `${conflictInfo.saved.length} saved session${conflictInfo.saved.length === 1 ? '' : 's'} · ${conflictInfo.pairs.length} time overlap${conflictInfo.pairs.length === 1 ? '' : 's'}`;
-
-        if (conflictInfo.saved.length === 0) {
-          body.innerHTML = `
-            <div class="rounded-2xl border border-stone-300 bg-white p-6 text-center">
-              <p class="text-sm font-bold text-stone-900">Your itinerary is empty</p>
-              <p class="mt-1 text-xs text-stone-600">Select "+ Add to Plan" on any session card to build your schedule. Both exact 2-hour clashes and 1-hour staggered Planet overlaps are detected automatically.</p>
-            </div>
-          `;
-          return;
-        }
-
-        const conflictSummaryHtml =
-          conflictInfo.pairs.length > 0
-            ? `
-              <div class="rounded-2xl border border-amber-400 bg-amber-100 p-4 text-amber-950 space-y-1.5">
-                <h3 class="text-xs font-extrabold uppercase tracking-wide">Detected Time Overlaps (${conflictInfo.pairs.length})</h3>
-                <ul class="space-y-1 text-xs">
-                  ${conflictInfo.pairs
-                    .map(
-                      (p) =>
-                        `<li><strong>Day ${p.a.day}:</strong> "${escapeHtml(p.a.title)}" (${p.a.track}) &amp; "${escapeHtml(p.b.title)}" (${p.b.track}) — <strong>Overlaps ${escapeHtml(p.windowText)}</strong></li>`
-                    )
-                    .join('')}
-                </ul>
-              </div>
-            `
-            : `
-              <div class="rounded-2xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-950">
-                No schedule conflicts across your saved talks.
-              </div>
-            `;
-
-        const daySections = [1, 2]
-          .map((dayNum) => {
-            const items = conflictInfo.saved.filter((s) => s.day === dayNum);
-            if (items.length === 0) return '';
-            return `
-              <div class="space-y-2.5">
-                <h3 class="text-xs font-extrabold uppercase tracking-wider text-stone-600">Day ${dayNum} (${items.length})</h3>
-                ${items
-                  .map((s) => {
-                    const style = TRACK_STYLES[s.track];
-                    const conflicts = conflictInfo.bySessionId.get(s.id) || [];
-                    return `
-                      <div class="rounded-xl border border-l-4 ${style.cardBorder} bg-white p-3.5 shadow-sm" style="border-left-color: ${style.accent};">
-                        <div class="flex items-start justify-between gap-2">
-                          <div>
-                            <div class="text-[11px] font-extrabold ${style.inkText}">
-                              ${escapeHtml(formatMinutes(s.startMin))}–${escapeHtml(formatMinutes(s.endMin))} · ${s.track}
-                            </div>
-                            <div class="text-sm font-extrabold text-stone-900 mt-0.5">${escapeHtml(s.title)}</div>
-                            <div class="text-xs text-stone-600 mt-0.5">${escapeHtml(s.speaker)}</div>
-                          </div>
-                          <button type="button" data-save-id="${s.id}" class="save-btn shrink-0 rounded-lg border border-stone-300 px-2.5 py-1 text-[11px] font-semibold text-stone-700 hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-900">
-                            Remove
-                          </button>
-                        </div>
-                        ${
-                          conflicts.length > 0
-                            ? `<p class="mt-2 rounded-lg bg-amber-100 px-2.5 py-1 text-[11px] font-semibold text-amber-950">
-                                ${conflicts
-                                  .map((c) => `Overlaps ${escapeHtml(c.windowText)} with "${escapeHtml(c.other.title)}"`)
-                                  .join(' · ')}
-                              </p>`
-                            : ''
-                        }
-                      </div>
-                    `;
-                  })
-                  .join('')}
-              </div>
-            `;
-          })
-          .join('');
-
-        body.innerHTML = conflictSummaryHtml + daySections;
-      }
-
-      function buildPlainTextItinerary(conflictInfo) {
-        if (conflictInfo.saved.length === 0) {
-          return 'Things / People / Planet — My Itinerary\n(No sessions saved yet.)';
-        }
-        const lines = ['Things / People / Planet — My Itinerary', ''];
-        [1, 2].forEach((dayNum) => {
-          const items = conflictInfo.saved.filter((s) => s.day === dayNum);
-          if (items.length === 0) return;
-          lines.push(`DAY ${dayNum}`);
-          items.forEach((s) => {
-            lines.push(`- ${formatMinutes(s.startMin)}–${formatMinutes(s.endMin)} [${s.track}] ${s.title} — ${s.speaker} (${s.affiliation})`);
-          });
-          lines.push('');
-        });
-        if (conflictInfo.pairs.length > 0) {
-          lines.push('OVERLAPS');
-          conflictInfo.pairs.forEach((p) => {
-            lines.push(`* Day ${p.a.day}: "${p.a.title}" (${p.a.track}) & "${p.b.title}" (${p.b.track}) — Overlaps ${p.windowText}`);
-          });
-        }
-        return lines.join('\n');
-      }
-
-      function renderAll() {
-        const filtered = getFilteredSessions();
-        const conflictInfo = computeConflicts();
-        renderControls(filtered.length, conflictInfo);
-
-        const container = document.getElementById('view-container');
-        if (state.view === 'timeline') {
-          container.innerHTML = renderTimelineView(filtered, conflictInfo);
-        } else if (state.view === 'list') {
-          container.innerHTML = renderListView(filtered, conflictInfo);
-        } else {
-          container.innerHTML = renderDirectoryView(filtered);
-        }
-
-        renderItineraryDrawer(conflictInfo);
-      }
-
-      function resetAllFilters() {
-        state.day = 'all';
-        state.tracks = new Set(TRACK_ORDER);
-        state.tags = new Set();
-        state.search = '';
-        document.getElementById('search-input').value = '';
-        renderAll();
-      }
-
-      function openItineraryDrawer() {
-        document.getElementById('itinerary-backdrop').classList.remove('hidden');
-        document.getElementById('itinerary-drawer').classList.remove('hidden');
-        document.getElementById('itinerary-drawer').classList.add('flex');
-        document.getElementById('close-itinerary-btn').focus();
-      }
-
-      function closeItineraryDrawer() {
-        document.getElementById('itinerary-backdrop').classList.add('hidden');
-        document.getElementById('itinerary-drawer').classList.add('hidden');
-        document.getElementById('itinerary-drawer').classList.remove('flex');
-        document.getElementById('open-itinerary-btn').focus();
-      }
-
-      // Wire event listeners via delegation for dynamic cards/chips
-      document.addEventListener('click', (event) => {
-        const saveBtn = event.target.closest('[data-save-id]');
-        if (saveBtn) {
-          toggleSaved(Number(saveBtn.dataset.saveId));
-          return;
-        }
-
-        const viewBtn = event.target.closest('.view-tab');
-        if (viewBtn) {
-          state.view = viewBtn.dataset.view;
-          renderAll();
-          return;
-        }
-
-        const dayBtn = event.target.closest('.day-btn');
-        if (dayBtn) {
-          state.day = dayBtn.dataset.day;
-          renderAll();
-          return;
-        }
-
-        const trackBtn = event.target.closest('.track-btn');
-        if (trackBtn) {
-          const track = trackBtn.dataset.track;
-          if (state.tracks.has(track) && state.tracks.size > 1) {
-            state.tracks.delete(track);
-          } else {
-            state.tracks.add(track);
-          }
-          renderAll();
-          return;
-        }
-
-        const tagBtn = event.target.closest('.tag-chip');
-        if (tagBtn) {
-          const tag = tagBtn.dataset.tag;
-          if (state.tags.has(tag)) {
-            state.tags.delete(tag);
-          } else {
-            state.tags.add(tag);
-          }
-          renderAll();
-          return;
-        }
-
-        if (event.target.id === 'empty-clear-btn') {
-          resetAllFilters();
-        }
-      });
-
-      document.getElementById('search-input').addEventListener('input', (event) => {
-        state.search = event.target.value;
-        renderAll();
-      });
-
-      document.getElementById('sort-select').addEventListener('change', (event) => {
-        state.sort = event.target.value;
-        renderAll();
-      });
-
-      document.getElementById('clear-filters-btn').addEventListener('click', resetAllFilters);
-
-      document.getElementById('toggle-tags-btn').addEventListener('click', () => {
-        state.tagsExpanded = !state.tagsExpanded;
-        renderAll();
-      });
-
-      document.getElementById('open-itinerary-btn').addEventListener('click', openItineraryDrawer);
-      document.getElementById('banner-open-itinerary').addEventListener('click', openItineraryDrawer);
-      document.getElementById('close-itinerary-btn').addEventListener('click', closeItineraryDrawer);
-      document.getElementById('itinerary-backdrop').addEventListener('click', closeItineraryDrawer);
-
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && !document.getElementById('itinerary-drawer').classList.contains('hidden')) {
-          closeItineraryDrawer();
-        }
-      });
-
-      document.getElementById('copy-itinerary-btn').addEventListener('click', () => {
-        const text = buildPlainTextItinerary(computeConflicts());
-        const textarea = document.createElement('textarea');
-        textarea.value = text;
-        textarea.setAttribute('readonly', '');
-        textarea.style.position = 'fixed';
-        textarea.style.opacity = '0';
-        document.body.appendChild(textarea);
-        textarea.select();
-        try {
-          document.execCommand('copy');
-          showToast('Copied itinerary summary to clipboard');
-        } catch (_err) {
-          showToast('Could not copy automatically — use Print instead');
-        }
-        document.body.removeChild(textarea);
-      });
-
-      document.getElementById('print-itinerary-btn').addEventListener('click', () => {
-        window.print();
-      });
-
-      document.getElementById('clear-itinerary-btn').addEventListener('click', () => {
-        if (state.savedIds.size === 0) return;
-        state.savedIds.clear();
-        persistSavedIds();
-        showToast('Cleared saved itinerary');
-        renderAll();
-      });
-
-      // Initial render
-      renderAll();
-    })();
-  </script>
+      case 'print': $('plan').close(); window.print(); break;
+      case 'clear':
+        if (!clearArmed) { clearArmed = true; b.textContent = 'Tap again to clear'; break; }
+        clearArmed = false; b.textContent = 'Clear all';
+        state.picks.clear(); savePicks(); toast('Cleared all picks'); render('[data-act="close-plan"]'); break;
+      case 'reset': state.tracks = new Set(TRACKS); state.q = ''; $('q').value = ''; state.only = false; render(); break;
+      case 'adopt-shared': state.picks = new Set(state.shared); savePicks(); // falls through
+      case 'dismiss-shared': state.shared = null; $('share-banner').hidden = true; render(); break;
+    }
+  });
+  $('q').addEventListener('input', (e) => { state.q = e.target.value; renderSchedule(); });
+
+  // Picks arriving through a shared link
+  const shared = parseShared(location.hash);
+  if (shared.length) {
+    history.replaceState(null, '', location.pathname + location.search);
+    const same = shared.length === state.picks.size && shared.every((id) => state.picks.has(id));
+    if (!state.picks.size) { state.picks = new Set(shared); savePicks(); }
+    else if (!same) {
+      state.shared = shared;
+      $('share-banner-text').textContent = `This link carries ${shared.length} picked talk${shared.length === 1 ? '' : 's'}. You already have ${state.picks.size} of your own.`;
+      $('share-banner').hidden = false;
+    }
+  }
+  $('venue-link').href = CONFIG.venue.map; $('venue-link').textContent = CONFIG.venue.name;
+  render();
+})();
+</script>
 </body>
 </html>
