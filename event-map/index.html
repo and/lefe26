@@ -148,6 +148,17 @@
     .halls .long { display: none; }
   }
 
+  #hover { position: fixed; z-index: 20; width: 300px; max-width: calc(100vw - 24px); padding: 14px 16px; border-radius: 16px; background: var(--ink); color: var(--bg); box-shadow: 0 12px 32px rgba(29, 26, 22, .28); pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .12s, transform .12s; }
+  #hover.show { opacity: 1; transform: none; }
+  #hover .hv-real { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #d9cdb4; }
+  #hover .hv-real .dot { border-color: var(--bg); }
+  #hover .hv-title { margin: 6px 0 4px; font: 600 18px/1.2 var(--serif); }
+  #hover .hv-sub { margin: 0 0 8px; font-size: 13.5px; color: #e8dcc3; }
+  #hover .hv-who { margin: 0 0 8px; font-size: 13px; }
+  #hover .hv-when { margin: 0; font-size: 13px; font-weight: 600; }
+  #hover .hv-tags { margin: 8px 0 0; font-size: 12px; color: #b8ac93; }
+  #hover .hv-state { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid #3a342c; font-size: 12.5px; color: #d9cdb4; }
+  @media (prefers-reduced-motion: reduce) { #hover { transition: none; } }
   dialog { border: 0; border-radius: 20px; padding: 20px; max-width: min(440px, calc(100vw - 32px)); background: var(--card); color: var(--ink); }
   dialog::backdrop { background: rgba(29, 26, 22, .45); }
   dialog .dh { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
@@ -220,6 +231,7 @@
     <a class="pill" href="../">Open my picks</a>
   </div>
 </dialog>
+<div id="hover" role="tooltip" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -397,7 +409,7 @@ function render() {
         el('div', { class: 'labels-wrap', id: listId },
           talks.length
             ? el('ul', { class: 'labels' }, talks.map((t) => el('li', { class: lit(t) ? '' : 'dim' },
-                el('button', { type: 'button', class: state.picks.has(t.id) ? 'picked' : '', 'aria-haspopup': 'dialog',
+                el('button', { type: 'button', class: state.picks.has(t.id) ? 'picked' : '', 'aria-haspopup': 'dialog', 'data-id': String(t.id),
                     'aria-label': `${MAP[t.id][1]}: ${t.title}, day ${t.day} ${fmt(t.h)}, ${t.track} hall${state.picks.has(t.id) ? ', in your picks' : ''}`,
                     onclick: () => openTalk(t) },
                   el('span', { class: 'dot ' + t.track }), el('span', { class: 'lab' }, MAP[t.id][1])))))
@@ -417,7 +429,7 @@ function render() {
         talks.length
           ? el('ul', { class: 'talks' }, talks.map((t) => {
               const on = state.picks.has(t.id);
-              const b = el('button', { type: 'button', 'aria-pressed': String(on), title: `${t.sub} — ${t.speaker}, ${t.aff}`, onclick: () => toggle(t) },
+              const b = el('button', { type: 'button', 'aria-pressed': String(on), 'data-id': String(t.id), onclick: () => toggle(t) },
                 el('span', { class: 'real' }, el('span', { class: 'dot ' + t.track }), MAP[t.id][1]),
                 el('span', { class: 'title' }, t.title),
                 el('span', { class: 'meta' }, `Day ${t.day}, ${fmt(t.h)} · ${t.track} hall · ${t.speaker}`),
@@ -436,6 +448,61 @@ function render() {
       name, el('span', { class: 'n' }, String(counts[name])))));
   document.getElementById('subj-note').textContent = `${shown.length} talks shown · tap a subject to light up its talks · a talk can carry more than one subject`;
 }
+/* Hover card: details for each talk on pointer hover or keyboard focus (not on touch, where a tap opens the details panel) */
+const hv = document.getElementById('hover');
+const BY_ID = new Map(TALKS.map((t) => [t.id, t]));
+let hvFor = null;
+function showHover(btn) {
+  const t = BY_ID.get(Number(btn.dataset.id));
+  if (!t) return;
+  hvFor = btn;
+  const on = state.picks.has(t.id);
+  const clash = on && TALKS.find((o) => o.id !== t.id && state.picks.has(o.id) && o.day === t.day && o.h === t.h);
+  const subjects = t.tags.filter((g) => !MOODS.has(g));
+  const vibe = t.tags.filter((g) => MOODS.has(g));
+  hv.replaceChildren(
+    el('div', { class: 'hv-real' }, el('span', { class: 'dot ' + t.track }), MAP[t.id][1]),
+    el('p', { class: 'hv-title' }, t.title),
+    el('p', { class: 'hv-sub' }, t.sub),
+    el('p', { class: 'hv-who' }, `${t.speaker} · ${t.aff}`),
+    el('p', { class: 'hv-when' }, `Day ${t.day} · ${fmt(t.h)} lecture, ${fmt(t.h + 1)} discussion · ${t.track} hall`),
+    el('p', { class: 'hv-tags' }, [subjects.join(' · '), vibe.join(' · ')].filter(Boolean).join('  —  ')),
+    el('p', { class: 'hv-state' }, clash ? `In your picks · clashes with “${clash.title}”` : on ? 'In your picks' : (state.view === 'over' ? 'Click for details and to add it' : 'Click to add to your picks')));
+  hv.setAttribute('aria-hidden', 'false');
+  btn.setAttribute('aria-describedby', 'hover');
+  // place beside the talk, flipping to stay inside the window
+  const r = btn.getBoundingClientRect(), w = hv.offsetWidth, h = hv.offsetHeight, gap = 10, m = 12;
+  const clampY = (y) => Math.min(Math.max(m, y), innerHeight - m - h);
+  const clampX = (x) => Math.min(Math.max(m, x), innerWidth - m - w);
+  let x, y;
+  if (r.right + gap + w <= innerWidth - m) { x = r.right + gap; y = clampY(r.top); }        // right of the talk
+  else if (r.left - gap - w >= m) { x = r.left - gap - w; y = clampY(r.top); }              // left of it
+  else if (r.bottom + gap + h <= innerHeight - m) { x = clampX(r.left); y = r.bottom + gap; } // below
+  else { x = clampX(r.left); y = Math.max(m, r.top - gap - h); }                            // above
+  hv.style.left = x + 'px'; hv.style.top = y + 'px';
+  hv.classList.add('show');
+}
+function hideHover() {
+  if (hvFor) hvFor.removeAttribute('aria-describedby');
+  hvFor = null; hv.classList.remove('show'); hv.setAttribute('aria-hidden', 'true');
+}
+const zonesBox = document.getElementById('zones');
+zonesBox.addEventListener('pointerover', (e) => {
+  if (e.pointerType === 'touch') return; // on touch, a tap opens the details panel instead
+  const b = e.target.closest('button[data-id]');
+  if (b && b !== hvFor) showHover(b);
+});
+zonesBox.addEventListener('pointerout', (e) => {
+  const b = e.target.closest('button[data-id]');
+  if (b && !b.contains(e.relatedTarget)) hideHover();
+});
+zonesBox.addEventListener('focusin', (e) => { const b = e.target.closest('button[data-id]'); if (b && b.matches(':focus-visible')) showHover(b); });
+zonesBox.addEventListener('focusout', hideHover);
+zonesBox.addEventListener('click', hideHover);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && hvFor) hideHover(); });
+window.addEventListener('scroll', hideHover, { passive: true });
+window.addEventListener('resize', hideHover);
+
 render();
 </script>
 </body>
