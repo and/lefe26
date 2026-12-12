@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lecture Festival 2026 · Timetable and topic map</title>
+<meta name="description" content="36 lectures, three halls, two days. 19–20 December 2026, Bengaluru. Browse by hour or by topic, pick your talks and carry your timetable on your phone.">
+<meta property="og:title" content="Lecture Festival 2026 · Pick your periods">
+<meta property="og:description" content="36 lectures, three halls, two days. 19–20 December 2026, Bengaluru.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F9EFDC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Crect width='1' height='3' fill='%230AA5E6'/%3E%3Crect x='1' width='1' height='3' fill='%23FF5C8D'/%3E%3Crect x='2' width='1' height='3' fill='%231FAA0F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --ground: #F9EFDC; --card: #FFFAF0; --ink: #1D1A16; --body: #3D372E; --muted: #5F574B; --line: #DCCFB4; --sand: #F1E4CA;
+    --warn: #FFE9A8; --warn-ink: #4D3600;
+    --serif: Fraunces, Georgia, serif;
+    --bars: 0px;
+  }
+  .Things { --c: #0AA5E6; --tint: #CDEAF5; --hall: #06486A; }
+  .People { --c: #FF5C8D; --tint: #FFD6E0; --hall: #8A1238; }
+  .Planet { --c: #1FAA0F; --tint: #D3ECBF; --hall: #17500C; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 400 15px/1.45 Inter, system-ui, -apple-system, sans-serif; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: var(--ink); }
+  h1, h2, h3, p, ol { margin: 0; }
+  h1, h2, h3, .serif { font-family: var(--serif); font-weight: 600; }
+  svg { flex: none; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 0 32px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font-weight: 600; font-size: 14px; text-decoration: none; }
+  .btn.dark { background: var(--ink); color: var(--ground); }
+  .eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .round { flex: none; width: 44px; height: 44px; padding: 0; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--card); color: var(--ink); display: flex; align-items: center; justify-content: center; }
+  .round[aria-pressed="true"] { background: var(--ink); color: var(--card); }
+
+  .banner { background: var(--warn); color: var(--warn-ink); font-weight: 600; font-size: 14px; }
+  .banner .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-top: 8px; padding-bottom: 8px; }
+  .banner .btn { border-color: var(--warn-ink); color: var(--warn-ink); }
+
+  /* Header and hero */
+  .top { border-bottom: 1px solid var(--line); }
+  .top .wrap { padding-top: 16px; padding-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; }
+  .brand { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 14px; }
+  .brand b { font: 700 26px/1.1 var(--serif); letter-spacing: -.01em; }
+  .brand span { font-size: 13px; color: var(--muted); }
+  .top nav { display: flex; gap: 10px; }
+  .count { display: inline-flex; min-width: 24px; height: 24px; padding: 0 6px; align-items: center; justify-content: center; border-radius: 999px; background: var(--ink); color: var(--ground); font-size: 12px; }
+  .hero { padding-top: 56px; padding-bottom: 40px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; }
+  .pitch { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  .pitch h1 { font-size: 64px; line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+  .pitch h1 em { font-weight: 500; }
+  .pitch p { max-width: 600px; font-size: 18px; color: var(--body); }
+  .pitch div { display: flex; flex-wrap: wrap; gap: 12px; }
+  .how { flex: 1 1 440px; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+  .how h2 { font-size: 22px; }
+  .how > div { display: flex; gap: 16px; }
+  .how ol { padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--body); }
+  .how strong { color: var(--ink); }
+  .mini { flex: none; width: 150px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; font-size: 11px; font-weight: 700; text-align: center; }
+  .mini div { color: var(--hall); }
+  .mini i { display: block; height: 128px; margin-top: 6px; position: relative; overflow: hidden; }
+  .mini i::before, .mini i.two::after { content: ''; position: absolute; left: 0; right: 0; top: var(--y, 40px); height: 80px; border-radius: 8px; border: 1px solid var(--hall); background: linear-gradient(var(--c), var(--c)) top / 100% 40px no-repeat, repeating-linear-gradient(135deg, var(--tint) 0 2px, var(--card) 2px 7px); }
+  .mini i.two { --y: 0px; } .mini i.two::after { top: 84px; }
+
+  /* Controls: one set, arranged differently on phones */
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); margin-bottom: 20px; }
+  .seg { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--sand); }
+  .seg button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: transparent; font-size: 14px; font-weight: 600; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
+  .search { flex: 1 1 260px; min-width: 0; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border-radius: 999px; background: var(--ground); border: 1px solid var(--line); }
+  .search:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .search input { flex: 1; min-width: 0; border: 0; background: transparent; font-size: 16px; outline: none; }
+  .search input::placeholder { color: #6E6556; opacity: 1; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 14px; font-weight: 500; }
+  .chips button[aria-pressed="true"] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+
+  .views { display: flex; align-items: baseline; gap: 28px; margin-bottom: 18px; }
+  .views a { font: 600 30px/1.2 var(--serif); color: var(--muted); text-decoration: none; padding: 4px 0; border-bottom: 3px solid transparent; }
+  .views a[aria-current] { color: var(--ink); border-color: var(--ink); }
+  .chips .clear { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: var(--ground); border-color: var(--ink); }
+  body[data-tab="topics"] .hall-chips { display: flex; }
+  .hall-chips button[aria-pressed="true"] { background: var(--c, var(--ink)); border-color: var(--ink); color: var(--ink); }
+  .hall-chips button:first-child[aria-pressed="true"] { color: var(--ground); }
+
+  /* Topic map */
+  .tmap, body[data-tab="topics"] .cols { display: none; }
+  body[data-tab="topics"] .tmap { display: block; padding-bottom: 96px; }
+  .map-h { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px; margin: 28px 0 20px; }
+  .map-h h2 { font-size: 40px; line-height: 1.05; letter-spacing: -.01em; }
+  .map-h h2 em { font-weight: 500; }
+  .map-h p { max-width: 640px; margin-top: 8px; font-size: 16px; color: var(--body); }
+  .scale { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .scale i { flex: 1; height: 2px; background: var(--ink); position: relative; }
+  .scale i::after { content: ''; position: absolute; right: -2px; top: -6px; border-left: 12px solid var(--ink); border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+  .dot { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 999px; border: 1px solid var(--ink); background: var(--c); }
+  .dots { display: flex; flex-wrap: wrap; gap: 5px; min-height: 14px; }
+  .dots .dot { width: 14px; height: 14px; }
+  .zones { display: grid; gap: 12px; }
+  .zones.over { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .zones.list { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 16px; }
+  .zone { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 12px 12px; min-width: 0; }
+  .zone .eyebrow { display: block; font-size: 12px; }
+  .zbody { display: flex; flex-direction: column; gap: 8px; }
+  .zart { height: 64px; border-radius: 14px; background: var(--sand); display: flex; align-items: center; justify-content: center; }
+  .zbody .num { font-size: 14px; font-weight: 600; color: var(--muted); }
+  .zbody .num b { font: 600 40px/1 var(--serif); color: var(--ink); margin-right: 6px; }
+  .zone h3 { font-size: 18px; line-height: 1.15; }
+  .ztoggle { display: none; }
+  .labels, .mtalks { list-style: none; margin: 10px 0 0; padding: 0; }
+  .labels { display: flex; flex-direction: column; gap: 4px; }
+  .labels button { width: 100%; display: flex; align-items: flex-start; gap: 6px; min-height: 32px; padding: 5px 8px; border-radius: 10px; border: 1px solid #E8DCC3; background: var(--ground); font-size: 13px; line-height: 1.4; font-weight: 600; text-align: left; overflow-wrap: anywhere; }
+  .labels button:hover { border-color: var(--ink); }
+  .labels button.on { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+  .labels .dot { margin-top: 4px; }
+  .labels li.dim, .mtalks li.dim { opacity: .3; }
+  .mtalks li { display: flex; align-items: flex-start; gap: 8px; padding: 10px 0; border-top: 1px solid #E8DCC3; }
+  .mtalks .open { flex: 1; min-width: 0; border: 0; background: none; padding: 0; text-align: left; display: flex; flex-direction: column; gap: 2px; }
+  .mtalks .real { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; }
+  .mtalks .ti { font: 600 16px/1.25 var(--serif); }
+  .mtalks .open:hover .ti { text-decoration: underline; text-underline-offset: 3px; }
+  .mtalks .me { font-size: 12.5px; color: var(--muted); }
+  .zone .nil { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .subjects { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .subjects h3 { font-size: 24px; }
+  .subjects p { font-size: 13px; color: var(--muted); margin: 2px 0 12px; }
+  .subjects .chips { gap: 8px; }
+  .subjects .chips button { display: inline-flex; align-items: center; gap: 8px; padding-right: 8px; }
+  .subjects .chips i { font-style: normal; font-size: 12px; font-weight: 700; min-width: 24px; line-height: 24px; text-align: center; border-radius: 999px; background: var(--sand); color: var(--ink); }
+  .tbtn { border: 0; background: none; padding: 0; text-align: left; font: inherit; }
+  .tbtn:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Talk details, and the quick look on pointer hover */
+  dialog { border: 0; border-radius: 20px; padding: 0; width: min(460px, calc(100vw - 32px)); background: var(--card); color: var(--ink); }
+  dialog::backdrop { background: rgba(29, 26, 22, .5); }
+  dialog .in { padding: 20px; }
+  dialog .dh { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  dialog .dh .eyebrow { display: flex; align-items: center; gap: 8px; }
+  dialog h2 { margin: 8px 0 6px; font-size: 25px; line-height: 1.15; }
+  dialog p { margin-bottom: 8px; color: var(--body); }
+  dialog .w { font-weight: 600; color: var(--ink); }
+  dialog .c { background: var(--warn); color: var(--warn-ink); border-radius: 10px; padding: 8px 12px; font-size: 13.5px; font-weight: 600; }
+  dialog .da { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  #quick { position: fixed; z-index: 8; width: 300px; padding: 14px 16px; border-radius: 16px; background: var(--ink); color: var(--ground); box-shadow: 0 12px 32px rgba(29, 26, 22, .28); pointer-events: none; font-size: 13px; }
+  #quick .eyebrow { display: flex; align-items: center; gap: 7px; font-size: 12px; color: #D9CDB4; }
+  #quick b { display: block; margin: 6px 0 4px; font: 600 18px/1.2 var(--serif); }
+  #quick p { margin-bottom: 8px; color: #E8DCC3; }
+  #quick p:last-child { margin: 0; color: #B8AC93; }
+
+  @media (min-width: 900px) {
+    body[data-tab="topics"].has-picks .bar { display: flex; left: 50%; right: auto; bottom: 20px; transform: translateX(-50%); gap: 28px; padding: 10px 12px 10px 24px; border-radius: 999px; box-shadow: 0 8px 24px rgba(29, 26, 22, .3); }
+    body[data-tab="topics"] #toast { bottom: 96px; }
+    .bar .to-day { display: none; }
+  }
+  @media (min-width: 900px) and (max-width: 1150px) { .zones.over .zart { display: none; } .zones.over .labels button { font-size: 12px; padding: 5px 6px; } }
+
+  /* Desktop timetable */
+  .cols { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; padding-bottom: 64px; }
+  .scroller { flex: 999 1 720px; min-width: 0; overflow-x: auto; padding: 3px; margin: -3px; }
+  .board { min-width: 720px; }
+  .halls-head { display: grid; grid-template-columns: 56px repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .hh { border-radius: 16px; overflow: hidden; background: linear-gradient(var(--c), var(--c)) top / 100% 8px no-repeat var(--card); border: 1px solid var(--line); padding: 22px 16px 16px; }
+  .hh div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .hh h2 { font-size: 28px; line-height: 1.2; color: var(--hall); }
+  .hh small { display: block; font-size: 12.5px; color: var(--muted); }
+  .hh div small { font-weight: 600; }
+  .hh b { font-size: 14px; font-weight: 600; }
+  .grid { position: relative; margin-top: 20px; }
+  .line { position: absolute; left: 0; right: 0; border-top: 1px dashed #D2C3A4; }
+  .line span { position: absolute; left: 0; top: -9px; width: 52px; background: var(--ground); font-size: 12px; line-height: 18px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .lanes { position: absolute; inset: 0 0 0 68px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .lanes > div { position: relative; }
+  .cell { position: absolute; left: 0; right: 0; height: 176px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--hall) 33%, transparent); padding: 12px 12px 10px 14px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; transition: opacity .15s;
+    background: linear-gradient(var(--fill, var(--tint)), var(--fill, var(--tint))) top / 100% 50% no-repeat, repeating-linear-gradient(135deg, var(--tint) 0 2px, var(--card) 2px 10px); }
+  .cell.on { --fill: var(--c); border: 2px solid var(--ink); }
+  .cell.dim { opacity: .32; }
+  .cell > div { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .cell small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--hall); margin-bottom: 3px; }
+  .cell.on small { color: var(--ink); }
+  .cell h3 { font-size: 16px; line-height: 1.2; text-wrap: pretty; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+  .cell .sp { font-size: 13px; color: var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cell > .ft { margin-top: auto; align-items: center; }
+  .ft .d { font-size: 12px; font-weight: 500; color: var(--body); background: var(--card); padding: 2px 6px; border-radius: 6px; }
+  .ft .x { font-size: 12px; font-weight: 700; color: var(--warn-ink); background: var(--warn); border: 1px solid #C9A227; padding: 2px 8px; border-radius: 999px; }
+
+  /* My timetable panel */
+  aside { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .panel { background: var(--ink); color: var(--ground); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+  .panel :focus-visible { outline-color: var(--ground); }
+  .panel h2 { font-size: 26px; line-height: 1.2; }
+  .panel .sum { font-size: 14px; color: #D9CDB4; }
+  .panel .eyebrow { font-size: 12px; color: #D9CDB4; margin-bottom: 8px; }
+  .panel .rows { display: flex; flex-direction: column; gap: 16px; }
+  .prow { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid #3A342C; }
+  .prow .t, .lrow .t { flex: none; width: 52px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; padding-top: 2px; }
+  .prow > div, .lrow > div { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .prow b { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+  .prow .pill { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--c); color: var(--ink); }
+  .prow .n { font-size: 12.5px; color: #B8AC93; } .prow .n.warn { color: #FFD45C; }
+  .prow a { font-size: 12.5px; color: #D9CDB4; padding: 4px 0; }
+  .x44 { flex: none; width: 44px; height: 44px; margin: -8px -8px 0 0; border: 0; padding: 0; border-radius: 999px; background: transparent; color: inherit; display: flex; align-items: center; justify-content: center; }
+  .acts { display: flex; flex-direction: column; gap: 10px; }
+  .acts > .btn { min-height: 48px; border: 0; background: var(--ground); font-size: 15px; font-weight: 700; }
+  .acts > .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .acts .two { display: flex; gap: 8px; }
+  .acts .two .btn { flex: 1; border-color: #6E665A; color: var(--ground); }
+  .acts small { font-size: 12.5px; color: #B8AC93; }
+  .clash { background: var(--warn); color: var(--warn-ink); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; font-weight: 600; }
+  .clash div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .clash button { min-height: 44px; padding: 6px 12px; border-radius: 10px; border: 1.5px solid var(--warn-ink); background: transparent; color: var(--warn-ink); font-size: 13px; font-weight: 600; text-align: left; }
+  .clash :focus-visible { outline-color: var(--warn-ink); }
+  .onday { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; display: flex; gap: 14px; align-items: flex-start; font-size: 14px; color: var(--body); }
+  .onday b { display: block; font: 600 18px/1.3 var(--serif); color: var(--ink); margin-bottom: 4px; }
+  footer { border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  footer .wrap { padding-top: 20px; padding-bottom: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+  /* Picks bar: phones, and the topic map on wide screens */
+  .bar { position: fixed; z-index: 5; background: var(--ink); color: var(--ground); align-items: center; justify-content: space-between; gap: 12px; font-size: 12.5px; }
+  .bar b { display: block; font-size: 15px; }
+  .bar .warn { color: #FFD45C; }
+  .bar .btn { border: 0; background: var(--ground); font-weight: 700; }
+
+  /* Phone screens */
+  .phone, .tabs, .bar { display: none; }
+  body:not([data-tab="topics"]) .hall-chips { display: none; }
+  .slot { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+  .slot-h { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 10px; padding-top: 8px; }
+  .slot-h h2 { font-size: 22px; }
+  .slot-h span { font-size: 12.5px; color: var(--muted); }
+  .talk { border-radius: 16px; border: 1px solid var(--line); background: var(--card); overflow: hidden; }
+  .talk.on { border: 2px solid var(--ink); }
+  .talk > div:first-child { padding: 12px 12px 12px 14px; display: flex; gap: 10px; align-items: flex-start; background: var(--tint); }
+  .talk.on > div:first-child { background: var(--c); }
+  .talk .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .talk .pill { font-size: 12px; font-weight: 700; color: var(--hall); background: var(--card); padding: 2px 9px; border-radius: 999px; }
+  .talk h3 { font-size: 18px; line-height: 1.2; }
+  .talk .sub { font-size: 13.5px; color: var(--body); }
+  .talk.on .sub { color: var(--ink); }
+  .talk .by { padding: 8px 14px 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; border-top: 1px solid #E8DCC3; font-size: 13px; color: var(--muted); }
+  .talk .by b { font-weight: 600; color: var(--ink); }
+  .talk .n { font-size: 12.5px; font-weight: 600; color: var(--body); background: var(--sand); padding: 3px 9px; border-radius: 8px; }
+  .talk .n.warn { color: var(--warn-ink); background: var(--warn); }
+  .none { margin: 24px 0; text-align: center; color: var(--muted); }
+
+  .screen-h { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 14px 0 14px; }
+  .screen-h h1 { font-size: 30px; line-height: 1.1; }
+  .stack { display: flex; flex-direction: column; gap: 12px; }
+  .now { border-radius: 20px; overflow: hidden; border: 2px solid var(--ink); background: var(--card); }
+  .now .hd { background: var(--c); padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; }
+  .now .hd .eyebrow { display: flex; align-items: center; gap: 8px; color: var(--ink); letter-spacing: .08em; }
+  .now .hd .eyebrow::before { content: ''; width: 9px; height: 9px; border-radius: 999px; background: var(--ink); }
+  .now h2 { font-size: 21px; line-height: 1.15; }
+  .now .bd { padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 12px; }
+  .prog { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 4px; font-size: 12.5px; color: var(--body); }
+  .prog i { height: 10px; border: 1px solid var(--tint); background: linear-gradient(var(--ink), var(--ink)) left / var(--p) 100% no-repeat, var(--tint); border-radius: 999px 0 0 999px; }
+  .prog i + i { border-radius: 0 999px 999px 0; background: linear-gradient(var(--ink), var(--ink)) left / var(--p) 100% no-repeat, repeating-linear-gradient(135deg, var(--tint) 0 2px, var(--card) 2px 6px); }
+  .where { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--tint); color: var(--hall); text-decoration: none; font-weight: 700; font-size: 14px; }
+  .where span { display: flex; align-items: center; gap: 8px; }
+  .bell { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: var(--sand); font-size: 14px; }
+  .next { border-radius: 18px; background: var(--card); border: 1px solid var(--line); overflow: hidden; }
+  .next .hd { padding: 12px 14px; background: var(--tint); display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; }
+  .next .eyebrow { color: var(--hall); letter-spacing: .08em; }
+  .next h2 { font-size: 19px; line-height: 1.2; }
+  .next .bd { padding: 8px 14px; display: flex; gap: 8px; }
+  .next .btn { flex: 1; border-radius: 12px; }
+  .next .sq { width: 44px; flex: none; padding: 0; }
+  .list h2 { font-family: inherit; margin: 8px 0 6px; }
+  .lrow { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .lrow b { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+  .lrow .m { font-size: 12.5px; color: var(--body); } .lrow .m strong { color: var(--hall); }
+  .lrow a { font-size: 12.5px; padding: 4px 0; }
+  .lrow.free { color: var(--muted); font-size: 14px; }
+  .blank { border-radius: 18px; background: var(--card); border: 1px solid var(--line); padding: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .blank h2 { font-size: 22px; line-height: 1.2; }
+  .map { border-radius: 16px; background: var(--sand); padding: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; font-size: 14px; }
+  .map img { width: 100%; border-radius: 10px; display: block; }
+  .hcard { border-radius: 16px; background: var(--card); border: 1px solid var(--line); overflow: hidden; }
+  .hcard.mine { border: 2px solid var(--ink); }
+  .hcard .hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; background: var(--c); }
+  .hcard h2 { font-size: 20px; line-height: 1.3; }
+  .hcard .tag { font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--card); color: var(--hall); }
+  .hcard .tag.here { background: var(--ink); color: var(--ground); }
+  .hcard .bd { padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
+  .hcard .bd i { font-style: normal; color: var(--muted); }
+
+  @media (max-width: 899px) {
+    body { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
+    .wrap { padding-left: 16px; padding-right: 16px; }
+    .top, .hero, .cols, footer, .mood-chips { display: none; }
+    body[data-tab="programme"] .top { display: block; border: 0; }
+    .top .wrap { padding-top: 14px; padding-bottom: 12px; flex-wrap: nowrap; }
+    .brand { display: block; } .brand b { font-size: 22px; } .brand span { display: block; font-size: 12.5px; }
+    .top .to-mine { display: none; }
+    body[data-tab="programme"] #browse, body[data-tab="my-day"] #myday, body[data-tab="halls"] #hallsview { display: block; }
+    body[data-tab="my-day"] .controls, body[data-tab="halls"] .controls { display: none; }
+    body[data-tab="topics"] .controls { margin-top: 12px; }
+    /* Search scrolls away; day and hall stay in reach */
+    .controls { position: sticky; top: -44px; z-index: 4; margin: 0 -16px 6px; padding: 0 16px 10px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: var(--ground); flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 8px; }
+    .search { order: -1; flex: none; height: 44px; background: var(--card); }
+    .seg button { flex: 1; padding: 0 6px; }
+    body[data-tab] .hall-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .hall-chips button { padding: 0; font-weight: 600; border: 1.5px solid var(--c, var(--ink)); color: var(--hall, var(--ink)); }
+    .hall-chips button[aria-pressed="true"] { background: var(--c, var(--ink)); border-color: var(--ink); color: var(--ink); }
+    .hall-chips button:first-child[aria-pressed="true"] { color: var(--ground); }
+    .tabs { display: grid; position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); background: var(--card); padding: 4px 8px calc(4px + env(safe-area-inset-bottom)); }
+    .tabs a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; text-decoration: none; color: var(--muted); font-size: 12px; font-weight: 500; }
+    .tabs a[aria-current] { color: var(--ink); font-weight: 700; }
+    body[data-tab="programme"].has-picks .bar, body[data-tab="topics"].has-picks .bar { display: flex; }
+    .bar { left: 0; right: 0; bottom: calc(61px + env(safe-area-inset-bottom)); padding: 8px 16px; }
+    .bar .to-panel, .views, .scale { display: none; }
+    .panel .rows { display: none; }
+    body[data-tab="topics"] .tmap { padding-bottom: 16px; }
+    .map-h { margin: 12px 0 14px; } .map-h h2 { font-size: 28px; } .map-h p { font-size: 14.5px; } .map-h .seg { width: 100%; }
+    .zones.over { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .over .zone { padding: 0; border-radius: 16px; }
+    .over .zbody, .over .zlist { display: none; }
+    .over .zone.open .zlist { display: block; padding: 0 12px 12px; }
+    .over .labels { margin-top: 0; }
+    .labels button { min-height: 44px; font-size: 14px; align-items: center; } .labels .dot { margin-top: 0; }
+    .ztoggle { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto 18px; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 12px; border: 0; border-radius: 16px; background: none; text-align: left; }
+    .ztoggle .mi { width: 48px; height: 36px; border-radius: 10px; background: var(--sand); display: flex; align-items: center; justify-content: center; }
+    .ztoggle .nm { display: block; font: 600 17px/1.2 var(--serif); margin-bottom: 4px; }
+    .ztoggle .n { font: 600 28px/1 var(--serif); }
+    .ztoggle .dots .dot { width: 10px; height: 10px; }
+    .open .ztoggle > svg { transform: rotate(180deg); }
+  }
+
+  #toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 9; background: var(--card); border: 2px solid var(--ink); border-radius: 999px; padding: 9px 16px; font-size: 14px; font-weight: 600; max-width: 92vw; }
+  #toast:empty { display: none; }
+  @media (max-width: 899px) { #toast { bottom: calc(136px + env(safe-area-inset-bottom)); } }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  #print { display: none; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .has-picks > :not(#print) { display: none !important; }
+    .has-picks #print { display: block; }
+    .tabs, .bar, #toast { display: none !important; }
+    #print h1 { font-size: 24px; } #print h2 { font-size: 16px; margin: 16px 0 6px; } #print li { margin-bottom: 8px; }
+  }
+</style>
+</head>
+<body data-tab="programme">
+<div class="banner" id="share-banner" hidden><div class="wrap">
+  <span id="share-text"></span>
+  <button class="btn" data-act="use-shared">Use shared picks</button>
+  <button class="btn" data-act="keep-mine">Keep mine</button>
+</div></div>
+
+<header class="top"><div class="wrap">
+  <div class="brand"><b>Lecture Festival</b><span>19–20 Dec 2026 · Jayamahal Palace Grounds, Bengaluru</span></div>
+  <nav aria-label="Main">
+    <a class="btn to-mine" href="#my-timetable">My timetable <span class="count" id="count">0</span></a>
+    <a class="btn dark" href="https://lecturefestival.com/">Get tickets</a>
+  </nav>
+</div></header>
+
+<section class="hero wrap">
+  <div class="pitch">
+    <span class="eyebrow">Things / People / Planet · curated by Pint of View</span>
+    <h1>36 lectures, three halls, two days. Pick your <em>periods.</em></h1>
+    <p>Every talk is an hour of lecture followed by an hour of discussion. Browse the timetable, add what you like, and carry your picks to the festival on your phone.</p>
+    <div>
+      <a class="btn dark" href="#timetable">Start picking <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a class="btn" href="#topics">Browse by topic</a>
+    </div>
+  </div>
+  <div class="how">
+    <h2>How the timetable works</h2>
+    <div>
+      <div class="mini" aria-hidden="true"><div class="Things">Things<i></i></div><div class="People">People<i></i></div><div class="Planet">Planet<i class="two"></i></div></div>
+      <ol>
+        <li><strong>Solid is lecture, striped is discussion.</strong> Each talk runs two hours.</li>
+        <li><strong>Planet runs an hour ahead.</strong> When the bell rings, you can leave a discussion for a lecture next door.</li>
+        <li><strong>Same start time is a clash.</strong> You'll be asked to keep one.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<main class="wrap" id="timetable">
+  <nav class="views" aria-label="View"><a href="#timetable" data-view="programme">Timetable</a><a href="#topics" data-view="topics">Topic map</a></nav>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Day" id="days"></div>
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F574B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="sr">Search talks, speakers or topics</span>
+      <input type="search" id="q" placeholder="Search a talk, speaker or topic" autocomplete="off">
+    </label>
+    <div class="chips mood-chips" role="group" aria-label="Mood" id="moods"></div>
+    <div class="chips hall-chips" role="group" aria-label="Hall" id="hall-chips"></div>
+  </div>
+  <div class="cols">
+    <div class="scroller"><div class="board" id="board"></div></div>
+    <aside aria-label="My timetable" id="my-timetable">
+      <div class="panel" id="side-panel"></div>
+      <div class="onday">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1D1A16" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+        <div><b>On the day, open this on your phone</b>You'll see what's on now, where your next talk is, and when to slip out for it. Picks stay on this device, with no sign-in: use Share picks to send them to your phone.</div>
+      </div>
+    </aside>
+  </div>
+  <div class="tmap">
+    <div class="map-h"><div><h2>Where the 36 talks land in <em>real life.</em></h2><p>From inside your body out to the edge of the universe. Each talk sits where you would meet its subject in everyday life. Each dot is one talk, coloured by hall.</p></div><div class="seg" role="group" aria-label="Map style" id="map-modes"></div></div>
+    <div class="scale eyebrow" id="scale" aria-hidden="true"><span>Close to you</span><i></i><span>Far from you</span></div>
+    <div id="zones"></div>
+    <section class="subjects"><h3>By subject</h3><p>Pick a subject to light up its talks, here and on the timetable.</p><div class="chips" role="group" aria-label="Subject" id="subjects"></div></section>
+  </div>
+  <div class="phone" id="browse"></div>
+  <div class="phone" id="myday"></div>
+  <div class="phone" id="hallsview"></div>
+</main>
+
+<footer><div class="wrap">
+  <span>Lecture Festival 2026 · Jayamahal Palace Grounds, Bengaluru · All times IST</span>
+  <a href="https://lecturefestival.com/">lecturefestival.com</a>
+</div></footer>
+
+<div class="bar"><div id="bar-text" aria-live="polite"></div><a class="btn to-day" href="#my-day">My timetable</a><a class="btn to-panel" href="#my-timetable">My timetable</a></div>
+<nav class="tabs" aria-label="App">
+  <a href="#my-day" data-tab="my-day"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>My day</a>
+  <a href="#programme" data-tab="programme"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Programme</a>
+  <a href="#topics" data-tab="topics"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Topics</a>
+  <a href="#halls" data-tab="halls"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Halls</a>
+</nav>
+<dialog id="talk" aria-labelledby="talk-title"></dialog>
+<div id="quick" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="print"></div>
+
+<script>
+'use strict';
+/* ---------- Event settings: edit these ---------- */
+const CONFIG = {
+  name: 'Lecture Festival 2026',
+  utcOffsetMin: 330,                    // India Standard Time
+  timeZone: 'Asia/Kolkata',
+  days: { 1: '2026-12-19', 2: '2026-12-20' },
+  venue: { name: 'Jayamahal Palace Grounds, Bengaluru', map: 'https://www.google.com/maps/search/?api=1&query=Jayamahal+Palace+Grounds+Bengaluru' },
+  mapImage: '',                         // path to the grounds map, shown on the Halls screen
+};
+
+// [id, day, track, start hour (24h), title, subtitle, speaker, affiliation, tags]. Every talk is 2 hours.
+const RAW = [
+  [1,1,"Things",10,"Who's Running Your Body Clock?","The science of sleep, circadian rhythms & body time","Shaon Chakrabarti","Associate Professor, NCBS-TIFR",["Biomechanics","Mind-boggling"]],
+  [2,1,"Things",12,"What the Helix is Genome?","And why does it matter?","Ashwini Mohan","Researcher, University of Vienna",["Biology","Genomics","Wildlife"]],
+  [3,1,"Things",14,"How to Think in AI? (Without losing your mind)","A feminist-standup act on AI, protein folding & tech culture","Aruna Rajan","CPO-CTO, Numarg; Former Head of Applied AI, Google",["AI","Feminism","Biology","Funny"]],
+  [4,1,"Things",16,"Extra-dimensional Explorations","World beyond dimensions in string theory","K. Sridhar","Particle physicist and novelist; Professor of Physics, APU",["Physics","Mind-boggling"]],
+  [5,1,"Things",18,"Einstein's Messengers","The fascinating story of gravitational waves","P. Ajith","Professor of Astrophysics, ICTS",["Physics","Mind-boggling"]],
+  [6,1,"Things",20,"Neuroscience of Perception","Why we can't yet make AIs perceive like us","SP Arun","Professor, Center for Neuroscience, IISc",["Neuroscience","Mind-boggling"]],
+  [7,1,"People",10,"The Brief History of Electric Guitar","Chronicling 100 years of innovation","Bruce Lee Mani","Singer-Guitarist-Songwriter, Thermal & a Quarter",["History","Music","Fun"]],
+  [8,1,"People",12,"Hindi Cheeni Bhai Why","How India can balance its relationship with China","Manoj Kewalramani","Chairperson, Geostrategy Programme, Takshashila",["Geopolitics","Funny","IR"]],
+  [9,1,"People",14,"Gender and Patriarchy Explained","So...who decided what a man or woman should be?","Gita Chadha","Feminist Sociologist; Professor, Azim Premji University",["Feminism","Revelatory","Fun"]],
+  [10,1,"People",16,"Whole Numbers and Half Truths","What data can and cannot tell us about modern India","Rukmini S.","Founder, Data for India",["Data","Mind-boggling","Revelatory"]],
+  [11,1,"People",18,"Pretty Old Cars of Bangalore","Tracing Bangalore's history through its automobiles","TR Raghunandan","Former IAS officer, vintage car collector & restorer",["Oral History","Funny","Bangalore"]],
+  [12,1,"People",20,"Machh, Mishti & the Myth of a Casteless Bengal","A teardown of Bengal's Bhadralok","Tamoghna Halder","Faculty (Economics), Azim Premji University",["Sociology","Economics","Funny"]],
+  [13,1,"Planet",9,"The Hidden Lives of Plants","How plants stay rooted yet are mysteriously dynamic","Meghna Krishnadas","Ecologist & Scientist, NCBS-TIFR",["Ecology","Mind-boggling","Witty"]],
+  [14,1,"Planet",11,"Sh*t That Saves Us","How Bengaluru's wastewater predicts pandemics before we do","Farah Ishtiaq","Principal Scientist, TIGS",["Epidemiology","Revelatory","Fun"]],
+  [15,1,"Planet",13,"Much Ado About 'Moth'ing","Why moths crash the light party and why evolution lets them?","Pritha Dey","Moth Biologist, NCBS",["Wildlife","Mind-boggling","Funny"]],
+  [16,1,"Planet",15,"Why Are Animals Colourful?","Understanding sex and danger in the wild","Maria Thaker","Professor, Center for Ecological Sciences, IISc",["Wildlife","Funny","Mind-boggling"]],
+  [17,1,"Planet",17,"What's in a Name?","Great trivias. Terrible jokes. A trivia comedy show.","Nipun Jain & Mohit Mamoria","Founders, Arey Pata Hai & Picnic Post",["General Knowledge","Comedy"]],
+  [18,1,"Planet",19,"Game of Dholes","Saving India's wild dogs amidst power, pack politics & predators","Arjun Srivathsa","Campus Fellow, NCBS; Expert on Large Carnivores",["Wildlife","Funny","Mind-boggling"]],
+  [19,2,"Things",10,"The Brain's GPS","What can AI learn from the brain?","Sarthak Chandra","Computational Neuroscientist, ICTS-TIFR",["Neuroscience","AI","Mind-boggling"]],
+  [20,2,"Things",12,"What the Hell Just Happened in AI?","The great shift of 2026, and what 2027 looks like","Paras Chopra","Founder, Lossfunk",["AI","Mind-boggling"]],
+  [21,2,"Things",14,"Six Ways Dark Matter Can Kill You","How the invisible substance filling the universe may hold a deadly secret","Nirmal Raj","Particle Theorist & Assistant Professor of Physics at IISc",["Physics","Deep-dive","Funny"]],
+  [22,2,"Things",16,"Tile Me More!","Discover the beautiful mathematics of chessboards, legos and tiles","Aravind Ayyer","Professor, IISc",["Math","Technical","Mind-boggling"]],
+  [23,2,"Things",18,"Off-roading on an Alien World","Martian tales from a former NASA engineer","Nimisha Mittal","Former Spacecraft Systems Engineer, NASA JPL",["Space","Mind-boggling","Inspiring"]],
+  [24,2,"Things",20,"How to Botte a Star on Earth","How magnetic fields could make confining fusion energy possible on Earth","Dr. Amitava Bhattacharjee","Professor of Astrophysical Sciences, Princeton University; Awardee, James Clerk Maxwell Prize",["Physics","Mind-boggling"]],
+  [25,2,"People",10,"Draw Your Conclusions","The art & science of visual thinking","Kaustubh Khare","Semiotician & educator",["Art & Design","Workshop","Fun"]],
+  [26,2,"People",12,"Beyond the Psychiatrist's Couch","Privilege, stigma & access to mental health in communities","Mukta Gundi","Faculty, School of Development, Azim Premji University",["Mental Health","Revelatory"]],
+  [27,2,"People",14,"When Protests Change Politics","What CJP, Left & Congress protests mean for Indian politics","Zoya Hassan","Professor Emerita, JNU",["Political Science","Revelatory"]],
+  [28,2,"People",16,"Why is the Indian Government the Way It Is?","Myths, trade-offs & the hidden logic of India's governance","Pranay Kotasthane","Deputy Director, Takshashila Inst.",["Policy","Mind-boggling"]],
+  [29,2,"People",18,"Game Theory of War","Why nations fight when everyone loses","Anand Shrivastava","Associate Professor (Economics), Azim Premji University",["Economics","Fun","Mind-boggling"]],
+  [30,2,"People",20,"Kuch Kuch Data Hai","Come, fall in love with Bollywood with data visuals","Surbhi Bhatia","Data Journalist and Data Visualisation Designer",["Data","Mind-boggling","Funny"]],
+  [31,2,"Planet",9,"Monkey Business","What villages and forests reveal about macaques, gibbons and apes","Ishika Ramakrishna","Primatologist, Center for Wildlife Studies",["Wildlife","Mind-boggling","Fun"]],
+  [32,2,"Planet",11,"Let's Get the Heat Up This December","Climate change and India's growing heat crisis","Apekshita Varshney","Founder, Heatwatch",["Climate","Activism","Inspiring"]],
+  [33,2,"Planet",13,"Origin of Life","How dead chemicals mingle, self-organise & possible invent life?.","Shashi Thutupalli","Associate Professor, NCBS-TIFR",["Evolution","Chemistry","History"]],
+  [34,2,"Planet",15,"Fly Me To The Moon","From Apollo to Chandrayan to Chang'e: the history & future of lunar exploration","Jatan Mehta","Space Writer",["History","Space","Fun"]],
+  [35,2,"Planet",17,"From Ragi Mudde to Maggi: The Political Ecology of Food","How do nature, culture and power shape what we eat?","Amita Baviskar","Professor Environmental Studies and Sociology & Anthropology, Ashoka University",["Environment","Anthropology"]],
+  [36,2,"Planet",19,"Ten Million Fireflies","What the night reveals when we learn to look","Sriram Murali","Fireflies and Light Pollution Expert, NatGeo Explorer",["Ecology","Urban Policy","Revelatory"]]
+];
+
+const TRACKS = ['Things', 'People', 'Planet'];
+const SESSIONS = RAW.map((r) => ({ id: r[0], day: r[1], track: r[2], start: r[3] * 60, end: r[3] * 60 + 120, title: r[4], sub: r[5], speaker: r[6], aff: r[7], tags: r[8] }));
+const BY_ID = new Map(SESSIONS.map((s) => [s.id, s]));
+
+function fmt(min) {
+  const h = Math.floor(min / 60), m = min % 60;
+  return `${h % 12 === 0 ? 12 : h % 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h >= 12 && h < 24 ? 'PM' : 'AM'}`;
+}
+const range = (s) => `${fmt(s.start)} – ${fmt(s.end)}`;
+const overlaps = (a, b) => a.id !== b.id && a.day === b.day && a.start < b.end && b.start < a.end;
+// Each talk is 1 hour of lecture, then 1 hour of discussion. Two talks at the same time is a real clash.
+// A talk that starts one hour later only overlaps the discussion hour of the earlier talk.
+const clashes = (a, b) => overlaps(a, b) && a.start === b.start;
+function overlapText(a, b) {
+  if (a.start === b.start) return `Same time as “${b.title}” (${b.track})`;
+  return a.start > b.start
+    ? `Starts in the discussion hour of “${b.title}” (${b.track})`
+    : `“${b.title}” (${b.track}) starts in this talk’s discussion hour`;
+}
+function dayLabel(day) {
+  const iso = CONFIG.days[day];
+  if (!iso) return '';
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+}
+
+/* ---------- Calendar ---------- */
+function utcStamp(day, min) {
+  const [y, m, d] = CONFIG.days[day].split('-').map(Number);
+  const t = new Date(Date.UTC(y, m - 1, d, 0, min - CONFIG.utcOffsetMin));
+  return t.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+}
+const placeOf = (s) => `${s.track} hall, ${CONFIG.venue.name}`;
+function describe(s) {
+  return [s.sub, `${s.speaker}, ${s.aff}`, `Lecture ${fmt(s.start)}–${fmt(s.start + 60)}, discussion ${fmt(s.start + 60)}–${fmt(s.end)}`, `Hall: ${s.track}`, `Map: ${CONFIG.venue.map}`].join('\n');
+}
+function icsEscape(t) { return String(t).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1'); }
+function icsFold(line) {
+  const out = [];
+  let cur = '', bytes = 0;
+  for (const ch of line) {
+    const n = new TextEncoder().encode(ch).length;
+    if (bytes + n > 73) { out.push(cur); cur = ' '; bytes = 1; }
+    cur += ch; bytes += n;
+  }
+  out.push(cur);
+  return out.join('\r\n');
+}
+function buildICS(list, alertMin) {
+  const now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lecture Festival//Schedule//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', `X-WR-CALNAME:${icsEscape(CONFIG.name)}`];
+  list.forEach((s) => {
+    lines.push('BEGIN:VEVENT', `UID:talk-${s.id}@lecture-festival-2026`, `DTSTAMP:${now}`,
+      `DTSTART:${utcStamp(s.day, s.start)}`, `DTEND:${utcStamp(s.day, s.end)}`,
+      `SUMMARY:${icsEscape(`${s.title} (${s.track})`)}`, `DESCRIPTION:${icsEscape(describe(s))}`);
+    lines.push(`LOCATION:${icsEscape(placeOf(s))}`);
+    if (alertMin) lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsEscape(s.title)}`, `TRIGGER:-PT${alertMin}M`, 'END:VALARM');
+    lines.push('END:VEVENT');
+  });
+  lines.push('END:VCALENDAR');
+  return lines.map(icsFold).join('\r\n') + '\r\n';
+}
+function gcalUrl(s) {
+  const p = new URLSearchParams({ action: 'TEMPLATE', text: `${s.title} (${s.track})`, dates: `${utcStamp(s.day, s.start)}/${utcStamp(s.day, s.end)}`, details: describe(s), location: placeOf(s), ctz: CONFIG.timeZone });
+  return 'https://calendar.google.com/calendar/render?' + p.toString();
+}
+function parseShared(hash) {
+  const m = /^#p=([\d.]+)$/.exec(hash || '');
+  return m ? m[1].split('.').map(Number).filter((id) => BY_ID.has(id)) : [];
+}
+if (typeof module !== 'undefined') module.exports = { CONFIG, SESSIONS, fmt, overlaps, clashes, overlapText, buildICS, gcalUrl, utcStamp, parseShared, icsFold };
+
+/* ---------- Clock and day logic. "abs" = minutes since Day 1, 00:00 IST ---------- */
+const HALL = {
+  Things: { tagline: 'How the world works', topics: 'Physics · Biology · AI · Space · Engineering', first: 'From 10 AM' },
+  People: { tagline: 'How we think, create and remember', topics: 'Sociology · Economics · Data · History · Music', first: 'From 10 AM' },
+  Planet: { tagline: 'How we live together', topics: 'Climate · Wildlife · Ecology · General Knowledge', first: 'From 9 AM' },
+};
+const MOODS = { 'Mind-boggling': ['Mind-boggling'], Funny: ['Funny', 'Fun', 'Witty', 'Comedy'], Revelatory: ['Revelatory'], Inspiring: ['Inspiring'] };
+const ENDS = 2 * 1440;
+/* Topic map: where each talk sits in everyday life */
+const ZONES = [
+  { key: 'body', where: 'Inside you', name: 'Your body and mind', art: '<circle cx="60" cy="24" r="13"/><path d="M30 78c0-17 13-28 30-28s30 11 30 28"/><path d="M53 56c10 5 10 10 0 15M67 56c-10 5-10 10 0 15M56 61h8M56 66h8"/><path d="M55 20c3-3 7-3 10 0M54 27c3 2 9 2 12 0"/>' },
+  { key: 'hands', where: 'In your hands', name: 'Things we make and use', art: '<path d="M58 40 84 12M80 9l8 8"/><path d="M58 40c-4-6-14-6-18 0-7-2-14 4-12 12 2 9 12 16 22 12 8-3 10-10 8-14 4-2 4-7 0-10z"/><circle cx="46" cy="52" r="4"/><rect x="86" y="44" width="22" height="22" rx="3"/><path d="M92 40v4M102 40v4M92 66v4M102 66v4M82 50h4M82 60h4M108 50h4M108 60h4"/>' },
+  { key: 'weekend', where: 'Your weekend', name: 'Food, films and fun', art: '<path d="M14 52h56c0 12-12 20-28 20S14 64 14 52z"/><path d="M28 46c2-6 6-6 8 0M40 44c2-8 7-8 9 0M52 46c2-6 6-6 8 0"/><rect x="80" y="14" width="28" height="40" rx="3"/><path d="M80 24h28M80 44h28M85 18v2M93 18v2M101 18v2M85 48v2M93 48v2M101 48v2"/><path d="M90 30l8 4-8 4z"/>' },
+  { key: 'city', where: 'Your city', name: 'Bengaluru, up close', art: '<path d="M8 74h104"/><path d="M14 74V44h16v30M30 74V30h18v44M48 74V50h14v24M76 74V36h20v38"/><path d="M104 74V38c0-6 4-8 8-8"/><path d="M108 30h8"/><circle cx="62" cy="16" r="7"/><path d="M62 3v3M62 26v3M49 16h3M72 16h3"/><path d="M84 22h.01M92 16h.01M20 34h.01" stroke-width="4"/>' },
+  { key: 'country', where: 'Your country', name: 'Society, money and power', art: '<path d="M30 28 60 10l30 18z"/><path d="M34 28h52M38 32v30M52 32v30M68 32v30M82 32v30M30 62h60M26 70h68"/><circle cx="12" cy="56" r="4"/><path d="M6 72c0-6 3-9 6-9s6 3 6 9"/><circle cx="108" cy="56" r="4"/><path d="M102 72c0-6 3-9 6-9s6 3 6 9"/>' },
+  { key: 'wild', where: 'The wild', name: 'Animals and plants', art: '<path d="M40 76V50"/><path d="M40 50c-16 0-24-10-20-22 2-8 10-12 16-10 4-8 16-8 20 0 8 0 14 8 10 18-2 8-10 14-26 14z"/><path d="M40 60l-8-6M40 56l8-6"/><path d="M92 38c-6-14-20-16-22-6-1 8 10 12 22 6zM92 38c6-14 20-16 22-6 1 8-10 12-22 6zM92 38c-6 8-12 14-8 18 4 2 8-8 8-18zM92 38c6 8 12 14 8 18-4 2-8-8-8-18z"/><path d="M92 32v14M90 30l-4-6M94 30l4-6"/>' },
+  { key: 'space', where: 'Beyond Earth', name: 'Origins and the universe', art: '<circle cx="56" cy="42" r="18"/><path d="M24 52c-6 6 0 10 16 8s34-10 44-18 8-14-4-12"/><path d="M98 14v8M94 18h8M18 16v6M15 19h6M100 62v6M97 65h6"/><circle cx="86" cy="70" r="5"/>' }
+];
+// talk id -> [zone, the real-life thing it is about]
+const MAP = {
+  1: ['body', 'Your sleep'], 2: ['body', 'Your genes'], 6: ['body', 'Your eyes'], 19: ['body', 'Your sense of direction'], 26: ['body', 'Your mental health'],
+  3: ['hands', 'AI chatbots'], 20: ['hands', 'AI tools'], 7: ['hands', 'Electric guitars'], 11: ['hands', 'Vintage cars'], 22: ['hands', 'Tiles and Lego'], 24: ['hands', 'Fusion power'],
+  17: ['weekend', 'Pub quizzes'], 30: ['weekend', 'Bollywood films'], 35: ['weekend', 'Ragi mudde and Maggi'], 12: ['weekend', 'Fish and sweets'], 25: ['weekend', 'Doodles and sketches'],
+  14: ['city', 'Sewage'], 36: ['city', 'Fireflies and street lights'], 32: ['city', 'Summer heat'],
+  8: ['country', 'India and China'], 9: ['country', 'Gender roles'], 10: ['country', 'Numbers in the news'], 27: ['country', 'Protests'], 28: ['country', 'Government offices'], 29: ['country', 'War'],
+  13: ['wild', 'Plants'], 15: ['wild', 'Moths'], 16: ['wild', 'Colourful animals'], 18: ['wild', 'Wild dogs (dholes)'], 31: ['wild', 'Monkeys and apes'],
+  4: ['space', 'Hidden dimensions'], 5: ['space', 'Gravitational waves'], 21: ['space', 'Dark matter'], 23: ['space', 'Mars'], 34: ['space', 'The Moon'], 33: ['space', 'How life began']
+};
+const VIBES = new Set(['Mind-boggling', 'Funny', 'Fun', 'Revelatory', 'Witty', 'Comedy', 'Inspiring', 'Deep-dive', 'Technical', 'Workshop']);   // tags that describe the mood, not the subject
+const subjectsOf = (s) => s.tags.filter((g) => !VIBES.has(g));
+function countSubjects(list) {
+  const n = new Map();
+  list.forEach((s) => subjectsOf(s).forEach((g) => n.set(g, (n.get(g) || 0) + 1)));
+  return [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+}
+const inOrder = (a, b) => a.day - b.day || a.start - b.start || TRACKS.indexOf(a.track) - TRACKS.indexOf(b.track);
+const absOf = (s) => (s.day - 1) * 1440 + s.start;
+const absNow = (ms) => Math.floor((ms - Date.parse(CONFIG.days[1] + 'T00:00:00Z')) / 60000) + CONFIG.utcOffsetMin;
+const festivalDay = (abs) => (abs >= 0 && abs < ENDS ? Math.floor(abs / 1440) + 1 : null);
+function span(a, b) {
+  const [x, p] = fmt(a).split(' ');
+  return p === fmt(b).split(' ')[1] ? `${x}–${fmt(b)}` : `${fmt(a)}–${fmt(b)}`;
+}
+function matches(s, q, mood) {
+  if (mood && mood !== 'All' && !s.tags.some((t) => MOODS[mood].includes(t))) return false;
+  return !q || `${s.title} ${s.sub} ${s.speaker} ${s.aff} ${s.tags.join(' ')} ${s.track} ${MAP[s.id][1]}`.toLowerCase().includes(q);
+}
+const clashPairs = (list) => list.flatMap((a, i) => list.slice(i + 1).filter((b) => clashes(a, b)).map((b) => [a, b]));
+// A pick in another hall that started exactly one hour earlier: its discussion begins as s starts.
+const bellFrom = (s, list) => list.find((p) => p.day === s.day && p.track !== s.track && p.start + 60 === s.start);
+function dayState(list, abs) {
+  const l = [...list].sort(inOrder);
+  // If two picks overlap, the one that started last is where you are: you slipped out of the other's discussion.
+  const live = l.filter((s) => absOf(s) <= abs && abs < absOf(s) + 120);
+  const now = live.length ? live.reduce((a, b) => (b.start > a.start ? b : a)) : null;
+  return { now, next: l.find((s) => absOf(s) > abs) || null };
+}
+function countdown(abs, target) {
+  const days = Math.floor(target / 1440) - Math.floor(abs / 1440), m = target - abs;
+  if (days > 1) return `in ${days} days`;
+  if (days === 1) return 'tomorrow';
+  const h = Math.floor(m / 60);
+  return 'in ' + [h ? `${h} hr` : '', m % 60 ? `${m % 60} min` : ''].filter(Boolean).join(' ');
+}
+function bellTip(now, next, abs) {
+  const bell = now.start + 60, sameDay = next && next.day === now.day;
+  if (abs < absOf(now) + 60) {
+    if (sameDay && next.start === bell) return [`Bell at ${fmt(bell)}.`, `Slip out of the discussion: “${next.title}” starts in ${next.track} hall.`];
+    return [`Bell at ${fmt(bell)}.`, 'Stay for the discussion: ' + (sameDay ? `your next talk isn't until ${fmt(next.start)}.` : 'this is your last talk today.')];
+  }
+  return [`Discussion till ${fmt(now.end)}.`, sameDay ? `Your next talk is at ${fmt(next.start)} in ${next.track} hall.` : 'This is your last talk today.'];
+}
+if (typeof module !== 'undefined') Object.assign(module.exports, { absNow, absOf, festivalDay, span, matches, clashPairs, bellFrom, dayState, countdown, bellTip, ZONES, MAP, countSubjects });
+
+/* ---------- UI ---------- */
+if (typeof document !== 'undefined') (function () {
+  const KEY = 'tpp_festival_itinerary_v1';   // same key as v1, so picks carry over
+  const HOUR = 92;                           // px per hour on the desktop grid
+  const $ = (id) => document.getElementById(id);
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const icon = (d, w = 18) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const I = {
+    plus: icon('<path d="M12 5v14M5 12h14"/>', 20), tick: icon('<path d="m5 12.5 4.5 4.5L19 7.5"/>', 20), x: icon('<path d="M6 6l12 12M18 6 6 18"/>', 16),
+    cal: icon('<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
+    pin: icon('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+    bell: icon('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>', 22),
+    alarm: icon('<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5M5 4 3 6M19 4l2 2"/>'),
+  };
+
+  // ?now=2026-12-19T14:40 previews the on-the-day screens at that time (IST)
+  const fake = Date.parse((new URLSearchParams(location.search).get('now') || '') + ':00+05:30');
+  const shift = Number.isNaN(fake) ? 0 : fake - Date.now();
+  const clock = () => absNow(Date.now() + shift);
+
+  function loadPicks() {
+    try { return new Set((JSON.parse(localStorage.getItem(KEY)) || []).filter((id) => BY_ID.has(id))); } catch (e) { return new Set(); }
+  }
+  function savePicks() { try { localStorage.setItem(KEY, JSON.stringify([...state.picks])); } catch (e) { /* private mode */ } }
+  const state = { day: festivalDay(clock()) || 1, q: '', mood: 'All', hall: 'All', myDay: null, mapDay: 0, mapMode: 'over', subject: '', open: new Set(), talk: null, reveal: null, picks: loadPicks(), shared: null };
+  const picked = () => SESSIONS.filter((s) => state.picks.has(s.id)).sort(inOrder);
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  const clashText = (n) => plural(n, 'clash to sort', 'clashes to sort');
+  const gcal = (s) => `<a href="${esc(gcalUrl(s))}" target="_blank" rel="noopener" aria-label="Add ${esc(s.title)} to Google Calendar">Google Calendar</a>`;
+
+  let toastTimer;
+  function toast(msg) { $('toast').textContent = msg; clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('toast').textContent = ''; }, 3200); }
+
+  function pickBtn(s, where) {
+    const on = state.picks.has(s.id);
+    return `<button class="round" data-act="toggle" data-id="${s.id}" data-f="${where}${s.id}" aria-pressed="${on}" aria-label="${on ? 'Remove' : 'Add'} ${esc(s.title)} ${on ? 'from' : 'to'} my timetable">${on ? I.tick : I.plus}</button>`;
+  }
+  function removeBtn(s, where) {
+    return `<button class="x44" data-act="remove" data-id="${s.id}" data-f="${where}${s.id}" aria-label="Remove ${esc(s.title)}">${I.x}</button>`;
+  }
+  function clashHtml(pairs) {
+    return pairs.map(([a, b]) => `<div class="clash"><span>${dayLabel(a.day)}, ${fmt(a.start)}: two talks start together.</span><div>
+      <button data-act="remove" data-id="${b.id}">Keep “${esc(a.title)}”</button><button data-act="remove" data-id="${a.id}">Keep “${esc(b.title)}”</button></div></div>`).join('');
+  }
+
+  const subjectOk = (s) => !state.subject || s.tags.includes(state.subject);
+  const lit = (s) => matches(s, state.q.trim().toLowerCase(), state.mood) && subjectOk(s);
+  const clearSubject = () => (state.subject ? `<button class="clear" data-act="subject" data-v="" data-f="clear" aria-label="Stop highlighting ${esc(state.subject)}">${esc(state.subject)} ${I.x}</button>` : '');
+
+  /* Topic map */
+  const art = (z, w, h) => `<svg width="${w}" height="${h}" viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${z.art}</svg>`;
+  function zonesHtml() {
+    const shown = SESSIONS.filter((s) => (!state.mapDay || s.day === state.mapDay) && (state.hall === 'All' || s.track === state.hall)).sort(inOrder);
+    return `<div class="zones ${state.mapMode}">` + ZONES.map((z) => {
+      const talks = shown.filter((s) => MAP[s.id][0] === z.key), on = talks.filter(lit), open = state.open.has(z.key);
+      const dots = `<span class="dots" aria-hidden="true">${on.map((s) => `<span class="dot ${s.track}"></span>`).join('')}</span>`;
+      const list = !talks.length ? '<p class="nil">Nothing here for this filter.</p>' : state.mapMode === 'over'
+        ? '<ul class="labels">' + talks.map((s) => `<li class="${lit(s) ? '' : 'dim'}"><button class="${state.picks.has(s.id) ? 'on' : ''}" data-act="open" data-id="${s.id}" data-quick="${s.id}" data-f="o${s.id}" aria-haspopup="dialog" aria-label="${esc(`${MAP[s.id][1]}: ${s.title}, day ${s.day} ${fmt(s.start)}, ${s.track} hall${state.picks.has(s.id) ? ', picked' : ''}`)}"><span class="dot ${s.track}"></span><span>${esc(MAP[s.id][1])}</span></button></li>`).join('') + '</ul>'
+        : '<ul class="mtalks">' + talks.map((s) => `<li class="${lit(s) ? '' : 'dim'}"><button class="open" data-act="open" data-id="${s.id}" data-quick="${s.id}" data-f="l${s.id}" aria-haspopup="dialog"><span class="real"><span class="dot ${s.track}"></span>${esc(MAP[s.id][1])}</span><span class="ti">${esc(s.title)}</span><span class="me">Day ${s.day}, ${fmt(s.start)} · ${s.track} hall · ${esc(s.speaker)}</span></button>${pickBtn(s, 'm')}</li>`).join('') + '</ul>';
+      return `<section class="zone${open ? ' open' : ''}" aria-label="${z.where}: ${z.name}">
+        ${state.mapMode === 'over' ? `<button class="ztoggle" data-act="zone" data-v="${z.key}" data-f="z${z.key}" aria-expanded="${open}"><span class="mi">${art(z, 44, 30)}</span><span><span class="eyebrow">${z.where}</span><span class="nm">${z.name}</span>${dots}</span><span class="n">${on.length}</span>${icon('<path d="m6 9 6 6 6-6"/>')}</button>` : ''}
+        <div class="zbody"><span class="eyebrow">${z.where}</span><div class="zart">${art(z, 84, 56)}</div><div class="num"><b>${on.length}</b>${on.length === 1 ? 'talk' : 'talks'}</div><h3>${z.name}</h3>${dots}</div>
+        <div class="zlist">${list}</div></section>`;
+    }).join('') + '</div>';
+  }
+  function subjectsHtml() {
+    const shown = SESSIONS.filter((s) => (!state.mapDay || s.day === state.mapDay) && (state.hall === 'All' || s.track === state.hall));
+    const counts = countSubjects(shown);
+    if (state.subject && !counts.some(([g]) => g === state.subject)) counts.unshift([state.subject, 0]);
+    return counts.map(([g, n]) => `<button data-act="subject" data-v="${esc(g)}" data-f="s${esc(g)}" aria-pressed="${g === state.subject}">${esc(g)} <i>${n}</i></button>`).join('');
+  }
+  function talkHtml(s) {
+    const on = state.picks.has(s.id), clash = picked().find((o) => clashes(s, o)), z = ZONES.find((x) => x.key === MAP[s.id][0]);
+    return `<div class="in"><div class="dh"><span class="eyebrow"><span class="dot ${s.track}"></span>${z.where} · ${esc(MAP[s.id][1])}</span><button class="round" data-act="close-talk" data-f="close" aria-label="Close">${I.x}</button></div>
+      <h2 id="talk-title">${esc(s.title)}</h2><p>${esc(s.sub)}</p><p><b>${esc(s.speaker)}</b> · ${esc(s.aff)}</p>
+      <p class="w">Day ${s.day}, ${dayLabel(s.day)} · ${span(s.start, s.end)} · ${s.track} hall</p>
+      ${clash ? `<p class="c">${on ? 'Clashes' : 'Would clash'} with “${esc(clash.title)}” in ${clash.track} hall.</p>` : ''}
+      <div class="da"><button class="btn dark" data-act="toggle" data-id="${s.id}" data-f="pick-talk">${on ? 'Remove from my timetable' : 'Add to my timetable'}</button>${document.body.dataset.tab === 'topics' ? `<button class="btn" data-act="reveal" data-id="${s.id}" data-f="reveal">See it on the timetable</button>` : ''}</div></div>`;
+  }
+
+  /* Desktop */
+  function boardHtml(p) {
+    const clashing = new Set(clashPairs(p).flat().map((s) => s.id));
+    let html = '<div class="halls-head"><div></div>' + TRACKS.map((t) => `<div class="hh ${t}"><div><h2>${t}</h2><small>${HALL[t].first}</small></div><b>${HALL[t].tagline}</b><small>${HALL[t].topics}</small></div>`).join('') + '</div>';
+    html += `<div class="grid" style="height:${13 * HOUR + 12}px">`;
+    for (let h = 9; h <= 22; h++) html += `<div class="line" style="top:${(h - 9) * HOUR}px"><span>${fmt(h * 60)}</span></div>`;
+    html += '<div class="lanes">' + TRACKS.map((t) => '<div>' + SESSIONS.filter((s) => s.day === state.day && s.track === t).map((s) => {
+      const on = state.picks.has(s.id);
+      return `<article class="cell ${t}${on ? ' on' : ''}${lit(s) ? '' : ' dim'}" style="top:${(s.start - 540) / 60 * HOUR + 4}px" data-talk="${s.id}">
+        <div><div><small>${fmt(s.start)} · Lecture</small><h3><button class="tbtn" data-act="open" data-id="${s.id}" data-quick="${s.id}" data-f="t${s.id}" aria-haspopup="dialog">${esc(s.title)}</button></h3></div>${pickBtn(s, 'g')}</div>
+        <span class="sp">${esc(s.speaker)}</span>
+        <div class="ft"><span class="d">Discussion ${span(s.start + 60, s.end)}</span>${clashing.has(s.id) ? '<span class="x">Clash</span>' : ''}</div></article>`;
+    }).join('') + '</div>').join('') + '</div></div>';
+    return html;
+  }
+  function panelHtml(p) {
+    const pairs = clashPairs(p), clashing = new Set(pairs.flat().map((s) => s.id));
+    const sum = `${plural(p.length, 'talk', 'talks')} picked${p.length ? ' · ' + (pairs.length ? clashText(pairs.length) : 'no clashes') : ''}`;
+    const rows = [1, 2].map((d) => {
+      const l = p.filter((s) => s.day === d);
+      return l.length ? `<div><div class="eyebrow">Day ${d} · ${dayLabel(d)}</div>` + l.map((s) => {
+        const from = bellFrom(s, l);
+        const note = clashing.has(s.id) ? '<span class="n warn">Clashes with another pick</span>' : from ? `<span class="n">Bell at ${fmt(s.start)}: slip out of the ${from.track} discussion</span>` : '';
+        return `<div class="prow ${s.track}"><span class="t">${fmt(s.start)}</span><div><b>${esc(s.title)}</b><span class="pill">${s.track} hall</span>${note}${gcal(s)}</div>${removeBtn(s, 'p')}</div>`;
+      }).join('') + '</div>' : '';
+    }).join('');
+    return `<div><h2>My timetable</h2><span class="sum">${sum}</span></div>
+      <div class="rows">${clashHtml(pairs)}${rows || '<p class="sum">Tap + on any talk to add it here.</p>'}</div>
+      <div class="acts"><button class="btn" data-act="ics"${p.length ? '' : ' disabled'}>${I.cal} Add all to my calendar</button>
+        <div class="two"><button class="btn" data-act="share">Share picks</button><button class="btn" data-act="print">Print</button></div>
+        <small>One .ics file for Apple Calendar, Google Calendar or Outlook. Each event carries the hall name.</small></div>`;
+  }
+
+  /* Phone */
+  function browseHtml(p) {
+    const q = state.q.trim().toLowerCase();
+    const list = SESSIONS.filter((s) => s.day === state.day && (state.hall === 'All' || s.track === state.hall) && matches(s, q) && subjectOk(s)).sort(inOrder);
+    const chip = state.subject ? `<div class="chips" style="padding-top:6px">${clearSubject()}</div>` : '';
+    if (!list.length) return chip + '<p class="none">No talks match. Try another word or hall.</p>';
+    return chip + [...new Set(list.map((s) => s.start))].map((start) => `<section class="slot"><div class="slot-h"><h2>${fmt(start)}</h2><span>Lecture till ${fmt(start + 60)}, then discussion</span></div>` +
+      list.filter((s) => s.start === start).map((s) => {
+        const on = state.picks.has(s.id), from = bellFrom(s, p);
+        const note = on && p.some((o) => clashes(s, o)) ? `<span class="n warn">Clash: another pick starts at ${fmt(s.start)}</span>` : from ? `<span class="n">Starts as your ${from.track} discussion begins</span>` : '';
+        return `<article class="talk ${s.track}${on ? ' on' : ''}" data-talk="${s.id}"><div><div class="tx"><span class="pill">${s.track} hall · ${span(s.start, s.end)}</span><h3>${esc(s.title)}</h3><span class="sub">${esc(s.sub)}</span></div>${pickBtn(s, 'b')}</div>
+          <div class="by"><span><b>${esc(s.speaker)}</b> · ${esc(s.aff)}</span>${note}</div></article>`;
+      }).join('') + '</section>').join('');
+  }
+  // Picks of one day as rows, with free time between them. prev = the pick before the first row, if any.
+  function rowsHtml(list, prev, all) {
+    return list.map((s) => {
+      let free = '';
+      if (prev && s.start > prev.end) free = `<div class="lrow free"><span class="t">${fmt(prev.end)}</span><span>${s.start - prev.end === 60 ? 'Free hour.' : `Free until ${fmt(s.start)}.`}</span></div>`;
+      const from = bellFrom(s, all);
+      prev = s;
+      return free + `<div class="lrow ${s.track}"><span class="t">${fmt(s.start)}</span><div><b>${esc(s.title)}</b><span class="m"><strong>${s.track} hall</strong> · ${from ? `leave ${from.track} at the ${fmt(s.start)} bell` : esc(s.speaker)}</span>${gcal(s)}</div>${removeBtn(s, 'm')}</div>`;
+    }).join('');
+  }
+  function nowHtml(s, abs) {
+    const gone = abs - absOf(s), lec = gone < 60, left = `${(lec ? 60 : 120) - gone} min left`;
+    return `<section class="now ${s.track}" aria-label="Now"><div class="hd"><span class="eyebrow">Now · ${lec ? 'Lecture' : 'Discussion'}</span><h2>${esc(s.title)}</h2><span>${esc(s.speaker)}</span></div>
+      <div class="bd"><div class="prog"><i style="--p:${Math.min(100, gone / 0.6)}%"></i><i style="--p:${Math.max(0, (gone - 60) / 0.6)}%"></i>
+        <span>Lecture ${span(s.start, s.start + 60)}${lec ? ' · ' + left : ''}</span><span>Discussion ${span(s.start + 60, s.end)}${lec ? '' : ' · ' + left}</span></div>
+        <a class="where" href="#halls"><span>${I.pin} You're in ${s.track} hall</span><span>Map</span></a></div></section>`;
+  }
+  function nextHtml(s, abs) {
+    const when = (festivalDay(abs) === s.day ? '' : dayLabel(s.day) + ' · ') + fmt(s.start);
+    return `<section class="next ${s.track}" aria-label="Up next"><div class="hd"><span class="eyebrow">Next · ${when} · ${countdown(abs, absOf(s))}</span><h2>${esc(s.title)}</h2><span>${esc(s.speaker)} · ${s.track} hall</span></div>
+      <div class="bd"><a class="btn" href="#halls">Where's ${s.track} hall?</a><button class="btn sq" data-act="remind" data-id="${s.id}" data-f="r${s.id}" aria-label="Remind me 10 minutes before, with a calendar alert">${I.alarm}</button></div></section>`;
+  }
+  const clockLine = (day, abs) => `Day ${day} · ${dayLabel(day)}` + (festivalDay(abs) === day ? ` · ${fmtClock(abs % 1440)}` : '');
+  const fmtClock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m >= 720 ? 'PM' : 'AM'}`;
+  function myDayHtml(p) {
+    const abs = clock(), st = dayState(p, abs);
+    const auto = festivalDay(abs) || (st.next ? st.next.day : abs >= ENDS ? 2 : 1);
+    const day = state.myDay || auto, mine = p.filter((s) => s.day === day), other = day === 1 ? 2 : 1;
+    let body = clashHtml(clashPairs(mine));
+    if (!p.length) body = `<div class="blank"><h2>${abs >= ENDS ? "That's a wrap" : 'Nothing picked yet'}</h2><span>${abs >= ENDS ? 'Lecture Festival 2026 is over. See you next time.' : 'Pick a few talks and this page tells you what is on now, where to go next and when the bell rings.'}</span><a class="btn dark" href="#programme">See the programme</a></div>`;
+    else if (day !== auto) body += `<section class="list"><h2 class="eyebrow">Your picks</h2>${rowsHtml(mine, null, mine) || '<p>No picks on this day yet.</p>'}</section>`;
+    else {
+      if (st.now) {
+        const [a, b] = bellTip(st.now, st.next, abs);
+        body += nowHtml(st.now, abs) + `<div class="bell">${I.bell}<span><strong>${a}</strong> ${esc(b)}</span></div>`;
+      }
+      if (st.next) body += nextHtml(st.next, abs);
+      else if (!st.now) body += `<div class="blank"><h2>That's a wrap</h2><span>${festivalDay(abs) === 1 ? 'No more picks today, and none for Day 2 yet.' : 'You have reached the end of your timetable.'}</span><a class="btn" href="#programme">See the programme</a></div>`;
+      const later = st.next && st.next.day === day ? mine.filter((s) => s.id !== st.next.id && absOf(s) > abs) : [];
+      if (later.length) body += `<section class="list"><h2 class="eyebrow">${festivalDay(abs) === day ? 'Later today' : 'Then, on Day ' + day}</h2>${rowsHtml(later, st.next, mine)}</section>`;
+    }
+    return `<div class="screen-h"><div><span class="eyebrow">${clockLine(day, abs)}</span><h1>My day</h1></div><button class="btn" data-act="my-day" data-day-to="${other}" data-f="myday">Day ${other}</button></div>
+      <div class="stack">${body}${p.length ? `<div class="panel">${panelHtml(p)}</div>` : ''}</div>`;
+  }
+  function hallsHtml(p) {
+    const abs = clock(), st = dayState(p, abs), today = festivalDay(abs);
+    const cards = TRACKS.map((t) => {
+      const talks = SESSIONS.filter((s) => s.track === t), now = talks.find((s) => absOf(s) <= abs && abs < absOf(s) + 120), next = talks.find((s) => absOf(s) > abs);
+      const here = st.now && st.now.track === t, mine = !here && st.next && st.next.track === t;
+      const tag = here ? '<span class="tag here">You\'re here</span>' : mine ? '<span class="tag">Your next talk</span>' : t === 'Planet' ? '<span class="tag">Runs an hour ahead</span>' : '';
+      const lec = now && abs < absOf(now) + 60;
+      return `<article class="hcard ${t}${mine ? ' mine' : ''}"><div class="hd"><h2>${t} hall</h2>${tag}</div><div class="bd">
+        ${now ? `<span><b>Now:</b> ${esc(now.title)} <i>· ${lec ? 'lecture' : 'discussion'} till ${fmt(lec ? now.start + 60 : now.end)}</i></span>` : ''}
+        ${next ? `<span><b>${next.day === today ? '' : dayLabel(next.day) + ', '}${fmt(next.start)}:</b> ${esc(next.title)}</span>` : now ? '' : '<span>All talks are over.</span>'}</div></article>`;
+    }).join('');
+    const map = CONFIG.mapImage ? `<img src="${esc(CONFIG.mapImage)}" alt="Map of the festival grounds">` : '<span><b>All three halls are on the same grounds.</b> The hall map will appear here once the organisers share it.</span>';
+    return `<div class="screen-h"><div><span class="eyebrow">${clockLine(today || (abs >= ENDS ? 2 : 1), abs)}</span><h1>Halls</h1></div></div>
+      <div class="stack"><div class="map">${map}<a class="btn" href="${esc(CONFIG.venue.map)}" target="_blank" rel="noopener">${I.pin} Directions to the venue</a></div>${cards}</div>`;
+  }
+
+  function render() {
+    const a = document.activeElement, focusKey = a && a.dataset ? a.dataset.f : null;
+    const p = picked(), n = clashPairs(p).length;
+    const opts = (names, on, act) => names.map((x) => `<button data-act="${act}" data-v="${x}" data-f="${act}${x}" aria-pressed="${x === on}"${TRACKS.includes(x) ? ` class="${x}"` : ''}>${x}</button>`).join('');
+    const onMap = document.body.dataset.tab === 'topics', day = onMap ? state.mapDay : state.day;
+    $('days').innerHTML = (onMap ? [0, 1, 2] : [1, 2]).map((d) => `<button data-act="day" data-v="${d}" data-f="day${d}" aria-pressed="${day === d}">${d ? `Day ${d} · ${onMap ? dayLabel(d).slice(0, 3) : dayLabel(d)}` : 'Both days'}</button>`).join('');
+    $('moods').innerHTML = opts(['All', ...Object.keys(MOODS)], state.mood, 'mood') + clearSubject();
+    $('map-modes').innerHTML = [['over', "Bird's-eye"], ['list', 'Full list']].map(([v, l]) => `<button data-act="map-mode" data-v="${v}" data-f="mode${v}" aria-pressed="${state.mapMode === v}">${l}</button>`).join('');
+    $('scale').hidden = state.mapMode !== 'over';
+    $('zones').innerHTML = zonesHtml();
+    $('subjects').innerHTML = subjectsHtml();
+    hideQuick();
+    if (state.talk) $('talk').innerHTML = talkHtml(state.talk);
+    $('hall-chips').innerHTML = opts(['All', ...TRACKS], state.hall, 'hall');
+    $('board').innerHTML = boardHtml(p);
+    $('side-panel').innerHTML = panelHtml(p);
+    $('browse').innerHTML = browseHtml(p);
+    $('count').textContent = p.length;
+    $('bar-text').innerHTML = `<b>${p.length} picked</b><span class="${n ? 'warn' : ''}">${n ? clashText(n) : 'No clashes'}</span>`;
+    document.body.classList.toggle('has-picks', p.length > 0);
+    $('print').innerHTML = `<h1>${esc(CONFIG.name)}: my timetable</h1><p>${esc(CONFIG.venue.name)}</p>` + [1, 2].map((d) => {
+      const l = p.filter((s) => s.day === d);
+      return l.length ? `<h2>Day ${d}, ${dayLabel(d)}</h2><ul>${l.map((s) => `<li><b>${span(s.start, s.end)}</b>, ${s.track} hall<br>${esc(s.title)}, ${esc(s.speaker)}</li>`).join('')}</ul>` : '';
+    }).join('');
+    renderLive();
+    if (focusKey) { const f = [...document.querySelectorAll(`[data-f="${focusKey}"]`)].find((e) => e.offsetParent); if (f) f.focus({ preventScroll: true }); }
+  }
+  function renderLive() { const p = picked(); $('myday').innerHTML = myDayHtml(p); $('hallsview').innerHTML = hallsHtml(p); }
+
+  function showTab() {
+    const h = location.hash.slice(1), tab = ['my-day', 'halls', 'topics'].includes(h) ? h : 'programme';
+    const moved = document.body.dataset.tab !== tab;
+    document.body.dataset.tab = tab;
+    document.querySelectorAll('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    const view = tab === 'topics' ? 'topics' : 'programme';
+    document.querySelectorAll('.views a').forEach((a) => { if (a.dataset.view === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    return moved;
+  }
+  // Run after render, once the new screen has its real height
+  function scrollAfterMove(moved) {
+    const h = location.hash.slice(1);
+    if (state.reveal) {
+      const el = [...document.querySelectorAll(`[data-talk="${state.reveal}"]`)].find((e) => e.offsetParent);
+      state.reveal = null;
+      if (el) el.scrollIntoView({ block: 'center', behavior: 'instant' });
+    } else if (!moved) return;
+    else if (window.matchMedia('(max-width: 899px)').matches) window.scrollTo({ top: 0, behavior: 'instant' });
+    else if (h === 'my-timetable') $('my-timetable').scrollIntoView({ behavior: 'instant' });
+    else $('timetable').scrollIntoView({ behavior: 'instant' });
+  }
+
+  /* Quick look: beside the talk on pointer hover or keyboard focus. Touch opens the details instead. */
+  let quickFor = null;
+  function hideQuick() { quickFor = null; $('quick').hidden = true; }
+  function showQuick(btn) {
+    const s = BY_ID.get(Number(btn.dataset.quick)), q = $('quick'), on = state.picks.has(s.id), clash = on && picked().find((o) => clashes(s, o));
+    quickFor = btn;
+    q.innerHTML = `<span class="eyebrow"><span class="dot ${s.track}"></span>${esc(MAP[s.id][1])}</span><b>${esc(s.title)}</b><p>${esc(s.sub)}</p><p>${esc(s.speaker)} · ${esc(s.aff)}</p><p>Day ${s.day} · ${span(s.start, s.end)} · ${s.track} hall</p><p>${clash ? `Picked · clashes with “${esc(clash.title)}”` : on ? 'Picked' : esc(s.tags.join(' · '))}</p>`;
+    q.hidden = false;
+    const r = btn.getBoundingClientRect(), w = q.offsetWidth, h = q.offsetHeight, m = 12;
+    const x = r.right + m + w <= innerWidth - m ? r.right + m : r.left - m - w >= m ? r.left - m - w : Math.min(Math.max(m, r.left), innerWidth - m - w);
+    q.style.left = x + 'px';
+    q.style.top = Math.max(m, Math.min(r.top, innerHeight - m - h)) + 'px';
+  }
+  document.addEventListener('pointerover', (e) => { const b = e.pointerType !== 'touch' && e.target.closest('[data-quick]'); if (b && b !== quickFor) showQuick(b); });
+  document.addEventListener('pointerout', (e) => { const b = e.target.closest('[data-quick]'); if (b && !b.contains(e.relatedTarget)) hideQuick(); });
+  document.addEventListener('focusin', (e) => { const b = e.target.closest('[data-quick]'); if (b && b.matches(':focus-visible')) showQuick(b); });
+  document.addEventListener('focusout', hideQuick);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideQuick(); });
+  window.addEventListener('scroll', hideQuick, { passive: true });
+
+  function download(name, text) {
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/calendar;charset=utf-8' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: name });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  $('talk').addEventListener('close', () => { state.talk = null; });
+  document.addEventListener('click', (e) => {
+    if (e.target === $('talk')) { $('talk').close(); return; }
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    const id = Number(b.dataset.id), v = b.dataset.v;
+    switch (b.dataset.act) {
+      case 'toggle': {
+        const s = BY_ID.get(id), clash = picked().find((o) => clashes(s, o));
+        if (state.picks.has(id)) state.picks.delete(id);
+        else { state.picks.add(id); if (clash && !state.talk) toast(`Clashes with “${clash.title}”`); }
+        savePicks(); render(); break;
+      }
+      case 'open': state.talk = BY_ID.get(id); hideQuick(); $('talk').innerHTML = talkHtml(state.talk); $('talk').showModal(); break;
+      case 'close-talk': $('talk').close(); break;
+      case 'reveal':
+        Object.assign(state, { day: BY_ID.get(id).day, hall: 'All', mood: 'All', subject: '', q: '', reveal: id });
+        $('q').value = ''; $('talk').close(); location.hash = 'timetable'; break;
+      case 'zone': if (state.open.has(v)) state.open.delete(v); else state.open.add(v); render(); break;
+      case 'map-mode': state.mapMode = v; render(); break;
+      case 'subject': state.subject = state.subject === v ? '' : v; render(); break;
+      case 'remove': state.picks.delete(id); savePicks(); render(); toast(`Removed “${BY_ID.get(id).title}”`); break;
+      case 'day': if (document.body.dataset.tab === 'topics') state.mapDay = Number(v); else state.day = Number(v); render(); break;
+      case 'mood': state.mood = v; render(); break;
+      case 'hall': state.hall = v; render(); break;
+      case 'my-day': state.myDay = Number(b.dataset.dayTo); render(); break;
+      case 'ics': download('lecture-festival-my-timetable.ics', buildICS(picked())); toast('Downloaded. Open the file to add your talks.'); break;
+      case 'remind': download(`reminder-talk-${id}.ics`, buildICS([BY_ID.get(id)], 10)); toast('Open the file to add a 10-minute alert.'); break;
+      case 'print': window.print(); break;
+      case 'share': {
+        if (!state.picks.size) { toast('Pick a talk first.'); break; }
+        const url = location.origin + location.pathname + '#p=' + picked().map((s) => s.id).join('.');
+        if (navigator.share) navigator.share({ title: 'My Lecture Festival timetable', url }).catch(() => {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast('Link copied'), () => toast(url));
+        else toast(url);
+        break;
+      }
+      case 'use-shared': state.picks = new Set(state.shared); savePicks(); // falls through
+      case 'keep-mine': state.shared = null; $('share-banner').hidden = true; render(); break;
+    }
+  });
+  $('q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
+
+  // Picks arriving through a shared link, on load or while the page is open
+  function takeShared() {
+    const shared = parseShared(location.hash);
+    if (!shared.length) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    if (!state.picks.size) { state.picks = new Set(shared); savePicks(); return; }
+    if (shared.length === state.picks.size && shared.every((id) => state.picks.has(id))) return;
+    state.shared = shared;
+    $('share-text').textContent = `This link carries ${plural(shared.length, 'pick', 'picks')}. You already have ${state.picks.size} of your own.`;
+    $('share-banner').hidden = false;
+  }
+  window.addEventListener('hashchange', () => { takeShared(); const moved = showTab(); render(); scrollAfterMove(moved); });
+  window.addEventListener('storage', (e) => { if (e.key === KEY) { state.picks = loadPicks(); render(); } });
+  takeShared();
+  // On a festival day, people with picks for today land on My day.
+  if (!location.hash && picked().some((s) => s.day === festivalDay(clock()))) history.replaceState(null, '', location.pathname + location.search + '#my-day');
+  showTab();
+  render();
+  setInterval(() => { if (!document.hidden) renderLive(); }, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) renderLive(); });
+})();
+</script>
+</body>
+</html>
