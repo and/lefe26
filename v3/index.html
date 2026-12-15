@@ -344,7 +344,7 @@
     .has-picks > :not(#print) { display: none !important; }
     .has-picks #print { display: block; }
     .tabs, .bar, #toast { display: none !important; }
-    #print h1 { font-size: 24px; } #print h2 { font-size: 16px; margin: 16px 0 6px; } #print li { margin-bottom: 8px; }
+    #print h1 { font-size: 24px; } #print h2 { font-size: 16px; margin: 16px 0 6px; } #print li { margin-bottom: 8px; break-inside: avoid; } #print .pc { font-weight: 700; }
   }
 </style>
 </head>
@@ -843,7 +843,7 @@ if (typeof document !== 'undefined') (function () {
     document.body.classList.toggle('has-picks', p.length > 0);
     $('print').innerHTML = `<h1>${esc(CONFIG.name)}: my timetable</h1><p>${esc(CONFIG.venue.name)}</p>` + [1, 2].map((d) => {
       const l = p.filter((s) => s.day === d);
-      return l.length ? `<h2>Day ${d}, ${dayLabel(d)}</h2><ul>${l.map((s) => `<li><b>${span(s.start, s.end)}</b>, ${s.track} hall<br>${esc(s.title)}, ${esc(s.speaker)}</li>`).join('')}</ul>` : '';
+      return l.length ? `<h2>Day ${d}, ${dayLabel(d)}</h2><ul>${l.map((s) => `<li><b>${span(s.start, s.end)}</b>, ${s.track} hall<br>${esc(s.title)}, ${esc(s.speaker)}${l.filter((o) => clashes(s, o)).map((o) => `<br><em class="pc">Clashes with “${esc(o.title)}” in ${o.track} hall</em>`).join('')}</li>`).join('')}</ul>` : '';
     }).join('');
     renderLive();
     if (focusKey) { const f = [...document.querySelectorAll(`[data-f="${focusKey}"]`)].find((e) => e.offsetParent); if (f) f.focus({ preventScroll: true }); }
